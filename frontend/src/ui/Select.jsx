@@ -35,7 +35,7 @@ export default function Select({ prof, onPick, onDone }) {
                   {p.specials.map((s) => <li key={s.key}>{s.name}</li>)}
                 </ul>
               </div>
-              {on && <svg className="red-circle" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M18 64 C 14 18, 186 8, 188 58 C 190 104, 30 116, 12 70 C 6 52, 40 26, 96 20" /></svg>}
+              {on && <svg className="red-circle" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M6 60 C 4 4, 196 -2, 198 56 C 200 118, 8 124, 2 66 C 0 40, 50 4, 120 6" /></svg>}
             </button>
           )
         })}

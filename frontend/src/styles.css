@@ -99,7 +99,7 @@ kbd { font-family: var(--body); font-size: 0.8em; font-weight: 700; border: 1.5p
 .id-meta { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .id-moves { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
 .id-moves li { border-left: 4px solid var(--accent); padding-left: 6px; margin-bottom: 3px; }
-.red-circle { position: absolute; inset: -14px -12px; width: calc(100% + 24px); height: calc(100% + 28px); pointer-events: none; overflow: visible; }
+.red-circle { position: absolute; inset: -16px -18px; width: calc(100% + 36px); height: calc(100% + 32px); pointer-events: none; overflow: visible; }
 .red-circle path { fill: none; stroke: var(--margin); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 0.45s ease-out forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .dossier { grid-area: dossier; align-self: start; position: sticky; top: 20px; background: var(--card); border: 2px solid var(--black); border-radius: 4px; padding: 18px 20px 20px; border-top: 10px solid var(--accent); }
