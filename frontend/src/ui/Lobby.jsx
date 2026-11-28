@@ -1,0 +1,110 @@
+import { useEffect, useRef, useState } from 'react'
+import { PROF } from '../profs.js'
+import Silhouette from './Silhouette.jsx'
+
+const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
+
+export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onChangeProf, onChat }) {
+  const self = players.find((p) => p.name === me.name)
+  const queued = self?.status === 'queue'
+  const others = players.filter((p) => p.name !== me.name)
+  const [msg, setMsg] = useState('')
+  const [level, setLevel] = useState(0.5)
+  const chatEnd = useRef(null)
+  useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }) }, [chat])
+
+  return (
+    <main className="page lobby">
+      <header className="page-head lobby-head">
+        <div>
+          <h1 className="h1">Lobby</h1>
+          <p className="sub">
+            {conn === 'open' ? `${players.length} ${players.length === 1 ? 'student' : 'students'} on campus` : 'Reconnecting to the server…'}
+          </p>
+        </div>
+        <button className="you-card" onClick={onChangeProf} style={{ '--accent': prof.css }} aria-label={`You are playing as ${prof.name}. Change professor`}>
+          <Silhouette prof={prof} size={54} />
+          <span><b>{me.name}</b><br />as {prof.name}<br /><u>Change prof</u></span>
+          {self && <span className="record">{self.wins}W {self.losses}L</span>}
+        </button>
+      </header>
+
+      {invites.length > 0 && (
+        <div className="invites">
+          {invites.map((i) => (
+            <div key={i.from} className="invite" style={{ '--accent': PROF[i.prof]?.css }}>
+              <Silhouette prof={PROF[i.prof]} size={44} face={-1} />
+              <p><b>{i.from}</b> challenged you. They’re playing {PROF[i.prof]?.name}.</p>
+              <button className="btn btn-primary" onClick={() => onAnswer(i.from, true)}>Accept</button>
+              <button className="btn btn-quiet" onClick={() => onAnswer(i.from, false)}>Decline</button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <section className="register" aria-label="Students online">
+        <h2 className="h2">Attendance register</h2>
+        {others.length === 0 ? (
+          <div className="empty">
+            <p>Nobody else is here yet. Send the link to your class group, or warm up against a bot while you wait.</p>
+          </div>
+        ) : (
+          <table>
+            <thead><tr><th>Name</th><th>Prof</th><th className="num">Record</th><th><span className="sr">Action</span></th></tr></thead>
+            <tbody>
+              {others.map((p) => {
+                const pr = PROF[p.prof]
+                const pending = sent.has(p.name.toLowerCase())
+                const busy = p.status === 'fighting' || p.status === 'practice'
+                return (
+                  <tr key={p.name}>
+                    <td><b>{p.name}</b><span className="status">{STATUS[p.status]}</span></td>
+                    <td><span className="chip" style={{ '--accent': pr?.css }}>{pr?.name.replace('Prof. ', '')}</span></td>
+                    <td className="num">{p.wins}–{p.losses}</td>
+                    <td className="act">
+                      {busy ? <span className="muted">Busy</span>
+                        : pending ? <button className="btn btn-quiet" onClick={() => onCancel(p.name)}>Cancel challenge</button>
+                        : <button className="btn" onClick={() => onChallenge(p.name)}>Challenge</button>}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="play-now">
+        <h2 className="h2">Play now</h2>
+        <button className={`btn btn-primary btn-big ${queued ? 'is-waiting' : ''}`} onClick={() => onQueue(!queued)}>
+          {queued ? 'Waiting for an opponent… tap to stop' : 'Quick match'}
+        </button>
+        <p className="hint">Matches you with the next student who taps it.</p>
+        <div className="practice">
+          <button className="btn" onClick={() => onPractice(level)}>Practise against a bot</button>
+          <div className="seg" role="radiogroup" aria-label="Bot difficulty">
+            {[[0.2, 'Easy'], [0.5, 'Normal'], [0.9, 'Hard']].map(([v, l]) => (
+              <button key={l} role="radio" aria-checked={level === v} className={level === v ? 'on' : ''} onClick={() => setLevel(v)}>{l}</button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="board" aria-label="Notice board">
+        <h2 className="h2">Notice board</h2>
+        <div className="chits">
+          {chat.length === 0 && <p className="muted">No notices yet. Trash talk goes here.</p>}
+          {chat.map((c, i) => (
+            <p key={c.ts + c.from + i} className="chit"><b>{c.from}</b> {c.text}</p>
+          ))}
+          <span ref={chatEnd} />
+        </div>
+        <form className="chat-form" onSubmit={(e) => { e.preventDefault(); if (msg.trim()) { onChat(msg); setMsg('') } }}>
+          <label className="sr" htmlFor="chat">Post a notice</label>
+          <input id="chat" value={msg} maxLength={140} onChange={(e) => setMsg(e.target.value)} placeholder="Post a notice" />
+          <button className="btn" disabled={!msg.trim()}>Post</button>
+        </form>
+      </section>
+    </main>
+  )
+}

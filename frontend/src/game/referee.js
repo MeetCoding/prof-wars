@@ -1,0 +1,98 @@
+// Referees own HP, rounds and the timer. LocalReferee mirrors the server's rules for practice
+// fights; NetReferee forwards everything to the FastAPI server.
+const ROUND_TIME = 60, TO_WIN = 2, MAX_HIT = 25
+
+export class LocalReferee {
+  constructor(emit) {
+    this.emit = emit
+    this.hp = [100, 100]
+    this.score = [0, 0]
+    this.round = 0
+    this.active = false
+    this.over = false
+    this.timers = []
+    this.block = [false, false]
+    this.shield = [false, false]
+    this.clock = 0
+  }
+  later(sec, fn) { this.timers.push({ at: this.clock + sec, fn }) }
+  start() { this.later(0.3, () => this.nextRound()) }
+  nextRound() {
+    if (this.over) return
+    this.round++
+    this.hp = [100, 100]
+    this.time = ROUND_TIME
+    this.emit({ t: 'round_start', round: this.round, hp: this.hp, score: this.score, time: ROUND_TIME, countdown: 3 })
+    this.later(3, () => { this.active = true; this.tickAt = this.clock + 1 })
+  }
+  update(dt, fighters) {
+    this.clock += dt
+    fighters.forEach((f, i) => { this.block[i] = f.block; this.shield[i] = f.shieldT > 0 })
+    const due = this.timers.filter((t) => t.at <= this.clock)
+    this.timers = this.timers.filter((t) => t.at > this.clock)
+    due.forEach((t) => t.fn())
+    if (this.active && this.clock >= this.tickAt) {
+      this.tickAt += 1
+      this.time--
+      this.emit({ t: 'tick', time: this.time })
+      if (this.time <= 0) this.endRound(this.hp[0] === this.hp[1] ? -1 : this.hp[0] > this.hp[1] ? 0 : 1, 'time')
+    }
+  }
+  hit({ from, target, dmg, move, special, fx, proj }) {
+    if (!this.active) return
+    dmg = Math.max(0, Math.min(dmg, MAX_HIT))
+    let blocked = false
+    if (this.shield[target]) { dmg = 0; blocked = true }
+    else if (this.block[target] && target !== from) {
+      dmg *= special ? 0.5 : 0.2
+      blocked = true
+      fx = fx.kb ? { kb: fx.kb * 0.3 } : {}
+    }
+    this.applyDmg(target, dmg, from, move, fx, proj, blocked)
+    if (!blocked && fx.drain > 0) {
+      const per = Math.min(fx.drain, 15) / 6
+      const round = this.round
+      for (let k = 1; k <= 6; k++) this.later(k * 0.5, () => { if (this.active && this.round === round) this.applyDmg(target, per, from, 'drain', {}, null, false) })
+    }
+  }
+  applyDmg(target, dmg, from, move, fx, proj, blocked) {
+    if (!this.active) return
+    this.hp[target] = Math.max(0, Math.round((this.hp[target] - dmg) * 10) / 10)
+    this.emit({ t: 'dmg', target, from, hp: [...this.hp], amount: dmg, blocked, move, fx, proj })
+    if (this.hp[target] <= 0) this.endRound(1 - target, 'ko')
+  }
+  endRound(winner, reason) {
+    if (!this.active) return
+    this.active = false
+    if (winner >= 0) this.score[winner]++
+    this.emit({ t: 'round_end', winner, score: [...this.score], reason, hp: [...this.hp] })
+    if (Math.max(...this.score) >= TO_WIN) {
+      this.later(2.5, () => {
+        this.over = true
+        this.emit({ t: 'match_end', winner: this.score[0] > this.score[1] ? 0 : 1, score: this.score, reason: 'ko' })
+      })
+    } else this.later(3, () => this.nextRound())
+  }
+  leave() { this.over = true; this.active = false; this.timers = [] }
+  sendState() {}
+  relay() {}
+}
+
+export class NetReferee {
+  constructor(net, emit) {
+    this.net = net
+    this.emit = emit
+    this.off = net.on((m) => {
+      if (['round_start', 'tick', 'dmg', 'round_end', 'match_end', 'opp_st', 'opp_fx', 'opp_left'].includes(m.t)) emit(m)
+    })
+  }
+  start() { this.net.send({ t: 'ready' }) }
+  update() {}
+  hit({ target, dmg, move, special, fx, proj, mySide }) {
+    this.net.send({ t: 'hit', self: target === mySide, dmg: Math.round(dmg * 10) / 10, move, special, fx, proj })
+  }
+  sendState(snap) { this.net.send(snap) }
+  relay(msg) { this.net.send({ t: 'fx', ...msg }) }
+  leave() { this.net.send({ t: 'leave' }); this.off() }
+  dispose() { this.off() }
+}

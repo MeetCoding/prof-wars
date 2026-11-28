@@ -1,0 +1,63 @@
+export const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+const WS = API.replace(/^http/, 'ws')
+
+export async function login(username) {
+  const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
+  const token = saved && saved.name.toLowerCase() === username.trim().toLowerCase() ? saved.token : undefined
+  let res
+  try {
+    res = await fetch(`${API}/api/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, token }),
+    })
+  } catch {
+    throw new Error('Can’t reach the game server. It may be waking up, so try again in 30 seconds.')
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'That name didn’t work. Try another.')
+  localStorage.setItem('pw.session', JSON.stringify({ name: data.name, token: data.token }))
+  return data
+}
+
+// Tiny reconnecting WebSocket client with a listener set.
+export class Net {
+  constructor(token) {
+    this.token = token
+    this.listeners = new Set()
+    this.queue = []
+    this.closed = false
+    this.status = 'connecting'
+    this.connect()
+    this.ping = setInterval(() => this.send({ t: 'ping', ts: Date.now() }), 20000)
+  }
+  connect() {
+    const ws = new WebSocket(`${WS}/ws/${this.token}`)
+    this.ws = ws
+    ws.onopen = () => {
+      this.status = 'open'
+      this.retry = 0
+      this.queue.splice(0).forEach((m) => ws.send(m))
+      this.emit({ t: '_status', status: 'open' })
+    }
+    ws.onmessage = (e) => {
+      let m
+      try { m = JSON.parse(e.data) } catch { return }
+      if (m.t === 'error' && (m.code === 'auth' || m.code === 'replaced')) this.closed = true
+      this.emit(m)
+    }
+    ws.onclose = () => {
+      if (this.closed) return
+      this.status = 'reconnecting'
+      this.emit({ t: '_status', status: 'reconnecting' })
+      this.retry = Math.min((this.retry || 0) + 1, 6)
+      setTimeout(() => !this.closed && this.connect(), 500 * this.retry)
+    }
+  }
+  emit(m) { this.listeners.forEach((fn) => fn(m)) }
+  on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn) }
+  send(m) {
+    const s = JSON.stringify(m)
+    if (this.ws?.readyState === 1) this.ws.send(s)
+    else if (m.t !== 'st' && m.t !== 'ping') this.queue.push(s)
+  }
+  close() { this.closed = true; clearInterval(this.ping); this.ws?.close() }
+}

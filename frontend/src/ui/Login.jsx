@@ -1,0 +1,56 @@
+import { useState } from 'react'
+import { PROFS } from '../profs.js'
+import Silhouette from './Silhouette.jsx'
+
+export default function Login({ onLogin, notice }) {
+  const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
+  const [name, setName] = useState(saved?.name || '')
+  const [err, setErr] = useState(notice?.text || '')
+  const [busy, setBusy] = useState(false)
+
+  const submit = async (e) => {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setErr('')
+    try { await onLogin(name) } catch (x) { setErr(x.message) }
+    setBusy(false)
+  }
+
+  return (
+    <main className="page login">
+      <section className="login-copy">
+        <h1 className="title">
+          <span className="title-row">Prof</span>
+          <span className="title-row">Wars</span>
+        </h1>
+        <p className="lede">Pick a professor, walk into the lobby, and settle it in a best-of-three on the Thomason lawn.</p>
+
+        <form className="hall-ticket" onSubmit={submit}>
+          <div className="ticket-head">
+            <span>Hall ticket</span>
+            <span className="ticket-no">Exam: End-sem brawl</span>
+          </div>
+          <label htmlFor="name">Your name on the scoreboard</label>
+          <input
+            id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={16} autoComplete="nickname"
+            placeholder="e.g. backbencher_42" autoFocus spellCheck={false}
+          />
+          <p className="hint">No password. Use any name nobody is playing as right now.</p>
+          {err && <p className="error" role="alert">{err}</p>}
+          <button className="btn btn-primary" disabled={busy || name.trim().length < 2}>
+            {busy ? 'Checking the register…' : 'Enter campus'}
+          </button>
+        </form>
+      </section>
+      <section className="login-art" aria-hidden="true">
+        <div className="lineup">
+          {[PROFS[4], PROFS[5], PROFS[3]].map((p, i) => (
+            <div key={p.id} className={`lineup-${i}`}><Silhouette prof={p} animate size={i === 1 ? 190 : 150} face={i === 2 ? -1 : 1} /></div>
+          ))}
+        </div>
+        <p className="margin-note">attendance: 9 profs present</p>
+      </section>
+    </main>
+  )
+}

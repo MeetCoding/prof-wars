@@ -1,0 +1,124 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Net, login } from './net.js'
+import { PROF, PROFS } from './profs.js'
+import Login from './ui/Login.jsx'
+import Select from './ui/Select.jsx'
+import Lobby from './ui/Lobby.jsx'
+import Fight from './ui/Fight.jsx'
+import Result from './ui/Result.jsx'
+
+export default function App() {
+  const [screen, setScreen] = useState('login')
+  const [me, setMe] = useState(null) // { name, token }
+  const [prof, setProf] = useState(() => localStorage.getItem('pw.prof') || 'akhilesh')
+  const [players, setPlayers] = useState([])
+  const [invites, setInvites] = useState([])
+  const [sent, setSent] = useState(new Set())
+  const [chat, setChat] = useState([])
+  const [notice, setNotice] = useState(null)
+  const [conn, setConn] = useState('connecting')
+  const [match, setMatch] = useState(null)
+  const [result, setResult] = useState(null)
+  const net = useRef(null)
+  const screenRef = useRef(screen)
+  screenRef.current = screen
+
+  const flash = useCallback((text) => setNotice({ text, key: Math.random() }), [])
+
+  const onLogin = async (name) => {
+    const data = await login(name)
+    setMe({ name: data.name, token: data.token })
+    const n = new Net(data.token)
+    net.current = n
+    n.on((m) => {
+      switch (m.t) {
+        case '_status': setConn(m.status); break
+        case 'welcome': setConn('open'); setChat(m.chat || []); n.send({ t: 'prof', prof: localStorage.getItem('pw.prof') || 'akhilesh' }); break
+        case 'lobby': setPlayers(m.players); break
+        case 'invite': setInvites((v) => [...v.filter((i) => i.from !== m.from), { from: m.from, prof: m.prof }]); break
+        case 'invite_cancel': setInvites((v) => v.filter((i) => i.from !== m.from)); break
+        case 'declined': setSent((s) => { const c = new Set(s); c.delete(m.by.toLowerCase()); return c }); flash(`${m.by} declined your challenge.`); break
+        case 'chat': setChat((c) => [...c.slice(-59), m]); break
+        case 'error':
+          if (m.code === 'auth' || m.code === 'replaced') { flash(m.msg); setScreen('login'); n.close() }
+          else flash(m.msg)
+          break
+        case 'match':
+          setInvites([]); setSent(new Set())
+          setMatch({ mode: 'online', side: m.side, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof] } })
+          setScreen('fight')
+          break
+      }
+    })
+    setScreen(localStorage.getItem('pw.prof') ? 'lobby' : 'select')
+  }
+
+  useEffect(() => () => net.current?.close(), [])
+
+  const pickProf = (id) => {
+    setProf(id)
+    localStorage.setItem('pw.prof', id)
+    net.current?.send({ t: 'prof', prof: id })
+  }
+
+  const practice = (level) => {
+    const others = PROFS.filter((p) => p.id !== prof)
+    const opp = others[Math.floor(Math.random() * others.length)]
+    net.current?.send({ t: 'status', status: 'practice' })
+    setMatch({ mode: 'bot', side: 0, level, you: { name: me.name, prof: PROF[prof] }, opp: { name: `Bot (${level < 0.35 ? 'easy' : level > 0.7 ? 'hard' : 'normal'})`, prof: opp } })
+    setScreen('fight')
+  }
+
+  const challenge = (name) => {
+    net.current.send({ t: 'challenge', to: name })
+    setSent((s) => new Set(s).add(name.toLowerCase()))
+  }
+  const cancelChallenge = (name) => {
+    net.current.send({ t: 'challenge_cancel', to: name })
+    setSent((s) => { const c = new Set(s); c.delete(name.toLowerCase()); return c })
+  }
+  const answer = (from, ok) => {
+    net.current.send({ t: ok ? 'accept' : 'decline', from })
+    setInvites((v) => v.filter((i) => i.from !== from))
+  }
+
+  const endFight = (r) => {
+    setResult({ ...r, mode: match.mode, match })
+    if (match.mode === 'bot') net.current?.send({ t: 'status', status: 'idle' })
+    setScreen('result')
+  }
+
+  const toLobby = () => {
+    net.current?.send({ t: 'status', status: 'idle' })
+    setMatch(null)
+    setScreen('lobby')
+  }
+
+  return (
+    <div className={`app screen-${screen}`}>
+      {screen === 'login' && <Login onLogin={onLogin} notice={notice} />}
+      {screen === 'select' && <Select prof={prof} onPick={pickProf} onDone={() => setScreen('lobby')} />}
+      {screen === 'lobby' && (
+        <Lobby
+          me={me} prof={PROF[prof]} players={players} invites={invites} sent={sent} chat={chat} conn={conn}
+          onChallenge={challenge} onCancel={cancelChallenge} onAnswer={answer}
+          onQueue={(on) => net.current.send({ t: on ? 'queue' : 'unqueue' })}
+          onPractice={practice} onChangeProf={() => setScreen('select')}
+          onChat={(text) => net.current.send({ t: 'chat', text })}
+        />
+      )}
+      {screen === 'fight' && match && <Fight match={match} net={net.current} onEnd={endFight} onQuit={toLobby} />}
+      {screen === 'result' && result && (
+        <Result result={result} onLobby={toLobby} onRematch={result.mode === 'bot' ? () => practice(result.match.level) : null} />
+      )}
+      {notice && screen !== 'login' && <Toast key={notice.key} text={notice.text} />}
+    </div>
+  )
+}
+
+function Toast({ text }) {
+  const [show, setShow] = useState(true)
+  useEffect(() => { const t = setTimeout(() => setShow(false), 3800); return () => clearTimeout(t) }, [])
+  if (!show) return null
+  return <div className="toast" role="status">{text}</div>
+}
