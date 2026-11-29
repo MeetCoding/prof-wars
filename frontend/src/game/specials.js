@@ -115,6 +115,7 @@ export function fireSpecial(game, f, def, idx, remote = null) {
 
 // --- per-frame entity simulation (all clients move them; only the owner's client resolves hits)
 export function updateEntity(e, dt, game) {
+  e.px = e.x; e.py = e.y
   if (e.delay > 0) { e.delay -= dt; return }
   e.t += dt
   if (e.t > e.life) { e.dead = true; return }

@@ -9,6 +9,7 @@ import { Input } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
 import { loadSkin, SkinSprite } from './skins.js'
 import { loadWeapons, syncWeaponSprite, dropWeaponSprite } from './weapons.js'
+import { buildMarkers } from './markers.js'
 
 const STEP = 1 / 60
 
@@ -50,7 +51,8 @@ export class Game {
     this.fxG = new Graphics()
     this.wpLayer = new Container()
     this.popLayer = new Container()
-    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
+    this.markers = buildMarkers(!!this.opts.touch)
+    this.world.addChild(this.stage.play, this.markers.root, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
 
     const profs = [null, null]
     profs[this.side] = you.prof
@@ -82,6 +84,11 @@ export class Game {
     this.layout()
     this.onResize = () => this.layout()
     window.addEventListener('resize', this.onResize)
+    this.onKeyM = (e) => {
+      if (e.code !== 'KeyM' || /INPUT|TEXTAREA/.test(e.target?.tagName || '')) return
+      this.toast(this.markers.toggle() ? 'Ledge and climb markers on' : 'Ledge and climb markers off (M)')
+    }
+    window.addEventListener('keydown', this.onKeyM)
     this.acc = 0
     this.sendAcc = 0
     if (this.destroyed) return
@@ -108,12 +115,15 @@ export class Game {
   // camera follows both fighters and zooms out (down to the whole campus) when they split up
   updateCamera(dt, snap) {
     const [a, b] = this.fighters
+    for (const f of this.fighters) {
+      if (f.anchorY === undefined || f.onGround || f.climbing || f.y > f.anchorY || f.y < f.anchorY - 420) f.anchorY = f.y
+    }
     const needW = Math.abs(a.x - b.x) + 900
-    const needH = Math.abs(a.y - b.y) + Math.max(a.H, b.H) + 420
+    const needH = Math.abs(a.anchorY - b.anchorY) + Math.max(a.H, b.H) + 520
     const zoom = Math.max(this.zoomMin, Math.min(1, this.viewW / needW, this.viewH / needH))
     const VW = this.viewW / zoom, VH = this.viewH / zoom
     const cx = (a.x + b.x) / 2
-    const cy = (Math.min(a.y - a.H, b.y - b.H) + Math.max(a.y, b.y)) / 2
+    const cy = (Math.min(a.anchorY - a.H, b.anchorY - b.H) + Math.max(a.anchorY, b.anchorY)) / 2
     const t = {
       x: Math.max(0, Math.min(WORLD_W - VW, cx - VW / 2)),
       y: Math.max(0, Math.min(WORLD_H - VH, cy - VH * 0.48)),
@@ -121,7 +131,7 @@ export class Game {
     }
     if (!this.cam || snap) this.cam = t
     else {
-      const k = Math.min(1, dt * 5)
+      const k = 1 - Math.exp(-dt * 4.5)
       this.cam.zoom += (t.zoom - this.cam.zoom) * k
       const VW2 = this.viewW / this.cam.zoom, VH2 = this.viewH / this.cam.zoom
       this.cam.x += (t.x - this.cam.x) * k
@@ -281,7 +291,7 @@ export class Game {
     // network state at 20 Hz
     if (this.opts.mode === 'online') {
       this.sendAcc += dt
-      if (this.sendAcc >= 0.05) { this.sendAcc = 0; this.ref.sendState(this.me.snapshot()) }
+      if (this.sendAcc >= 1 / 30) { this.sendAcc = 0; this.ref.sendState(this.me.snapshot()) }
     }
     const e = this.hud.energy
     const ne = [Math.floor(this.fighters[0].energy), Math.floor(this.fighters[1].energy)]
@@ -303,6 +313,22 @@ export class Game {
   }
 
   draw(dt) {
+    // render between the last two 60 Hz physics steps (smooth on 90/120/144 Hz screens)
+    const alpha = Math.max(0, Math.min(1, this.acc / STEP))
+    const saved = []
+    const lerpTo = (o) => {
+      if (o.px === undefined) return
+      saved.push([o, o.x, o.y])
+      o.x = o.px + (o.x - o.px) * alpha
+      o.y = o.py + (o.y - o.py) * alpha
+    }
+    this.fighters.forEach(lerpTo)
+    this.entities.forEach(lerpTo)
+    this.drawFrame(dt)
+    for (const [o, x, y] of saved) { o.x = x; o.y = y }
+  }
+
+  drawFrame(dt) {
     // camera
     const cam = this.updateCamera(dt)
     const sc = this.s0 * cam.zoom
@@ -313,6 +339,7 @@ export class Game {
     this.world.x = -cam.x * sc + sx
     this.world.y = -cam.y * sc + sy
     this.stage.update(cam, this.s0)
+    this.markers.update(this.me, performance.now() / 1000, cam.zoom)
 
     // shadows
     const sh = this.shadows
@@ -398,6 +425,7 @@ export class Game {
     this.openGate?.()
     this.input.detach()
     window.removeEventListener('resize', this.onResize)
+    window.removeEventListener('keydown', this.onKeyM)
     this.ref?.dispose?.()
     if (this.app) { this.app.destroy(true, { children: true }); this.app = null }
   }

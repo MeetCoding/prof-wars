@@ -20,6 +20,15 @@ export const K = 1.25
 // one-way platforms: land from above, drop through with down
 export const PLATFORMS = STAGE.platforms.map((p) => ({ x0: p.x, x1: p.x + p.w, y: p.y, name: p.name }))
 // columns, drainpipes, the tower ladder and the dome ribs: hold up to climb
-export const CLIMBS = STAGE.climb_zones.map((z) => ({ x0: z.x, x1: z.x + z.w, y0: z.y, y1: z.y + z.h, name: z.name }))
+// neighbouring columns of a portico merge into one wide climbable face
+export const CLIMBS = STAGE.climb_zones
+  .map((z) => ({ x0: z.x, x1: z.x + z.w, y0: z.y, y1: z.y + z.h, name: z.name }))
+  .sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0)
+  .reduce((out, z) => {
+    const last = out.at(-1)
+    if (last && Math.abs(last.y0 - z.y0) < 20 && Math.abs(last.y1 - z.y1) < 20 && z.x0 - last.x1 < 28) last.x1 = Math.max(last.x1, z.x1)
+    else out.push({ ...z })
+    return out
+  }, [])
 
 export const SPAWN = [WORLD_W / 2 - 420, WORLD_W / 2 + 420]

@@ -15,7 +15,7 @@ cd frontend && npm install && npm run dev   # uses VITE_API_URL, default http://
 ## Controls
 
 PC players get a "How to fight" card before each match (press H to see it again).
-A / D move, W or Space jump (onto balconies, ledges and roofs), hold W to climb columns, drainpipes, the dome and the tower ladder, S crouch (dodges punches; on a ledge, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
+A / D move, Space jump (tap for a short hop, hold for full height), hold W to climb anything with green rails (Space jumps off), S crouch (dodges punches; on a ledge, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar), M hides the ledge and climb markers. Phones get on-screen buttons in landscape.
 
 ## Art
 

@@ -13,11 +13,18 @@ export class Bot {
   }
 
   read(dt, game) {
+    const res = this.decide(dt, game)
+    if (res.pressed?.jump) { this.jumpHold = 0.45; res.jump = true }
+    return res
+  }
+
+  decide(dt, game) {
     const f = this.f
     const o = game.opponentOf(f)
     this.think -= dt
     this.holdT -= dt
-    const out = { ...this.plan, pressed: {} }
+    this.jumpHold = Math.max(0, (this.jumpHold || 0) - dt)
+    const out = { ...this.plan, jump: this.jumpHold > 0, pressed: {} }
     if (!o || !game.fighting) return { pressed: {} }
     if (this.think > 0) return out
     this.think = 0.22 - this.level * 0.12 + Math.random() * 0.1
@@ -42,7 +49,7 @@ export class Bot {
           return !best || d < best.d ? { z, d, zx } : best
         }, null)
         if (z) plan[z.zx > f.x ? 'right' : 'left'] = true
-        if (r < 0.08) out.pressed.up = true
+        if (r < 0.08) out.pressed.jump = true
       }
       if (f.energy >= SPECIAL_COST && r < 0.15) out.pressed.s1 = true
       this.plan = plan
@@ -51,7 +58,7 @@ export class Bot {
     if (o.y > f.y + 160 && f.onGround && f.y < FLOOR - 1) { out.pressed.down = true; return out }
     const threat = game.entities.find((e) => !e.nohit && e.target === f.side && Math.abs(e.x - f.x) < 260 && Math.sign(f.x - e.x) === Math.sign(e.vx || 0))
     if (threat && r < 0.35 + this.level * 0.45) {
-      if (threat.ground) out.pressed.up = true
+      if (threat.ground) out.pressed.jump = true
       else plan.block = true
       this.plan = plan
       return { ...plan, pressed: out.pressed }
@@ -66,13 +73,13 @@ export class Bot {
       if (i !== undefined) out.pressed[i === 0 ? 's1' : 's2'] = true
     } else if (dist > reach * 1.05) {
       plan[dir > 0 ? 'right' : 'left'] = true
-      if (r < 0.06) out.pressed.up = true
+      if (r < 0.06) out.pressed.jump = true
     } else {
       if (r < 0.12) plan[dir > 0 ? 'left' : 'right'] = true // step back
       else if (o.crouch || r < 0.45) out.pressed.kick = true
       else if (r < 0.85) out.pressed.punch = true
       else if (r < 0.93) plan.down = true
-      else out.pressed.up = true
+      else out.pressed.jump = true
     }
     this.plan = plan
     return { ...plan, pressed: out.pressed }

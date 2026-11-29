@@ -1,10 +1,10 @@
 const KEYS = {
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
-  ArrowUp: 'up', KeyW: 'up', Space: 'up', ArrowDown: 'down', KeyS: 'down',
+  ArrowUp: 'up', KeyW: 'up', Space: 'jump', ArrowDown: 'down', KeyS: 'down',
   KeyJ: 'punch', KeyK: 'kick', KeyL: 'block', ShiftLeft: 'block', ShiftRight: 'block',
   KeyU: 's1', KeyI: 's2',
 }
-const EDGE = new Set(['up', 'down', 'punch', 'kick', 's1', 's2'])
+const EDGE = new Set(['jump', 'down', 'punch', 'kick', 's1', 's2'])
 
 // Shared by keyboard and the on-screen touch controls.
 export class Input {
