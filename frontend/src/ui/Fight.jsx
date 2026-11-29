@@ -108,19 +108,18 @@ function Manual({ prof, online, first, onClose }) {
       <table>
         <tbody>
           <tr><td><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd></td><td>Move</td></tr>
-          <tr><td><kbd>Space</kbd></td><td>Jump. Tap for a short hop, hold for full height</td></tr>
-          <tr><td>Hold <kbd>W</kbd></td><td>Climb anything with green rails. <kbd>Space</kbd> jumps off</td></tr>
+          <tr><td><kbd>W</kbd> or <kbd>Space</kbd></td><td>Jump. Hold for full height to land on a roof; tap for a short hop</td></tr>
           <tr><td><kbd>S</kbd></td><td>Crouch. On a ledge, drop down</td></tr>
           <tr><td><kbd>J</kbd></td><td>Punch</td></tr>
           <tr><td><kbd>K</kbd></td><td>Kick</td></tr>
           <tr><td>Hold <kbd>L</kbd> or <kbd>Shift</kbd></td><td>Block</td></tr>
           <tr><td><kbd>U</kbd></td><td>{s1.name}: {s1.blurb}</td></tr>
           <tr><td><kbd>I</kbd></td><td>{s2.name}: {s2.blurb}</td></tr>
-          <tr><td><kbd>H</kbd> / <kbd>M</kbd></td><td>Show these controls / hide the stage markers</td></tr>
+          <tr><td><kbd>H</kbd></td><td>Show these controls again</td></tr>
         </tbody>
       </table>
       <ul className="tips">
-        <li><span className="key-ledge">Yellow edges</span> are ledges you can land on. <span className="key-climb">Green rails</span> can be climbed.</li>
+        <li>Every roof is one full jump up. The ECE tower has steps on alternate sides all the way to the top.</li>
         <li>Crouching dodges punches. Kicks hit crouchers. Tap attacks in a rhythm to chain them.</li>
         <li>Specials cost half the yellow energy bar. It fills over time and when you hit or get hit.</li>
         <li>Best of three rounds, 60 seconds each.</li>
@@ -168,7 +167,7 @@ function TouchPad({ game, prof, energy }) {
   return (
     <div className="touch" onContextMenu={(e) => e.preventDefault()}>
       <div className="pad">
-        <button className="t t-up" {...hold('up')} aria-label="Climb">▲</button>
+        <button className="t t-up" {...hold('jump')} aria-label="Jump">▲</button>
         <button className="t t-left" {...hold('left')} aria-label="Left">◀</button>
         <button className="t t-right" {...hold('right')} aria-label="Right">▶</button>
         <button className="t t-down" {...hold('down')} aria-label="Crouch or drop down">▼</button>
@@ -177,7 +176,6 @@ function TouchPad({ game, prof, energy }) {
         <button className={`t t-s ${ready ? 'ready' : ''}`} style={{ '--accent': prof.css }} {...hold('s1')}>{prof.specials[0].name}</button>
         <button className={`t t-s ${ready ? 'ready' : ''}`} style={{ '--accent': prof.css }} {...hold('s2')}>{prof.specials[1].name}</button>
         <button className="t t-block" {...hold('block')}>Block</button>
-        <button className="t t-jump" {...hold('jump')}>Jump</button>
         <button className="t t-kick" {...hold('kick')}>Kick</button>
         <button className="t t-punch" {...hold('punch')}>Punch</button>
       </div>

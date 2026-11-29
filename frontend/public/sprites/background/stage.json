@@ -53,402 +53,99 @@
    "height": 2160
   }
  ],
- "camera": "cameraX in 0..1920, cameraY in 0..1080 (world 3840x2160, view 1920x1080). Draw each layer at (-cameraX*parallax, -cameraY*parallax). Play-plane coordinates (fighters, platforms, climb zones) use parallax 1.",
+ "camera": "cameraX in 0..1920, cameraY in 0..1080. Draw each layer at (-cameraX*parallax, -cameraY*parallax).",
  "platforms": [
   {
-   "x": 1359,
-   "y": 1014,
-   "w": 462,
-   "name": "dome_drum"
+   "name": "library_roof",
+   "x": 150,
+   "w": 760,
+   "y": 1620
   },
   {
-   "x": 1524,
-   "y": 620,
-   "w": 132,
-   "name": "lantern_cap"
-  },
-  {
-   "x": 681,
-   "y": 1528,
-   "w": 112,
-   "name": "wingL1_balcony1"
-  },
-  {
-   "x": 510,
-   "y": 1720,
-   "w": 350,
-   "name": "wingL1_stringcourse"
-  },
-  {
-   "x": 504,
-   "y": 1206,
-   "w": 362,
-   "name": "wingL1_roof"
-  },
-  {
-   "x": 1231,
-   "y": 1528,
-   "w": 112,
-   "name": "wingL2_balcony1"
-  },
-  {
-   "x": 1100,
-   "y": 1720,
-   "w": 270,
-   "name": "wingL2_stringcourse"
-  },
-  {
-   "x": 1094,
-   "y": 1206,
-   "w": 282,
-   "name": "wingL2_roof"
-  },
-  {
-   "x": 2001,
-   "y": 1528,
-   "w": 112,
-   "name": "wingR2_balcony1"
-  },
-  {
-   "x": 1870,
-   "y": 1720,
-   "w": 270,
-   "name": "wingR2_stringcourse"
-  },
-  {
-   "x": 1864,
-   "y": 1206,
-   "w": 282,
-   "name": "wingR2_roof"
-  },
-  {
-   "x": 2551,
-   "y": 1528,
-   "w": 112,
-   "name": "wingR1_balcony1"
-  },
-  {
-   "x": 2380,
-   "y": 1720,
-   "w": 350,
-   "name": "wingR1_stringcourse"
-  },
-  {
-   "x": 2374,
-   "y": 1206,
-   "w": 362,
-   "name": "wingR1_roof"
-  },
-  {
-   "x": 224,
-   "y": 1226,
-   "w": 312,
-   "name": "pavL_roof"
-  },
-  {
-   "x": 224,
-   "y": 1710,
-   "w": 312,
-   "name": "pavL_terrace"
-  },
-  {
-   "x": 280,
-   "y": 1528,
+   "name": "library_canopy",
+   "x": 430,
    "w": 200,
-   "name": "pavL_balcony"
+   "y": 1500
   },
   {
-   "x": 2704,
-   "y": 1226,
-   "w": 312,
-   "name": "pavR_roof"
+   "name": "thomason_wing_west",
+   "x": 1170,
+   "w": 440,
+   "y": 1620
   },
   {
-   "x": 2704,
-   "y": 1710,
-   "w": 312,
-   "name": "pavR_terrace"
+   "name": "thomason_portico",
+   "x": 1610,
+   "w": 500,
+   "y": 1600
   },
   {
-   "x": 2760,
-   "y": 1528,
+   "name": "thomason_wing_east",
+   "x": 2110,
+   "w": 440,
+   "y": 1620
+  },
+  {
+   "name": "thomason_dome_drum",
+   "x": 1700,
+   "w": 320,
+   "y": 1440
+  },
+  {
+   "name": "thomason_lantern",
+   "x": 1805,
+   "w": 110,
+   "y": 1290
+  },
+  {
+   "name": "ece_step_1",
+   "x": 2640,
+   "w": 130,
+   "y": 1770
+  },
+  {
+   "name": "ece_step_2",
+   "x": 2950,
+   "w": 130,
+   "y": 1510
+  },
+  {
+   "name": "ece_step_3",
+   "x": 2640,
+   "w": 130,
+   "y": 1250
+  },
+  {
+   "name": "ece_step_4",
+   "x": 2950,
+   "w": 130,
+   "y": 990
+  },
+  {
+   "name": "ece_top",
+   "x": 2700,
+   "w": 320,
+   "y": 740
+  },
+  {
+   "name": "civil_roof",
+   "x": 3170,
+   "w": 620,
+   "y": 1640
+  },
+  {
+   "name": "civil_fin_deck",
+   "x": 3380,
    "w": 200,
-   "name": "pavR_balcony"
+   "y": 1520
   },
   {
-   "x": 832,
-   "y": 1150,
-   "w": 296,
-   "name": "porticoL_attic"
-  },
-  {
-   "x": 2112,
-   "y": 1150,
-   "w": 296,
-   "name": "porticoR_attic"
-  },
-  {
-   "x": 1340,
-   "y": 1210,
-   "w": 560,
-   "name": "porticoC_entablature"
-  },
-  {
-   "x": 3055,
-   "y": 1770,
-   "w": 100,
-   "name": "tower_slab1"
-  },
-  {
-   "x": 3285,
-   "y": 1500,
-   "w": 100,
-   "name": "tower_slab2"
-  },
-  {
-   "x": 3055,
-   "y": 1230,
-   "w": 100,
-   "name": "tower_slab3"
-  },
-  {
-   "x": 3285,
-   "y": 960,
-   "w": 100,
-   "name": "tower_slab4"
-  },
-  {
-   "x": 3055,
-   "y": 690,
-   "w": 100,
-   "name": "tower_slab5"
-  },
-  {
-   "x": 3285,
-   "y": 420,
-   "w": 100,
-   "name": "tower_slab6"
-  },
-  {
-   "x": 3061,
-   "y": 294,
-   "w": 317,
-   "name": "tower_balcony"
-  },
-  {
-   "x": 3055,
-   "y": 160,
-   "w": 329,
-   "name": "tower_roof"
-  },
-  {
-   "x": 3350,
-   "y": 1260,
-   "w": 490,
-   "name": "ece_roof"
-  },
-  {
-   "x": 3340,
-   "y": 1740,
-   "w": 500,
-   "name": "ece_sunshade1"
-  },
-  {
-   "x": 3340,
-   "y": 1528,
-   "w": 500,
-   "name": "ece_sunshade2"
-  },
-  {
+   "name": "ground",
    "x": 0,
-   "y": 2040,
    "w": 3840,
-   "name": "ground"
+   "y": 2040
   }
  ],
- "climb_zones": [
-  {
-   "x": 1555,
-   "y": 816,
-   "w": 70,
-   "h": 198,
-   "name": "dome_ribs"
-  },
-  {
-   "x": 862,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col0"
-  },
-  {
-   "x": 900,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col1"
-  },
-  {
-   "x": 938,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col2"
-  },
-  {
-   "x": 977,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col3"
-  },
-  {
-   "x": 1015,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col4"
-  },
-  {
-   "x": 1054,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoL_col5"
-  },
-  {
-   "x": 2142,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col0"
-  },
-  {
-   "x": 2180,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col1"
-  },
-  {
-   "x": 2218,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col2"
-  },
-  {
-   "x": 2257,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col3"
-  },
-  {
-   "x": 2295,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col4"
-  },
-  {
-   "x": 2334,
-   "y": 1290,
-   "w": 44,
-   "h": 710,
-   "name": "porticoR_col5"
-  },
-  {
-   "x": 1374,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col0"
-  },
-  {
-   "x": 1437,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col1"
-  },
-  {
-   "x": 1500,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col2"
-  },
-  {
-   "x": 1564,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col3"
-  },
-  {
-   "x": 1627,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col4"
-  },
-  {
-   "x": 1691,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col5"
-  },
-  {
-   "x": 1754,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col6"
-  },
-  {
-   "x": 1818,
-   "y": 1280,
-   "w": 48,
-   "h": 720,
-   "name": "porticoC_col7"
-  },
-  {
-   "x": 514,
-   "y": 1220,
-   "w": 40,
-   "h": 810,
-   "name": "pipeL1"
-  },
-  {
-   "x": 1326,
-   "y": 1220,
-   "w": 40,
-   "h": 810,
-   "name": "pipeL2"
-  },
-  {
-   "x": 1874,
-   "y": 1220,
-   "w": 40,
-   "h": 810,
-   "name": "pipeR2"
-  },
-  {
-   "x": 2686,
-   "y": 1220,
-   "w": 40,
-   "h": 810,
-   "name": "pipeR1"
-  },
-  {
-   "x": 3116,
-   "y": 320,
-   "w": 50,
-   "h": 1710,
-   "name": "tower_ladder"
-  }
- ],
- "platform_note": "Platforms are one-way (land from above, drop through with down). y is the standing surface. Vertical gaps are 250-300px, so a jump of ~320px reaches the next ledge; climb zones (columns, drainpipes, tower ladder, dome ribs) let fighters climb straight up."
+ "climb_zones": [],
+ "platform_note": "One-way roofs: land from above, drop through with S. A full jump (~470 px) reaches any roof from below it."
 }

@@ -15,11 +15,15 @@ cd frontend && npm install && npm run dev   # uses VITE_API_URL, default http://
 ## Controls
 
 PC players get a "How to fight" card before each match (press H to see it again).
-A / D move, Space jump (tap for a short hop, hold for full height), hold W to climb anything with green rails (Space jumps off), S crouch (dodges punches; on a ledge, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar), M hides the ledge and climb markers. Phones get on-screen buttons in landscape.
+A / D move, W, ↑ or Space jump (hold for a full jump onto a roof, tap for a short hop), S crouch (dodges punches; on a roof, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
+
+## Stage
+
+A low IIT Roorkee skyline drawn as pixel art by `tools/stage/build_stage.py`: Mahatma Gandhi Central Library, the James Thomason Building (wings, portico, dome drum and clock lantern), the ECE tower and a Kanvinde-style Civil Engineering block. Every roof is one full jump above the ground or the step below it; only the ECE tower has steps, on alternating sides. The script writes the layers to `frontend/public/sprites/background/` and the platform list to `frontend/src/game/stage.json`; rerun it after editing the layout.
 
 ## Art
 
-`frontend/public/sprites/` holds the Prof Wars art from the project folder's `assets/sprites/`: the half-size character atlases (`characters/<id>@0.5x.*`), weapon sheets, the IIT Roorkee stage layers plus `stage.json`, and the portraits (resized to 220 px). The stage's platforms and climb zones come from `frontend/src/game/stage.json`; keep it in sync with `background/stage.json` if the stage is rebuilt. If an atlas fails to load, that fighter falls back to a drawn silhouette.
+`frontend/public/sprites/` also holds the Prof Wars character atlases (`characters/<id>@0.5x.*`), weapon sheets and portraits (resized to 220 px) from the project folder's `assets/sprites/`. If an atlas fails to load, that fighter falls back to a drawn silhouette.
 
 ## Notes
 

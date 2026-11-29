@@ -196,7 +196,7 @@ kbd { font-family: var(--body); font-size: 0.8em; font-weight: 700; border: 1.5p
 .acts .t { width: 66px; height: 66px; }
 .t-s { font-size: 10px; padding: 4px; opacity: 0.55; }
 .t-s.ready { opacity: 1; border-color: var(--accent); box-shadow: 0 0 14px var(--accent); }
-.acts { grid-template-areas: 's1 s2 block' 'jump kick punch'; }
+.acts { grid-template-areas: 's1 s2 block' '. kick punch'; }
 .acts .t-s:first-child { grid-area: s1; } .acts .t-s:nth-child(2) { grid-area: s2; }
 .t-block { grid-area: block; }
 .t-jump { grid-area: jump; background: rgba(61, 255, 168, 0.2); }

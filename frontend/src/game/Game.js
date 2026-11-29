@@ -9,7 +9,6 @@ import { Input } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
 import { loadSkin, SkinSprite } from './skins.js'
 import { loadWeapons, syncWeaponSprite, dropWeaponSprite } from './weapons.js'
-import { buildMarkers } from './markers.js'
 
 const STEP = 1 / 60
 
@@ -51,8 +50,7 @@ export class Game {
     this.fxG = new Graphics()
     this.wpLayer = new Container()
     this.popLayer = new Container()
-    this.markers = buildMarkers(!!this.opts.touch)
-    this.world.addChild(this.stage.play, this.markers.root, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
+    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
 
     const profs = [null, null]
     profs[this.side] = you.prof
@@ -84,11 +82,7 @@ export class Game {
     this.layout()
     this.onResize = () => this.layout()
     window.addEventListener('resize', this.onResize)
-    this.onKeyM = (e) => {
-      if (e.code !== 'KeyM' || /INPUT|TEXTAREA/.test(e.target?.tagName || '')) return
-      this.toast(this.markers.toggle() ? 'Ledge and climb markers on' : 'Ledge and climb markers off (M)')
-    }
-    window.addEventListener('keydown', this.onKeyM)
+
     this.acc = 0
     this.sendAcc = 0
     if (this.destroyed) return
@@ -339,7 +333,6 @@ export class Game {
     this.world.x = -cam.x * sc + sx
     this.world.y = -cam.y * sc + sy
     this.stage.update(cam, this.s0)
-    this.markers.update(this.me, performance.now() / 1000, cam.zoom)
 
     // shadows
     const sh = this.shadows
@@ -425,7 +418,6 @@ export class Game {
     this.openGate?.()
     this.input.detach()
     window.removeEventListener('resize', this.onResize)
-    window.removeEventListener('keydown', this.onKeyM)
     this.ref?.dispose?.()
     if (this.app) { this.app.destroy(true, { children: true }); this.app = null }
   }
