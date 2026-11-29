@@ -1,7 +1,32 @@
 export const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
 const WS = API.replace(/^http/, 'ws')
 
+// Render's free plan sleeps after 15 idle minutes and takes ~30-60 s to boot.
+// Ping it as soon as the page opens so it's usually awake by the time someone types a name.
+let wake = null
+export function wakeServer(onTick) {
+  if (!wake) {
+    wake = (async () => {
+      const t0 = Date.now()
+      while (Date.now() - t0 < 120000) {
+        try {
+          const ctl = new AbortController()
+          const to = setTimeout(() => ctl.abort(), 8000)
+          const r = await fetch(`${API}/api/health`, { signal: ctl.signal, cache: 'no-store' })
+          clearTimeout(to)
+          if (r.ok) return true
+        } catch { /* still booting */ }
+        await new Promise((r) => setTimeout(r, 2000))
+      }
+      wake = null
+      return false
+    })()
+  }
+  return wake
+}
+
 export async function login(username) {
+  if (!(await wakeServer())) throw new Error('The game server didn’t wake up. Check your connection and try again.')
   const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
   const token = saved && saved.name.toLowerCase() === username.trim().toLowerCase() ? saved.token : undefined
   let res

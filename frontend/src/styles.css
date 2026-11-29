@@ -282,3 +282,6 @@ kbd { font-family: var(--body); font-size: 0.8em; font-weight: 700; border: 1.5p
 .manual-foot label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
 .manual-foot .wait { font-size: 13px; color: var(--muted); }
 .help-btn { position: absolute; top: 84px; right: max(16px, env(safe-area-inset-right)); background: rgba(0, 0, 0, 0.5); color: #fff; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 6px; padding: 4px 10px; font-size: 14px; cursor: pointer; }
+
+.server-status { margin: 10px 0 0; font-size: 14px; color: var(--ink); display: flex; gap: 8px; align-items: baseline; }
+.server-status .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--hl); border: 2px solid var(--black); animation: wait 1s ease-in-out infinite alternate; }

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Net, login } from './net.js'
+import { Net, login, wakeServer } from './net.js'
+
+wakeServer() // start waking the backend the moment the page loads
 import { PROF, PROFS } from './profs.js'
 import Login from './ui/Login.jsx'
 import Select from './ui/Select.jsx'

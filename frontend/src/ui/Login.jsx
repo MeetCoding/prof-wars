@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { wakeServer } from '../net.js'
 import { PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
 
@@ -7,6 +8,18 @@ export default function Login({ onLogin, notice }) {
   const [name, setName] = useState(saved?.name || '')
   const [err, setErr] = useState(notice?.text || '')
   const [busy, setBusy] = useState(false)
+  const [server, setServer] = useState('checking') // checking | waking | ready | down
+  const [secs, setSecs] = useState(0)
+
+  useEffect(() => {
+    let live = true
+    const t0 = Date.now()
+    // only call it "waking up" if the first answer takes more than ~1.5 s
+    const slow = setTimeout(() => live && setServer((s) => (s === 'checking' ? 'waking' : s)), 1500)
+    const tick = setInterval(() => live && setSecs(Math.round((Date.now() - t0) / 1000)), 1000)
+    wakeServer().then((ok) => { if (live) { setServer(ok ? 'ready' : 'down'); clearInterval(tick) } })
+    return () => { live = false; clearTimeout(slow); clearInterval(tick) }
+  }, [])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -37,9 +50,15 @@ export default function Login({ onLogin, notice }) {
             placeholder="e.g. backbencher_42" autoFocus spellCheck={false}
           />
           <p className="hint">No password. Use any name nobody is playing as right now.</p>
+          {server === 'waking' && (
+            <p className="server-status" role="status">
+              <span className="dot" /> The game server was asleep and is starting up ({secs}s). This takes up to a minute; you can type your name meanwhile.
+            </p>
+          )}
+          {server === 'down' && <p className="error">Can’t reach the game server. Refresh the page to try again.</p>}
           {err && <p className="error" role="alert">{err}</p>}
           <button className="btn btn-primary" disabled={busy || name.trim().length < 2}>
-            {busy ? 'Checking the register…' : 'Enter campus'}
+            {busy ? (server === 'ready' ? 'Checking the register…' : `Waking the server… ${secs}s`) : 'Enter campus'}
           </button>
         </form>
       </section>
