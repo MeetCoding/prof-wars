@@ -1,4 +1,4 @@
-import { FLOOR, WALL_L, WALL_R, GRAVITY, JUMP_V, WALK, PLATFORMS, SPECIAL_COST } from './constants.js'
+import { FLOOR, WALL_L, WALL_R, GRAVITY, JUMP_V, WALK, CLIMB, PLATFORMS, CLIMBS, SPECIAL_COST, SPAWN } from './constants.js'
 import { ANIMS } from './rig.js'
 import { fireSpecial, SPECIAL_ANIM, SPECIAL_FIRE_T } from './specials.js'
 
@@ -17,7 +17,7 @@ export class Fighter {
     this.prof = prof
     this.ctrl = ctrl // 'local' | 'bot' | 'remote'
     this.energy = 0
-    this.reset(side === 0 ? 480 : 1120, side === 0 ? 1 : -1)
+    this.reset(SPAWN[side], side === 0 ? 1 : -1)
   }
 
   get H() { return this.prof.height }
@@ -31,13 +31,14 @@ export class Fighter {
       x, y: FLOOR, vx: 0, vy: 0, kbv: 0, face, onGround: true, dropT: 0,
       act: 'idle', actT: 0, animT: 0, crouch: false, block: false,
       stunT: 0, slowT: 0, shieldT: 0, flash: 0, hitDone: false, special: null, fired: false,
-      wig: true, frozen: false, dashT: 0, spIdx: -1,
+      wig: true, frozen: false, dashT: 0, spIdx: -1, climbing: false,
     })
   }
 
   get anim() {
     if (this.act === 'special') return this.special?.dash && this.dashT > 0 ? 'dash' : SPECIAL_ANIM[this.special?.type] || 'throw'
     if (this.stunT > 0 && this.act !== 'ko' && this.act !== 'hit') return 'stun'
+    if (this.climbing) return 'climb'
     return this.act
   }
 
@@ -85,22 +86,30 @@ export class Fighter {
       move = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) * WALK * this.prof.speed * (this.slowT > 0 ? 0.5 : 1)
       if (this.block || this.crouch) move = 0
       const pr = inp.pressed || {}
+      const zone = this.climbZone()
+      if (zone && inp.up && !this.block && !this.climbing) { this.climbing = true; this.onGround = false; this.crouch = false }
+      if (this.climbing) {
+        if (!zone) { this.climbing = false; if (inp.up) this.vy = -520 }
+        else if (move && !inp.up && !inp.down) { this.climbing = false; this.vy = 0 }
+        else { this.vy = inp.up ? -CLIMB : inp.down ? CLIMB : 0; move *= 0.25; this.crouch = false }
+      }
       if (pr.down && this.onGround && this.y < FLOOR - 1) { this.dropT = 0.25; this.onGround = false }
-      if (pr.up && this.onGround && !this.block) { this.vy = -JUMP_V; this.onGround = false; this.crouch = false }
+      if (pr.up && this.onGround && !this.block && !this.climbing) { this.vy = -JUMP_V; this.onGround = false; this.crouch = false }
       if (pr.s1 || pr.s2) {
         const i = pr.s1 ? 0 : 1
         if (this.energy >= SPECIAL_COST) this.startSpecial(i, game)
         else game.notEnough?.(this)
-      } else if (pr.punch) { this.startAttack('punch'); this.crouch = false }
-      else if (pr.kick) { this.startAttack(this.onGround ? 'kick' : 'airkick'); this.crouch = false }
+      } else if (pr.punch) { this.startAttack('punch'); this.crouch = false; this.climbing = false }
+      else if (pr.kick) { this.startAttack(this.onGround ? 'kick' : 'airkick'); this.crouch = false; this.climbing = false }
       if (!LOCKED.has(this.act)) {
-        const a = !this.onGround ? 'jump' : this.block ? 'block' : this.crouch ? 'crouch' : move ? 'walk' : 'idle'
+        const a = this.climbing ? 'jump' : !this.onGround ? 'jump' : this.block ? 'block' : this.crouch ? 'crouch' : move ? 'walk' : 'idle'
         if (a !== this.act) this.setAct(a)
       }
       if (this.onGround && opp && Math.abs(opp.x - this.x) > 8) this.face = opp.x > this.x ? 1 : -1
     } else {
       if (this.act !== 'block') this.block = false
-      if (this.stunT > 0 || this.act === 'hit') this.crouch = false
+      if (this.stunT > 0 || this.act === 'hit') { this.crouch = false; this.climbing = false }
+      if (!game.fighting) this.climbing = false
     }
 
     // walking backward plays the walk cycle in reverse
@@ -118,7 +127,10 @@ export class Fighter {
     if (Math.abs(this.kbv) < 5) this.kbv = 0
     const prevY = this.y
     this.x += (this.vx + this.kbv) * dt
-    if (!this.onGround) {
+    if (this.climbing) {
+      this.y += this.vy * dt
+      if (this.y >= FLOOR) { this.y = FLOOR; this.vy = 0; this.onGround = true; this.climbing = false }
+    } else if (!this.onGround) {
       this.vy += GRAVITY * dt
       this.y += this.vy * dt
       this.land(prevY)
@@ -128,6 +140,7 @@ export class Fighter {
       if (!p) { this.onGround = false; this.vy = 0 }
     }
     this.x = Math.max(WALL_L, Math.min(WALL_R, this.x))
+    this.y = Math.max(this.H + 20, this.y)
     // bodies push apart
     if (opp && opp.act !== 'ko' && this.act !== 'ko' && Math.abs(opp.y - this.y) < this.H * 0.5) {
       const minD = this.width + opp.width
@@ -139,6 +152,11 @@ export class Fighter {
         this.x = Math.max(WALL_L, Math.min(WALL_R, this.x))
       }
     }
+  }
+
+  climbZone() {
+    const hands = this.H * 0.6
+    return CLIMBS.find((z) => this.x >= z.x0 - 28 && this.x <= z.x1 + 28 && this.y >= z.y0 - hands && this.y <= z.y1 + 60)
   }
 
   land(prevY) {
@@ -173,6 +191,7 @@ export class Fighter {
     this.dashT = 0
     this.block = false
     this.crouch = false
+    this.climbing = false
     this.setAct('special')
     game.onSpecialStart?.(this, i)
   }
@@ -180,7 +199,8 @@ export class Fighter {
   updateSpecial(dt, opp, game) {
     const def = this.special
     const anim = ANIMS[SPECIAL_ANIM[def.type]] || ANIMS.throw
-    const fireT = SPECIAL_FIRE_T[def.type] ?? 0.2
+    const fireT = def.fireT ?? SPECIAL_FIRE_T[def.type] ?? 0.2
+    const endT = Math.max(def.dur ?? anim.dur, anim.dur)
     if (!this.fired && this.actT >= fireT) {
       this.fired = true
       fireSpecial(game, this, def, this.spIdx)
@@ -198,13 +218,13 @@ export class Fighter {
             if (def.type === 'lunge') game.popup(opp.x, opp.y - opp.H - 30, 'SLAP!', def.color)
           }
         }
-        if (this.dashT <= 0) { this.actT = Math.max(this.actT, anim.dur - 0.12) }
+        if (this.dashT <= 0) { this.actT = Math.max(this.actT, endT - 0.12) }
         return
       }
-      if (this.fired && this.actT >= Math.max(anim.dur, 0.3)) this.setAct('idle')
+      if (this.fired && this.actT >= Math.max(endT, 0.3)) this.setAct('idle')
       return
     }
-    if (this.actT >= anim.dur) { this.setAct(this.onGround ? 'idle' : 'jump') }
+    if (this.actT >= endT) { this.setAct(this.onGround ? 'idle' : 'jump') }
   }
 
   // reactions applied on the victim's own simulation
@@ -221,6 +241,7 @@ export class Fighter {
       const dir = attacker.x > this.x ? 1 : -1
       this.kbv += dir * Math.min(900, Math.abs(attacker.x - this.x) * 2.2)
     }
+    this.climbing = false
     if (fx.stun) this.stunT = Math.max(this.stunT, fx.stun)
     if (fx.slow) this.slowT = Math.max(this.slowT, fx.slow)
     if (ev.move === 'drain') return
@@ -239,7 +260,7 @@ export class Fighter {
       t: 'st', x: Math.round(this.x), y: Math.round(this.y), vx: Math.round(this.vx + this.kbv), vy: Math.round(this.vy),
       f: this.face, a: this.act, at: +this.actT.toFixed(3), an: this.anim, c: this.crouch ? 1 : 0,
       bl: this.block ? 1 : 0, sh: this.shieldT > 0 ? 1 : 0, w: this.wig ? 1 : 0, s: this.stunT > 0 ? 1 : 0,
-      sp: this.act === 'special' ? this.spIdx : -1, d: this.dashT > 0 ? 1 : 0, e: Math.round(this.energy),
+      sp: this.act === 'special' ? this.spIdx : -1, d: this.dashT > 0 ? 1 : 0, e: Math.round(this.energy), cl: this.climbing ? 1 : 0,
     }
   }
 
@@ -254,9 +275,11 @@ export class Fighter {
     this.crouch = !!s.c; this.block = !!s.bl; this.shieldT = s.sh ? 0.2 : 0
     this.wig = !!s.w; this.stunT = s.s ? 0.2 : 0
     this.special = s.sp >= 0 ? this.prof.specials[s.sp] : null
+    this.spIdx = s.sp
     this.dashT = s.d ? 0.1 : 0
+    this.climbing = !!s.cl
     this.energy = s.e
-    this.onGround = s.y >= FLOOR - 1 || PLATFORMS.some((p) => Math.abs(p.y - s.y) < 2)
+    this.onGround = s.y >= FLOOR - 1 || !!s.cl || PLATFORMS.some((p) => Math.abs(p.y - s.y) < 2)
     this.lastSnap = performance.now()
   }
 

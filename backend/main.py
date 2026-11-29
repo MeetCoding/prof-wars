@@ -119,8 +119,8 @@ class Room:
         self.task = asyncio.create_task(self.run())
 
     async def run(self) -> None:
-        # wait (briefly) for both clients to finish loading
-        for _ in range(50):
+        # wait for both clients to load and read the controls card (max 15 s)
+        for _ in range(150):
             if all(self.ready) or self.over:
                 break
             await asyncio.sleep(0.1)

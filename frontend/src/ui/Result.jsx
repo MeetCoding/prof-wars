@@ -1,4 +1,4 @@
-import Silhouette from './Silhouette.jsx'
+import ProfSprite from './ProfSprite.jsx'
 
 export default function Result({ result, onLobby, onRematch }) {
   const { won, score, side, reason, match } = result
@@ -25,7 +25,7 @@ export default function Result({ result, onLobby, onRematch }) {
         </div>
       </div>
       <div className="result-art" aria-hidden="true">
-        <Silhouette prof={match.you.prof} animate anim={won ? 'victory' : 'stun'} size={200} />
+        <ProfSprite prof={match.you.prof} animate anim={won ? 'victory' : 'ko'} size={200} />
       </div>
     </main>
   )

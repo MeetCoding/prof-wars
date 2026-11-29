@@ -14,11 +14,12 @@ cd frontend && npm install && npm run dev   # uses VITE_API_URL, default http://
 
 ## Controls
 
-A / D move, W jump (onto the Thomason ledge or the ECE balcony), S crouch (dodges punches; S on a ledge drops down), J punch, K kick (hits crouchers), L block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
+PC players get a "How to fight" card before each match (press H to see it again).
+A / D move, W or Space jump (onto balconies, ledges and roofs), hold W to climb columns, drainpipes, the dome and the tower ladder, S crouch (dodges punches; on a ledge, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
 
-## Using the pixel-art sprites
+## Art
 
-Copy `assets/sprites/characters/*` from the prof-wars project folder into `frontend/public/sprites/characters/` and `assets/sprites/portraits/*` into `frontend/public/sprites/portraits/`. Fighters switch from silhouettes to the atlases automatically (`<id>@0.5x.json` is preferred).
+`frontend/public/sprites/` holds the Prof Wars art from the project folder's `assets/sprites/`: the half-size character atlases (`characters/<id>@0.5x.*`), weapon sheets, the IIT Roorkee stage layers plus `stage.json`, and the portraits (resized to 220 px). The stage's platforms and climb zones come from `frontend/src/game/stage.json`; keep it in sync with `background/stage.json` if the stage is rebuilt. If an atlas fails to load, that fighter falls back to a drawn silhouette.
 
 ## Notes
 

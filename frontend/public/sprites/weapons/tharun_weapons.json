@@ -1,0 +1,663 @@
+{
+ "frames": {
+  "tharun_zen_rings_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_zen_rings_01": {
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_zen_rings_02": {
+   "frame": {
+    "x": 384,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_zen_rings_03": {
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_zen_rings_04": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_zen_rings_05": {
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 192,
+    "h": 264
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 264
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_lotus_00": {
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 264,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 264,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 264,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_00": {
+   "frame": {
+    "x": 1416,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_01": {
+   "frame": {
+    "x": 1554,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_02": {
+   "frame": {
+    "x": 1692,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_03": {
+   "frame": {
+    "x": 1830,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_04": {
+   "frame": {
+    "x": 1968,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_zzz_05": {
+   "frame": {
+    "x": 2106,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 138
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 138
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_00": {
+   "frame": {
+    "x": 2244,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_01": {
+   "frame": {
+    "x": 2400,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_02": {
+   "frame": {
+    "x": 2556,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_03": {
+   "frame": {
+    "x": 2712,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_04": {
+   "frame": {
+    "x": 2868,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_perceptron_fly_05": {
+   "frame": {
+    "x": 3024,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 156,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 156,
+    "h": 126
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_00": {
+   "frame": {
+    "x": 3180,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_01": {
+   "frame": {
+    "x": 3384,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_02": {
+   "frame": {
+    "x": 3588,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_03": {
+   "frame": {
+    "x": 3792,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_04": {
+   "frame": {
+    "x": 0,
+    "y": 264,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "tharun_meditate_ommm_05": {
+   "frame": {
+    "x": 204,
+    "y": 264,
+    "w": 204,
+    "h": 102
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 204,
+    "h": 102
+   },
+   "sourceSize": {
+    "w": 204,
+    "h": 102
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ },
+ "animations": {
+  "zen_rings": [
+   "tharun_zen_rings_00",
+   "tharun_zen_rings_01",
+   "tharun_zen_rings_02",
+   "tharun_zen_rings_03",
+   "tharun_zen_rings_04",
+   "tharun_zen_rings_05"
+  ],
+  "meditate_lotus": [
+   "tharun_meditate_lotus_00"
+  ],
+  "meditate_zzz": [
+   "tharun_meditate_zzz_00",
+   "tharun_meditate_zzz_01",
+   "tharun_meditate_zzz_02",
+   "tharun_meditate_zzz_03",
+   "tharun_meditate_zzz_04",
+   "tharun_meditate_zzz_05"
+  ],
+  "perceptron_fly": [
+   "tharun_perceptron_fly_00",
+   "tharun_perceptron_fly_01",
+   "tharun_perceptron_fly_02",
+   "tharun_perceptron_fly_03",
+   "tharun_perceptron_fly_04",
+   "tharun_perceptron_fly_05"
+  ],
+  "meditate_ommm": [
+   "tharun_meditate_ommm_00",
+   "tharun_meditate_ommm_01",
+   "tharun_meditate_ommm_02",
+   "tharun_meditate_ommm_03",
+   "tharun_meditate_ommm_04",
+   "tharun_meditate_ommm_05"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "tharun_weapons.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4096,
+   "h": 512
+  },
+  "scale": "2",
+  "profwars": {
+   "character": "Tharun",
+   "notes": {
+    "zen_rings": "Ability 1 projectile (hypnotic ripple)",
+    "meditate_lotus": "Ability 1 overlay: put under the opponent",
+    "meditate_zzz": "Ability 1 overlay alt",
+    "perceptron_fly": "Ability 2 projectile",
+    "meditate_ommm": "Ability 1 overlay above opponent"
+   },
+   "scale_note": "Drawn at 2x; scale \"2\" makes PixiJS show them at the same scale as the character sheet."
+  }
+ }
+}

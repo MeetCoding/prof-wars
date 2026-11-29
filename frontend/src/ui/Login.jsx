@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PROFS } from '../profs.js'
-import Silhouette from './Silhouette.jsx'
+import ProfSprite from './ProfSprite.jsx'
 
 export default function Login({ onLogin, notice }) {
   const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
@@ -46,7 +46,7 @@ export default function Login({ onLogin, notice }) {
       <section className="login-art" aria-hidden="true">
         <div className="lineup">
           {[PROFS[4], PROFS[5], PROFS[3]].map((p, i) => (
-            <div key={p.id} className={`lineup-${i}`}><Silhouette prof={p} animate size={i === 1 ? 190 : 150} face={i === 2 ? -1 : 1} /></div>
+            <div key={p.id} className={`lineup-${i}`}><ProfSprite prof={p} animate size={i === 1 ? 190 : 150} face={i === 2 ? -1 : 1} /></div>
           ))}
         </div>
         <p className="margin-note">attendance: 9 profs present</p>

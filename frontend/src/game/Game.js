@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Text } from 'pixi.js'
-import { WORLD_W, WORLD_H, FLOOR, PLATFORMS } from './constants.js'
+import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN } from './constants.js'
 import { Fighter } from './fighter.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
@@ -8,6 +8,7 @@ import { Bot } from './bot.js'
 import { Input } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
 import { loadSkin, SkinSprite } from './skins.js'
+import { loadWeapons, syncWeaponSprite, dropWeaponSprite } from './weapons.js'
 
 const STEP = 1 / 60
 
@@ -23,8 +24,11 @@ export class Game {
     this.shakeAmt = 0
     this.hud = {
       hp: [100, 100], energy: [0, 0], time: 60, round: 0, score: [0, 0], banner: null, bannerKey: 0,
-      names: ['', ''], profs: ['', ''], toast: null,
+      names: ['', ''], profs: ['', ''], toast: null, loading: true,
     }
+    this.cam = null
+    // the controls card can hold the first round until the player has read it
+    this.gate = new Promise((r) => { this.openGate = r })
     this.hudVersion = 0
     this.destroyed = false
   }
@@ -38,13 +42,15 @@ export class Game {
     el.appendChild(app.canvas)
 
     this.world = new Container()
-    app.stage.addChild(this.world)
-    this.stage = buildStage()
+    this.stage = await buildStage()
+    if (this.destroyed) return
+    app.stage.addChild(this.stage.back, this.world)
     this.shadows = new Graphics()
     this.fg = [new Graphics(), new Graphics()]
     this.fxG = new Graphics()
+    this.wpLayer = new Container()
     this.popLayer = new Container()
-    this.world.addChild(this.stage.root, this.shadows, this.fg[0], this.fg[1], this.fxG, this.popLayer)
+    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
 
     const profs = [null, null]
     profs[this.side] = you.prof
@@ -60,7 +66,8 @@ export class Game {
     this.hud.names[1 - this.side] = opp.name
     this.hud.profs = [profs[0].id, profs[1].id]
 
-    // optional sprite atlases
+    // sprite atlases (fighters) and ability sheets
+    await loadWeapons([...new Set([profs[0].id, profs[1].id])])
     this.skins = await Promise.all(this.fighters.map(async (f, i) => {
       const s = await loadSkin(f.prof.id)
       if (!s) return null
@@ -77,19 +84,52 @@ export class Game {
     window.addEventListener('resize', this.onResize)
     this.acc = 0
     this.sendAcc = 0
+    if (this.destroyed) return
+    this.hud.loading = false
+    this.hudVersion++
     app.ticker.add((tk) => this.frame(Math.min(tk.deltaMS / 1000, 0.1)))
-    this.ref.start()
+    await this.gate
+    if (!this.destroyed) this.ref.start()
   }
+
+  // called by the UI once the controls card is dismissed (or right away on touch screens)
+  begin() { this.openGate() }
 
   layout() {
     if (!this.app) return
     const w = this.app.screen.width, h = this.app.screen.height
-    // fit the arena width; crop the sky if the screen is very wide
-    const s = Math.max(Math.min(w / WORLD_W, h / (WORLD_H * 0.78)), Math.min(w / WORLD_W, h / WORLD_H))
-    this.scale = s
-    this.world.scale.set(s)
-    this.baseX = (w - WORLD_W * s) / 2
-    this.baseY = h - WORLD_H * s
+    // the 1920x1080 camera view covers the screen (crops a little on very wide or tall screens)
+    this.s0 = Math.max(w / VIEW_W, h / VIEW_H)
+    this.viewW = w / this.s0
+    this.viewH = h / this.s0
+    this.zoomMin = Math.max(this.viewW / WORLD_W, this.viewH / WORLD_H)
+  }
+
+  // camera follows both fighters and zooms out (down to the whole campus) when they split up
+  updateCamera(dt, snap) {
+    const [a, b] = this.fighters
+    const needW = Math.abs(a.x - b.x) + 900
+    const needH = Math.abs(a.y - b.y) + Math.max(a.H, b.H) + 420
+    const zoom = Math.max(this.zoomMin, Math.min(1, this.viewW / needW, this.viewH / needH))
+    const VW = this.viewW / zoom, VH = this.viewH / zoom
+    const cx = (a.x + b.x) / 2
+    const cy = (Math.min(a.y - a.H, b.y - b.H) + Math.max(a.y, b.y)) / 2
+    const t = {
+      x: Math.max(0, Math.min(WORLD_W - VW, cx - VW / 2)),
+      y: Math.max(0, Math.min(WORLD_H - VH, cy - VH * 0.48)),
+      zoom,
+    }
+    if (!this.cam || snap) this.cam = t
+    else {
+      const k = Math.min(1, dt * 5)
+      this.cam.zoom += (t.zoom - this.cam.zoom) * k
+      const VW2 = this.viewW / this.cam.zoom, VH2 = this.viewH / this.cam.zoom
+      this.cam.x += (t.x - this.cam.x) * k
+      this.cam.y += (t.y - this.cam.y) * k
+      this.cam.x = Math.max(0, Math.min(WORLD_W - VW2, this.cam.x))
+      this.cam.y = Math.max(0, Math.min(WORLD_H - VH2, this.cam.y))
+    }
+    return this.cam
   }
 
   opponentOf(f) { return this.fighters[1 - f.side] }
@@ -129,9 +169,11 @@ export class Game {
       case 'round_start': {
         this.fighting = false
         H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = m.time
+        this.entities.forEach(dropWeaponSprite)
         this.entities = []
-        this.fighters[0].reset(480, 1)
-        this.fighters[1].reset(1120, -1)
+        this.fighters[0].reset(SPAWN[0], 1)
+        this.fighters[1].reset(SPAWN[1], -1)
+        this.cam = null
         this.fighters.forEach((f) => { f.tx = undefined })
         this.countdown = m.countdown
         this.banner(`Round ${m.round}`)
@@ -143,7 +185,7 @@ export class Game {
         H.hp = m.hp
         const tf = this.fighters[m.target]
         const att = this.fighters[m.from]
-        if (m.proj) this.entities = this.entities.filter((e) => e.id !== m.proj)
+        if (m.proj) this.entities = this.entities.filter((e) => { if (e.id !== m.proj) return true; dropWeaponSprite(e); return false })
         if (m.move !== 'drain') {
           if (tf.ctrl !== 'remote') tf.takeHit(m, att)
           else { tf.flash = 0.08 }
@@ -214,7 +256,7 @@ export class Game {
   }
 
   popup(x, y, text, color = 0xffffff) {
-    const t = new Text({ text, style: { fontFamily: 'Permanent Marker, cursive', fontSize: 40, fill: color, stroke: { color: 0x000000, width: 7 } } })
+    const t = new Text({ text, style: { fontFamily: 'Permanent Marker, cursive', fontSize: 52, fill: color, stroke: { color: 0x000000, width: 7 } } })
     t.anchor.set(0.5)
     t.x = x; t.y = y
     t.life = 0.9
@@ -256,19 +298,21 @@ export class Game {
       if (e.kind && e.kind[0] === '_') { e.t += dt; if (e.t > e.life) e.dead = true; continue }
       updateEntity(e, dt, this)
     }
-    this.entities = this.entities.filter((e) => !e.dead)
+    this.entities = this.entities.filter((e) => { if (e.dead) dropWeaponSprite(e); return !e.dead })
     if (this.ref.update) this.ref.update(dt, this.fighters)
   }
 
   draw(dt) {
     // camera
-    const mid = (this.fighters[0].x + this.fighters[1].x) / 2
-    this.stage.parallax((mid - WORLD_W / 2) / (WORLD_W / 2))
+    const cam = this.updateCamera(dt)
+    const sc = this.s0 * cam.zoom
     this.shakeAmt *= Math.exp(-dt * 10)
-    const sx = (Math.random() - 0.5) * this.shakeAmt * this.scale
-    const sy = (Math.random() - 0.5) * this.shakeAmt * this.scale
-    this.world.x = this.baseX + sx
-    this.world.y = this.baseY + sy
+    const sx = (Math.random() - 0.5) * this.shakeAmt * sc
+    const sy = (Math.random() - 0.5) * this.shakeAmt * sc
+    this.world.scale.set(sc)
+    this.world.x = -cam.x * sc + sx
+    this.world.y = -cam.y * sc + sy
+    this.stage.update(cam, this.s0)
 
     // shadows
     const sh = this.shadows
@@ -284,8 +328,8 @@ export class Game {
       g.clear()
       const anim = f.ctrl === 'remote' ? f.netAnim || f.anim : f.anim
       const time = f.animT
-      // dash trail
-      if (f.dashT > 0) {
+      // dash trail (silhouettes only; the sprite sheets have speed lines baked in)
+      if (f.dashT > 0 && !this.skins[i]) {
         for (let k = 1; k <= 3; k++) {
           drawFighter(g, { x: f.x - f.face * k * 34, y: f.y, face: f.face, H: f.H, prof: { ...f.prof, accent: f.prof.accent }, anim, time, wig: f.wig })
         }
@@ -317,6 +361,8 @@ export class Game {
       } else if (e.kind === '_disco') {
         const f = this.fighters[e.follow]
         const x = f.x, y = f.y - f.H - 70
+        e.x = x; e.y = y - 20
+        if (syncWeaponSprite(e, this.wpLayer)) continue
         g.moveTo(x, y - 60).lineTo(x, y - 22).stroke({ width: 2, color: 0xffffff })
         g.circle(x, y, 22).fill(0xd8d8f0)
         const t = e.t * 6
@@ -328,7 +374,11 @@ export class Game {
           const a = t * 0.5 + i
           g.moveTo(x, y).lineTo(x + Math.cos(a) * 220, y + Math.abs(Math.sin(a)) * 260).stroke({ width: 3, color: i % 2 ? 0xff7af5 : 0x7af5ff, alpha: 0.35 })
         }
-      } else drawEntity(g, e)
+      } else {
+        const drawn = syncWeaponSprite(e, this.wpLayer)
+        // the cable / chunni and the bolt glow are still drawn as vectors under the sprite
+        if (!drawn || e.kind === 'whip') drawEntity(g, e, drawn)
+      }
     }
     // popups
     for (const t of [...this.popLayer.children]) {
@@ -345,6 +395,7 @@ export class Game {
 
   destroy() {
     this.destroyed = true
+    this.openGate?.()
     this.input.detach()
     window.removeEventListener('resize', this.onResize)
     this.ref?.dispose?.()

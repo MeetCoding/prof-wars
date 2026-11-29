@@ -1,0 +1,2847 @@
+{
+ "frames": {
+  "pyari_idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_idle_01": {
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_idle_02": {
+   "frame": {
+    "x": 512,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_idle_03": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_idle_04": {
+   "frame": {
+    "x": 1024,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_idle_05": {
+   "frame": {
+    "x": 1280,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_00": {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_01": {
+   "frame": {
+    "x": 1792,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_02": {
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_03": {
+   "frame": {
+    "x": 256,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_04": {
+   "frame": {
+    "x": 512,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_05": {
+   "frame": {
+    "x": 768,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_06": {
+   "frame": {
+    "x": 1024,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_walk_07": {
+   "frame": {
+    "x": 1280,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_00": {
+   "frame": {
+    "x": 1536,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_01": {
+   "frame": {
+    "x": 1792,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_02": {
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_03": {
+   "frame": {
+    "x": 256,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_04": {
+   "frame": {
+    "x": 512,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_jump_05": {
+   "frame": {
+    "x": 768,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_punch_00": {
+   "frame": {
+    "x": 1024,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_punch_01": {
+   "frame": {
+    "x": 1280,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_punch_02": {
+   "frame": {
+    "x": 1536,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_punch_03": {
+   "frame": {
+    "x": 1792,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_punch_04": {
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_00": {
+   "frame": {
+    "x": 256,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_01": {
+   "frame": {
+    "x": 512,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_02": {
+   "frame": {
+    "x": 768,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_03": {
+   "frame": {
+    "x": 1024,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_04": {
+   "frame": {
+    "x": 1280,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_kick_05": {
+   "frame": {
+    "x": 1536,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_crouch_00": {
+   "frame": {
+    "x": 1792,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_crouch_01": {
+   "frame": {
+    "x": 0,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_crouch_02": {
+   "frame": {
+    "x": 256,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_hit_00": {
+   "frame": {
+    "x": 512,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_hit_01": {
+   "frame": {
+    "x": 768,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_hit_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_block_00": {
+   "frame": {
+    "x": 1280,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_block_01": {
+   "frame": {
+    "x": 1536,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_block_02": {
+   "frame": {
+    "x": 1792,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_00": {
+   "frame": {
+    "x": 0,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_01": {
+   "frame": {
+    "x": 256,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_02": {
+   "frame": {
+    "x": 512,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_03": {
+   "frame": {
+    "x": 768,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_04": {
+   "frame": {
+    "x": 1024,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_ko_05": {
+   "frame": {
+    "x": 1280,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_victory_00": {
+   "frame": {
+    "x": 1536,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_victory_01": {
+   "frame": {
+    "x": 1792,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_victory_02": {
+   "frame": {
+    "x": 0,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_victory_03": {
+   "frame": {
+    "x": 256,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_00": {
+   "frame": {
+    "x": 512,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_01": {
+   "frame": {
+    "x": 768,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_03": {
+   "frame": {
+    "x": 1280,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_04": {
+   "frame": {
+    "x": 1536,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_05": {
+   "frame": {
+    "x": 1792,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special1_hulk_smash_06": {
+   "frame": {
+    "x": 0,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_00": {
+   "frame": {
+    "x": 256,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_01": {
+   "frame": {
+    "x": 512,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_02": {
+   "frame": {
+    "x": 768,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_03": {
+   "frame": {
+    "x": 1024,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_04": {
+   "frame": {
+    "x": 1280,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_05": {
+   "frame": {
+    "x": 1536,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "pyari_special2_eye_laser_06": {
+   "frame": {
+    "x": 1792,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  }
+ },
+ "animations": {
+  "idle": [
+   "pyari_idle_00",
+   "pyari_idle_01",
+   "pyari_idle_02",
+   "pyari_idle_03",
+   "pyari_idle_04",
+   "pyari_idle_05"
+  ],
+  "walk": [
+   "pyari_walk_00",
+   "pyari_walk_01",
+   "pyari_walk_02",
+   "pyari_walk_03",
+   "pyari_walk_04",
+   "pyari_walk_05",
+   "pyari_walk_06",
+   "pyari_walk_07"
+  ],
+  "jump": [
+   "pyari_jump_00",
+   "pyari_jump_01",
+   "pyari_jump_02",
+   "pyari_jump_03",
+   "pyari_jump_04",
+   "pyari_jump_05"
+  ],
+  "punch": [
+   "pyari_punch_00",
+   "pyari_punch_01",
+   "pyari_punch_02",
+   "pyari_punch_03",
+   "pyari_punch_04"
+  ],
+  "kick": [
+   "pyari_kick_00",
+   "pyari_kick_01",
+   "pyari_kick_02",
+   "pyari_kick_03",
+   "pyari_kick_04",
+   "pyari_kick_05"
+  ],
+  "crouch": [
+   "pyari_crouch_00",
+   "pyari_crouch_01",
+   "pyari_crouch_02"
+  ],
+  "hit": [
+   "pyari_hit_00",
+   "pyari_hit_01",
+   "pyari_hit_02"
+  ],
+  "block": [
+   "pyari_block_00",
+   "pyari_block_01",
+   "pyari_block_02"
+  ],
+  "ko": [
+   "pyari_ko_00",
+   "pyari_ko_01",
+   "pyari_ko_02",
+   "pyari_ko_03",
+   "pyari_ko_04",
+   "pyari_ko_05"
+  ],
+  "victory": [
+   "pyari_victory_00",
+   "pyari_victory_01",
+   "pyari_victory_02",
+   "pyari_victory_03"
+  ],
+  "special1_hulk_smash": [
+   "pyari_special1_hulk_smash_00",
+   "pyari_special1_hulk_smash_01",
+   "pyari_special1_hulk_smash_02",
+   "pyari_special1_hulk_smash_03",
+   "pyari_special1_hulk_smash_04",
+   "pyari_special1_hulk_smash_05",
+   "pyari_special1_hulk_smash_06"
+  ],
+  "special2_eye_laser": [
+   "pyari_special2_eye_laser_00",
+   "pyari_special2_eye_laser_01",
+   "pyari_special2_eye_laser_02",
+   "pyari_special2_eye_laser_03",
+   "pyari_special2_eye_laser_04",
+   "pyari_special2_eye_laser_05",
+   "pyari_special2_eye_laser_06"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "pyari@0.5x.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "0.5",
+  "profwars": {
+   "character": "Pyari",
+   "height_ft": 7.0,
+   "frame_size": 512,
+   "anchor_note": "anchor = feet on the ground line, at the hips in the neutral stance. Characters face right; set scale.x = -1 to face left.",
+   "points_note": "per-frame attach points in frame pixels (1x). Subtract anchor*512 to get offsets from the sprite position.",
+   "fps": {
+    "idle": 8,
+    "walk": 12,
+    "jump": 10,
+    "punch": 15,
+    "kick": 14,
+    "crouch": 12,
+    "hit": 12,
+    "block": 12,
+    "ko": 10,
+    "victory": 8,
+    "special1_hulk_smash": 12,
+    "special2_eye_laser": 12
+   },
+   "loop": {
+    "idle": true,
+    "walk": true,
+    "jump": false,
+    "punch": false,
+    "kick": false,
+    "crouch": false,
+    "hit": false,
+    "block": false,
+    "ko": false,
+    "victory": true,
+    "special1_hulk_smash": false,
+    "special2_eye_laser": false
+   },
+   "air_frames": "jump frames are drawn with the hips at standing height: move the sprite up/down in code for the jump arc.",
+   "specials": {
+    "special1_hulk_smash": {
+     "spawn": [
+      3
+     ],
+     "projectile": "shockwave",
+     "note": "ground slam on frame 3; shockwave travels along the ground"
+    },
+    "special2_eye_laser": {
+     "spawn": [
+      3
+     ],
+     "projectile": "laser",
+     "note": "beam starts at the per-frame \"eye\" point; extend with laser_segment tiles, cap with laser_hit"
+    }
+   },
+   "points": {
+    "pyari_idle_00": {
+     "hand_lead": [
+      300.3,
+      218.8
+     ],
+     "hand_rear": [
+      275.9,
+      225.1
+     ],
+     "head": [
+      243.9,
+      159.6
+     ],
+     "eye": [
+      230.2,
+      164.7
+     ]
+    },
+    "pyari_idle_01": {
+     "hand_lead": [
+      300.6,
+      219.6
+     ],
+     "hand_rear": [
+      276.7,
+      225.9
+     ],
+     "head": [
+      245.6,
+      160.0
+     ],
+     "eye": [
+      231.8,
+      164.8
+     ]
+    },
+    "pyari_idle_02": {
+     "hand_lead": [
+      301.1,
+      221.4
+     ],
+     "hand_rear": [
+      278.4,
+      227.7
+     ],
+     "head": [
+      249.1,
+      160.9
+     ],
+     "eye": [
+      235.1,
+      165.4
+     ]
+    },
+    "pyari_idle_03": {
+     "hand_lead": [
+      301.4,
+      222.4
+     ],
+     "hand_rear": [
+      279.2,
+      228.7
+     ],
+     "head": [
+      250.8,
+      161.5
+     ],
+     "eye": [
+      236.8,
+      165.8
+     ]
+    },
+    "pyari_idle_04": {
+     "hand_lead": [
+      301.1,
+      221.4
+     ],
+     "hand_rear": [
+      278.4,
+      227.7
+     ],
+     "head": [
+      249.1,
+      160.9
+     ],
+     "eye": [
+      235.1,
+      165.4
+     ]
+    },
+    "pyari_idle_05": {
+     "hand_lead": [
+      300.6,
+      219.6
+     ],
+     "hand_rear": [
+      276.7,
+      225.9
+     ],
+     "head": [
+      245.6,
+      160.0
+     ],
+     "eye": [
+      231.8,
+      164.8
+     ]
+    },
+    "pyari_walk_00": {
+     "hand_lead": [
+      304.3,
+      217.8
+     ],
+     "hand_rear": [
+      279.9,
+      223.7
+     ],
+     "head": [
+      249.0,
+      158.6
+     ],
+     "eye": [
+      235.1,
+      163.4
+     ]
+    },
+    "pyari_walk_01": {
+     "hand_lead": [
+      306.8,
+      229.0
+     ],
+     "hand_rear": [
+      283.5,
+      227.2
+     ],
+     "head": [
+      252.8,
+      165.6
+     ],
+     "eye": [
+      238.9,
+      170.2
+     ]
+    },
+    "pyari_walk_02": {
+     "hand_lead": [
+      303.6,
+      236.8
+     ],
+     "hand_rear": [
+      280.8,
+      232.1
+     ],
+     "head": [
+      249.0,
+      171.5
+     ],
+     "eye": [
+      235.1,
+      176.3
+     ]
+    },
+    "pyari_walk_03": {
+     "hand_lead": [
+      300.9,
+      228.7
+     ],
+     "hand_rear": [
+      277.6,
+      227.3
+     ],
+     "head": [
+      245.2,
+      165.1
+     ],
+     "eye": [
+      231.4,
+      170.1
+     ]
+    },
+    "pyari_walk_04": {
+     "hand_lead": [
+      304.3,
+      225.2
+     ],
+     "hand_rear": [
+      279.9,
+      231.2
+     ],
+     "head": [
+      249.0,
+      166.1
+     ],
+     "eye": [
+      235.1,
+      170.9
+     ]
+    },
+    "pyari_walk_05": {
+     "hand_lead": [
+      307.3,
+      215.8
+     ],
+     "hand_rear": [
+      281.9,
+      229.1
+     ],
+     "head": [
+      252.8,
+      161.1
+     ],
+     "eye": [
+      238.9,
+      165.7
+     ]
+    },
+    "pyari_walk_06": {
+     "hand_lead": [
+      304.4,
+      214.7
+     ],
+     "hand_rear": [
+      278.5,
+      231.3
+     ],
+     "head": [
+      249.0,
+      161.7
+     ],
+     "eye": [
+      235.1,
+      166.5
+     ]
+    },
+    "pyari_walk_07": {
+     "hand_lead": [
+      301.5,
+      219.5
+     ],
+     "hand_rear": [
+      275.9,
+      233.3
+     ],
+     "head": [
+      245.2,
+      164.7
+     ],
+     "eye": [
+      231.4,
+      169.7
+     ]
+    },
+    "pyari_jump_00": {
+     "hand_lead": [
+      317.0,
+      283.1
+     ],
+     "hand_rear": [
+      292.1,
+      292.5
+     ],
+     "head": [
+      264.3,
+      190.7
+     ],
+     "eye": [
+      249.9,
+      193.5
+     ]
+    },
+    "pyari_jump_01": {
+     "hand_lead": [
+      266.4,
+      122.1
+     ],
+     "hand_rear": [
+      278.6,
+      135.0
+     ],
+     "head": [
+      235.5,
+      156.3
+     ],
+     "eye": [
+      221.8,
+      161.4
+     ]
+    },
+    "pyari_jump_02": {
+     "hand_lead": [
+      292.4,
+      190.3
+     ],
+     "hand_rear": [
+      280.4,
+      204.6
+     ],
+     "head": [
+      245.7,
+      157.3
+     ],
+     "eye": [
+      231.8,
+      161.9
+     ]
+    },
+    "pyari_jump_03": {
+     "hand_lead": [
+      294.0,
+      194.6
+     ],
+     "hand_rear": [
+      281.0,
+      207.6
+     ],
+     "head": [
+      250.8,
+      158.1
+     ],
+     "eye": [
+      236.8,
+      162.4
+     ]
+    },
+    "pyari_jump_04": {
+     "hand_lead": [
+      320.3,
+      198.3
+     ],
+     "hand_rear": [
+      311.1,
+      226.9
+     ],
+     "head": [
+      240.6,
+      156.7
+     ],
+     "eye": [
+      226.8,
+      161.6
+     ]
+    },
+    "pyari_jump_05": {
+     "hand_lead": [
+      323.0,
+      269.2
+     ],
+     "hand_rear": [
+      298.1,
+      272.9
+     ],
+     "head": [
+      265.8,
+      195.7
+     ],
+     "eye": [
+      251.5,
+      199.2
+     ]
+    },
+    "pyari_punch_00": {
+     "hand_lead": [
+      265.4,
+      224.7
+     ],
+     "hand_rear": [
+      268.0,
+      225.0
+     ],
+     "head": [
+      228.6,
+      159.8
+     ],
+     "eye": [
+      215.2,
+      165.6
+     ]
+    },
+    "pyari_punch_01": {
+     "hand_lead": [
+      329.5,
+      227.8
+     ],
+     "hand_rear": [
+      278.7,
+      228.4
+     ],
+     "head": [
+      254.0,
+      163.0
+     ],
+     "eye": [
+      239.8,
+      166.9
+     ]
+    },
+    "pyari_punch_02": {
+     "hand_lead": [
+      357.8,
+      224.3
+     ],
+     "hand_rear": [
+      287.1,
+      232.7
+     ],
+     "head": [
+      274.2,
+      168.8
+     ],
+     "eye": [
+      259.7,
+      171.0
+     ]
+    },
+    "pyari_punch_03": {
+     "hand_lead": [
+      357.3,
+      222.8
+     ],
+     "hand_rear": [
+      287.1,
+      232.7
+     ],
+     "head": [
+      274.2,
+      168.8
+     ],
+     "eye": [
+      259.7,
+      171.0
+     ]
+    },
+    "pyari_punch_04": {
+     "hand_lead": [
+      331.5,
+      221.0
+     ],
+     "hand_rear": [
+      280.5,
+      227.7
+     ],
+     "head": [
+      256.2,
+      162.4
+     ],
+     "eye": [
+      242.0,
+      166.3
+     ]
+    },
+    "pyari_kick_00": {
+     "hand_lead": [
+      288.9,
+      217.2
+     ],
+     "hand_rear": [
+      265.9,
+      228.1
+     ],
+     "head": [
+      231.2,
+      161.7
+     ],
+     "eye": [
+      217.7,
+      167.5
+     ]
+    },
+    "pyari_kick_01": {
+     "hand_lead": [
+      277.1,
+      209.6
+     ],
+     "hand_rear": [
+      256.0,
+      224.8
+     ],
+     "head": [
+      218.4,
+      157.7
+     ],
+     "eye": [
+      205.2,
+      164.1
+     ]
+    },
+    "pyari_kick_02": {
+     "hand_lead": [
+      266.7,
+      224.1
+     ],
+     "hand_rear": [
+      202.5,
+      306.2
+     ],
+     "head": [
+      180.6,
+      167.8
+     ],
+     "eye": [
+      167.1,
+      173.5
+     ]
+    },
+    "pyari_kick_03": {
+     "hand_lead": [
+      266.7,
+      224.1
+     ],
+     "hand_rear": [
+      202.5,
+      306.2
+     ],
+     "head": [
+      180.6,
+      167.8
+     ],
+     "eye": [
+      167.1,
+      173.5
+     ]
+    },
+    "pyari_kick_04": {
+     "hand_lead": [
+      277.1,
+      209.6
+     ],
+     "hand_rear": [
+      256.0,
+      224.8
+     ],
+     "head": [
+      218.4,
+      157.7
+     ],
+     "eye": [
+      205.2,
+      164.1
+     ]
+    },
+    "pyari_kick_05": {
+     "hand_lead": [
+      291.2,
+      219.1
+     ],
+     "hand_rear": [
+      267.9,
+      229.1
+     ],
+     "head": [
+      233.7,
+      162.9
+     ],
+     "eye": [
+      220.2,
+      168.4
+     ]
+    },
+    "pyari_crouch_00": {
+     "hand_lead": [
+      307.2,
+      243.6
+     ],
+     "hand_rear": [
+      285.1,
+      251.3
+     ],
+     "head": [
+      253.1,
+      188.7
+     ],
+     "eye": [
+      239.3,
+      193.7
+     ]
+    },
+    "pyari_crouch_01": {
+     "hand_lead": [
+      312.5,
+      287.7
+     ],
+     "hand_rear": [
+      292.5,
+      296.3
+     ],
+     "head": [
+      260.5,
+      236.1
+     ],
+     "eye": [
+      246.7,
+      241.0
+     ]
+    },
+    "pyari_crouch_02": {
+     "hand_lead": [
+      319.1,
+      288.4
+     ],
+     "hand_rear": [
+      296.8,
+      293.9
+     ],
+     "head": [
+      265.4,
+      237.2
+     ],
+     "eye": [
+      251.5,
+      241.9
+     ]
+    },
+    "pyari_hit_00": {
+     "hand_lead": [
+      177.2,
+      309.8
+     ],
+     "hand_rear": [
+      146.0,
+      313.3
+     ],
+     "head": [
+      150.5,
+      177.9
+     ],
+     "eye": [
+      141.7,
+      189.7
+     ]
+    },
+    "pyari_hit_01": {
+     "hand_lead": [
+      231.0,
+      295.6
+     ],
+     "hand_rear": [
+      187.8,
+      312.0
+     ],
+     "head": [
+      171.6,
+      170.1
+     ],
+     "eye": [
+      160.7,
+      179.9
+     ]
+    },
+    "pyari_hit_02": {
+     "hand_lead": [
+      271.1,
+      260.3
+     ],
+     "hand_rear": [
+      248.6,
+      267.7
+     ],
+     "head": [
+      205.9,
+      162.1
+     ],
+     "eye": [
+      193.7,
+      170.2
+     ]
+    },
+    "pyari_block_00": {
+     "hand_lead": [
+      282.5,
+      195.0
+     ],
+     "hand_rear": [
+      266.6,
+      207.2
+     ],
+     "head": [
+      223.4,
+      160.1
+     ],
+     "eye": [
+      210.3,
+      166.7
+     ]
+    },
+    "pyari_block_01": {
+     "hand_lead": [
+      265.1,
+      182.1
+     ],
+     "hand_rear": [
+      255.4,
+      195.1
+     ],
+     "head": [
+      209.7,
+      162.1
+     ],
+     "eye": [
+      197.1,
+      169.6
+     ]
+    },
+    "pyari_block_02": {
+     "hand_lead": [
+      257.1,
+      182.7
+     ],
+     "hand_rear": [
+      247.5,
+      196.0
+     ],
+     "head": [
+      200.6,
+      162.8
+     ],
+     "eye": [
+      188.2,
+      170.6
+     ]
+    },
+    "pyari_ko_00": {
+     "hand_lead": [
+      133.1,
+      319.0
+     ],
+     "hand_rear": [
+      90.1,
+      303.3
+     ],
+     "head": [
+      131.8,
+      189.3
+     ],
+     "eye": [
+      124.5,
+      202.0
+     ]
+    },
+    "pyari_ko_01": {
+     "hand_lead": [
+      53.3,
+      286.2
+     ],
+     "hand_rear": [
+      41.6,
+      260.2
+     ],
+     "head": [
+      97.9,
+      221.8
+     ],
+     "eye": [
+      94.8,
+      236.2
+     ]
+    },
+    "pyari_ko_02": {
+     "hand_lead": [
+      55.1,
+      302.7
+     ],
+     "hand_rear": [
+      60.7,
+      278.7
+     ],
+     "head": [
+      99.9,
+      290.1
+     ],
+     "eye": [
+      99.9,
+      304.8
+     ]
+    },
+    "pyari_ko_03": {
+     "hand_lead": [
+      78.8,
+      412.1
+     ],
+     "hand_rear": [
+      77.3,
+      419.9
+     ],
+     "head": [
+      111.4,
+      442.5
+     ],
+     "eye": [
+      116.6,
+      456.1
+     ]
+    },
+    "pyari_ko_04": {
+     "hand_lead": [
+      80.4,
+      385.3
+     ],
+     "hand_rear": [
+      88.0,
+      379.4
+     ],
+     "head": [
+      112.6,
+      425.7
+     ],
+     "eye": [
+      118.3,
+      439.3
+     ]
+    },
+    "pyari_ko_05": {
+     "hand_lead": [
+      70.7,
+      445.9
+     ],
+     "hand_rear": [
+      72.5,
+      443.1
+     ],
+     "head": [
+      111.4,
+      452.8
+     ],
+     "eye": [
+      116.2,
+      466.7
+     ]
+    },
+    "pyari_victory_00": {
+     "hand_lead": [
+      232.4,
+      116.7
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      219.9,
+      158.1
+     ],
+     "eye": [
+      207.1,
+      165.1
+     ]
+    },
+    "pyari_victory_01": {
+     "hand_lead": [
+      234.0,
+      118.5
+     ],
+     "hand_rear": [
+      167.1,
+      228.7
+     ],
+     "head": [
+      227.7,
+      157.6
+     ],
+     "eye": [
+      214.4,
+      163.7
+     ]
+    },
+    "pyari_victory_02": {
+     "hand_lead": [
+      234.0,
+      116.6
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      218.2,
+      158.3
+     ],
+     "eye": [
+      205.6,
+      165.8
+     ]
+    },
+    "pyari_victory_03": {
+     "hand_lead": [
+      230.0,
+      118.7
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      222.6,
+      157.8
+     ],
+     "eye": [
+      209.4,
+      164.1
+     ]
+    },
+    "pyari_special1_hulk_smash_00": {
+     "hand_lead": [
+      255.9,
+      190.4
+     ],
+     "hand_rear": [
+      245.1,
+      199.8
+     ],
+     "head": [
+      194.4,
+      168.0
+     ],
+     "eye": [
+      183.0,
+      177.2
+     ]
+    },
+    "pyari_special1_hulk_smash_01": {
+     "hand_lead": [
+      203.5,
+      126.3
+     ],
+     "hand_rear": [
+      198.2,
+      129.1
+     ],
+     "head": [
+      182.7,
+      171.1
+     ],
+     "eye": [
+      172.0,
+      181.1
+     ]
+    },
+    "pyari_special1_hulk_smash_02": {
+     "hand_lead": [
+      233.9,
+      122.0
+     ],
+     "hand_rear": [
+      228.6,
+      125.3
+     ],
+     "head": [
+      206.2,
+      157.5
+     ],
+     "eye": [
+      194.2,
+      165.8
+     ]
+    },
+    "pyari_special1_hulk_smash_03": {
+     "hand_lead": [
+      375.2,
+      400.1
+     ],
+     "hand_rear": [
+      361.1,
+      399.5
+     ],
+     "head": [
+      331.2,
+      274.5
+     ],
+     "eye": [
+      316.6,
+      275.8
+     ]
+    },
+    "pyari_special1_hulk_smash_04": {
+     "hand_lead": [
+      372.4,
+      390.1
+     ],
+     "hand_rear": [
+      358.1,
+      390.2
+     ],
+     "head": [
+      322.1,
+      265.5
+     ],
+     "eye": [
+      307.6,
+      267.9
+     ]
+    },
+    "pyari_special1_hulk_smash_05": {
+     "hand_lead": [
+      347.7,
+      278.1
+     ],
+     "hand_rear": [
+      332.2,
+      279.9
+     ],
+     "head": [
+      275.1,
+      185.5
+     ],
+     "eye": [
+      261.0,
+      189.7
+     ]
+    },
+    "pyari_special1_hulk_smash_06": {
+     "hand_lead": [
+      323.3,
+      233.7
+     ],
+     "hand_rear": [
+      302.5,
+      238.6
+     ],
+     "head": [
+      258.0,
+      163.1
+     ],
+     "eye": [
+      244.0,
+      167.4
+     ]
+    },
+    "pyari_special2_eye_laser_00": {
+     "hand_lead": [
+      205.0,
+      192.1
+     ],
+     "hand_rear": [
+      263.9,
+      225.6
+     ],
+     "head": [
+      226.8,
+      159.1
+     ],
+     "eye": [
+      213.6,
+      165.4
+     ]
+    },
+    "pyari_special2_eye_laser_01": {
+     "hand_lead": [
+      211.3,
+      193.5
+     ],
+     "hand_rear": [
+      271.9,
+      226.9
+     ],
+     "head": [
+      244.2,
+      161.3
+     ],
+     "eye": [
+      230.0,
+      165.2
+     ]
+    },
+    "pyari_special2_eye_laser_02": {
+     "hand_lead": [
+      296.9,
+      216.1
+     ],
+     "hand_rear": [
+      275.9,
+      229.8
+     ],
+     "head": [
+      251.0,
+      165.0
+     ],
+     "eye": [
+      236.7,
+      168.1
+     ]
+    },
+    "pyari_special2_eye_laser_03": {
+     "hand_lead": [
+      296.9,
+      216.1
+     ],
+     "hand_rear": [
+      275.9,
+      229.8
+     ],
+     "head": [
+      251.0,
+      165.0
+     ],
+     "eye": [
+      236.7,
+      168.1
+     ]
+    },
+    "pyari_special2_eye_laser_04": {
+     "hand_lead": [
+      302.2,
+      215.5
+     ],
+     "hand_rear": [
+      279.9,
+      229.9
+     ],
+     "head": [
+      256.1,
+      165.6
+     ],
+     "eye": [
+      241.7,
+      168.4
+     ]
+    },
+    "pyari_special2_eye_laser_05": {
+     "hand_lead": [
+      293.0,
+      215.8
+     ],
+     "hand_rear": [
+      271.9,
+      229.8
+     ],
+     "head": [
+      244.2,
+      164.2
+     ],
+     "eye": [
+      230.0,
+      168.1
+     ]
+    },
+    "pyari_special2_eye_laser_06": {
+     "hand_lead": [
+      300.3,
+      218.8
+     ],
+     "hand_rear": [
+      275.9,
+      225.1
+     ],
+     "head": [
+      243.9,
+      159.6
+     ],
+     "eye": [
+      230.2,
+      164.7
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROF } from '../profs.js'
-import Silhouette from './Silhouette.jsx'
+import ProfSprite from './ProfSprite.jsx'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
 
@@ -23,7 +23,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </p>
         </div>
         <button className="you-card" onClick={onChangeProf} style={{ '--accent': prof.css }} aria-label={`You are playing as ${prof.name}. Change professor`}>
-          <Silhouette prof={prof} size={54} />
+          <img className="you-face" src={`${import.meta.env.BASE_URL}sprites/portraits/${prof.id}.png`} alt="" />
           <span><b>{me.name}</b><br />as {prof.name}<br /><u>Change prof</u></span>
           {self && <span className="record">{self.wins}W {self.losses}L</span>}
         </button>
@@ -33,7 +33,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
         <div className="invites">
           {invites.map((i) => (
             <div key={i.from} className="invite" style={{ '--accent': PROF[i.prof]?.css }}>
-              <Silhouette prof={PROF[i.prof]} size={44} face={-1} />
+              <img className="invite-face" src={`${import.meta.env.BASE_URL}sprites/portraits/${i.prof}.png`} alt="" />
               <p><b>{i.from}</b> challenged you. They’re playing {PROF[i.prof]?.name}.</p>
               <button className="btn btn-primary" onClick={() => onAnswer(i.from, true)}>Accept</button>
               <button className="btn btn-quiet" onClick={() => onAnswer(i.from, false)}>Decline</button>

@@ -1,0 +1,557 @@
+{
+ "frames": {
+  "meenakshi_whip_crack_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 192
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_whip_crack_01": {
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 192
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_whip_crack_02": {
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 192
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_whip_crack_03": {
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 192
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_whip_crack_04": {
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 192
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_00": {
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_01": {
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_02": {
+   "frame": {
+    "x": 1404,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_03": {
+   "frame": {
+    "x": 1656,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_04": {
+   "frame": {
+    "x": 1908,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_05": {
+   "frame": {
+    "x": 2160,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_06": {
+   "frame": {
+    "x": 2412,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_dft_wave_07": {
+   "frame": {
+    "x": 2664,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 252,
+    "h": 174
+   },
+   "sourceSize": {
+    "w": 252,
+    "h": 174
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_00": {
+   "frame": {
+    "x": 2916,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_01": {
+   "frame": {
+    "x": 3126,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_02": {
+   "frame": {
+    "x": 3336,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_03": {
+   "frame": {
+    "x": 3546,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_04": {
+   "frame": {
+    "x": 3756,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_05": {
+   "frame": {
+    "x": 0,
+    "y": 192,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_06": {
+   "frame": {
+    "x": 210,
+    "y": 192,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "meenakshi_spectrum_overlay_07": {
+   "frame": {
+    "x": 420,
+    "y": 192,
+    "w": 210,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 210,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 210,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ },
+ "animations": {
+  "whip_crack": [
+   "meenakshi_whip_crack_00",
+   "meenakshi_whip_crack_01",
+   "meenakshi_whip_crack_02",
+   "meenakshi_whip_crack_03",
+   "meenakshi_whip_crack_04"
+  ],
+  "dft_wave": [
+   "meenakshi_dft_wave_00",
+   "meenakshi_dft_wave_01",
+   "meenakshi_dft_wave_02",
+   "meenakshi_dft_wave_03",
+   "meenakshi_dft_wave_04",
+   "meenakshi_dft_wave_05",
+   "meenakshi_dft_wave_06",
+   "meenakshi_dft_wave_07"
+  ],
+  "spectrum_overlay": [
+   "meenakshi_spectrum_overlay_00",
+   "meenakshi_spectrum_overlay_01",
+   "meenakshi_spectrum_overlay_02",
+   "meenakshi_spectrum_overlay_03",
+   "meenakshi_spectrum_overlay_04",
+   "meenakshi_spectrum_overlay_05",
+   "meenakshi_spectrum_overlay_06",
+   "meenakshi_spectrum_overlay_07"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "meenakshi_weapons.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4096,
+   "h": 512
+  },
+  "scale": "2",
+  "profwars": {
+   "character": "Meenakshi",
+   "notes": {
+    "whip_crack": "Ability 2 hit spark at whip tip",
+    "dft_wave": "Ability 1 projectile (Fourier wave), loops",
+    "spectrum_overlay": "Ability 1 DoT overlay on opponent while HP drains"
+   },
+   "scale_note": "Drawn at 2x; scale \"2\" makes PixiJS show them at the same scale as the character sheet."
+  }
+ }
+}

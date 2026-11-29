@@ -63,6 +63,7 @@ export const ANIMS = {
   clap: { loop: false, dur: 0.5, keys: [[0, 'guard'], [0.14, 'clapWide'], [0.22, 'clap'], [0.38, 'clap'], [0.5, 'guard']] },
   shield: { loop: false, dur: 0.4, keys: [[0, 'guard'], [0.12, 'shield'], [0.32, 'shield'], [0.4, 'guard']] },
   dash: { loop: true, dur: 0.2, keys: [[0, 'dash'], [0.2, 'dash']] },
+  climb: { loop: true, dur: 0.6, keys: [[0, 'jump'], [0.3, 'fall'], [0.6, 'jump']] },
   whip: { loop: false, dur: 0.5, keys: [[0, 'whipUp'], [0.18, 'whipUp'], [0.26, 'whip'], [0.4, 'whip'], [0.5, 'guard']] },
   lunge: { loop: false, dur: 0.45, keys: [[0, 'punchWind'], [0.12, 'lunge'], [0.32, 'lunge'], [0.45, 'guard']] },
 }

@@ -1,0 +1,2595 @@
+{
+ "frames": {
+  "sparsh_idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_idle_01": {
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_idle_02": {
+   "frame": {
+    "x": 512,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_idle_03": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_idle_04": {
+   "frame": {
+    "x": 1024,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_idle_05": {
+   "frame": {
+    "x": 1280,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_00": {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_01": {
+   "frame": {
+    "x": 1792,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_02": {
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_03": {
+   "frame": {
+    "x": 256,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_04": {
+   "frame": {
+    "x": 512,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_05": {
+   "frame": {
+    "x": 768,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_06": {
+   "frame": {
+    "x": 1024,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_walk_07": {
+   "frame": {
+    "x": 1280,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_00": {
+   "frame": {
+    "x": 1536,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_01": {
+   "frame": {
+    "x": 1792,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_02": {
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_03": {
+   "frame": {
+    "x": 256,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_04": {
+   "frame": {
+    "x": 512,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_jump_05": {
+   "frame": {
+    "x": 768,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_punch_00": {
+   "frame": {
+    "x": 1024,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_punch_01": {
+   "frame": {
+    "x": 1280,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_punch_02": {
+   "frame": {
+    "x": 1536,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_punch_03": {
+   "frame": {
+    "x": 1792,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_punch_04": {
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_00": {
+   "frame": {
+    "x": 256,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_01": {
+   "frame": {
+    "x": 512,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_02": {
+   "frame": {
+    "x": 768,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_03": {
+   "frame": {
+    "x": 1024,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_04": {
+   "frame": {
+    "x": 1280,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_kick_05": {
+   "frame": {
+    "x": 1536,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_crouch_00": {
+   "frame": {
+    "x": 1792,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_crouch_01": {
+   "frame": {
+    "x": 0,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_crouch_02": {
+   "frame": {
+    "x": 256,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_hit_00": {
+   "frame": {
+    "x": 512,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_hit_01": {
+   "frame": {
+    "x": 768,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_hit_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_block_00": {
+   "frame": {
+    "x": 1280,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_block_01": {
+   "frame": {
+    "x": 1536,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_block_02": {
+   "frame": {
+    "x": 1792,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_00": {
+   "frame": {
+    "x": 0,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_01": {
+   "frame": {
+    "x": 256,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_02": {
+   "frame": {
+    "x": 512,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_03": {
+   "frame": {
+    "x": 768,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_04": {
+   "frame": {
+    "x": 1024,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_ko_05": {
+   "frame": {
+    "x": 1280,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_victory_00": {
+   "frame": {
+    "x": 1536,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_victory_01": {
+   "frame": {
+    "x": 1792,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_victory_02": {
+   "frame": {
+    "x": 0,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_victory_03": {
+   "frame": {
+    "x": 256,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_00": {
+   "frame": {
+    "x": 512,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_01": {
+   "frame": {
+    "x": 768,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_03": {
+   "frame": {
+    "x": 1280,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_04": {
+   "frame": {
+    "x": 1536,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_05": {
+   "frame": {
+    "x": 1792,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special1_hardware_throw_06": {
+   "frame": {
+    "x": 0,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_00": {
+   "frame": {
+    "x": 256,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_01": {
+   "frame": {
+    "x": 512,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_02": {
+   "frame": {
+    "x": 768,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_03": {
+   "frame": {
+    "x": 1024,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_04": {
+   "frame": {
+    "x": 1280,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_05": {
+   "frame": {
+    "x": 1536,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sparsh_special2_charge_06": {
+   "frame": {
+    "x": 1792,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  }
+ },
+ "animations": {
+  "idle": [
+   "sparsh_idle_00",
+   "sparsh_idle_01",
+   "sparsh_idle_02",
+   "sparsh_idle_03",
+   "sparsh_idle_04",
+   "sparsh_idle_05"
+  ],
+  "walk": [
+   "sparsh_walk_00",
+   "sparsh_walk_01",
+   "sparsh_walk_02",
+   "sparsh_walk_03",
+   "sparsh_walk_04",
+   "sparsh_walk_05",
+   "sparsh_walk_06",
+   "sparsh_walk_07"
+  ],
+  "jump": [
+   "sparsh_jump_00",
+   "sparsh_jump_01",
+   "sparsh_jump_02",
+   "sparsh_jump_03",
+   "sparsh_jump_04",
+   "sparsh_jump_05"
+  ],
+  "punch": [
+   "sparsh_punch_00",
+   "sparsh_punch_01",
+   "sparsh_punch_02",
+   "sparsh_punch_03",
+   "sparsh_punch_04"
+  ],
+  "kick": [
+   "sparsh_kick_00",
+   "sparsh_kick_01",
+   "sparsh_kick_02",
+   "sparsh_kick_03",
+   "sparsh_kick_04",
+   "sparsh_kick_05"
+  ],
+  "crouch": [
+   "sparsh_crouch_00",
+   "sparsh_crouch_01",
+   "sparsh_crouch_02"
+  ],
+  "hit": [
+   "sparsh_hit_00",
+   "sparsh_hit_01",
+   "sparsh_hit_02"
+  ],
+  "block": [
+   "sparsh_block_00",
+   "sparsh_block_01",
+   "sparsh_block_02"
+  ],
+  "ko": [
+   "sparsh_ko_00",
+   "sparsh_ko_01",
+   "sparsh_ko_02",
+   "sparsh_ko_03",
+   "sparsh_ko_04",
+   "sparsh_ko_05"
+  ],
+  "victory": [
+   "sparsh_victory_00",
+   "sparsh_victory_01",
+   "sparsh_victory_02",
+   "sparsh_victory_03"
+  ],
+  "special1_hardware_throw": [
+   "sparsh_special1_hardware_throw_00",
+   "sparsh_special1_hardware_throw_01",
+   "sparsh_special1_hardware_throw_02",
+   "sparsh_special1_hardware_throw_03",
+   "sparsh_special1_hardware_throw_04",
+   "sparsh_special1_hardware_throw_05",
+   "sparsh_special1_hardware_throw_06"
+  ],
+  "special2_charge": [
+   "sparsh_special2_charge_00",
+   "sparsh_special2_charge_01",
+   "sparsh_special2_charge_02",
+   "sparsh_special2_charge_03",
+   "sparsh_special2_charge_04",
+   "sparsh_special2_charge_05",
+   "sparsh_special2_charge_06"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "sparsh@0.5x.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "0.5",
+  "profwars": {
+   "character": "Sparsh",
+   "height_ft": 7.0,
+   "frame_size": 512,
+   "anchor_note": "anchor = feet on the ground line, at the hips in the neutral stance. Characters face right; set scale.x = -1 to face left.",
+   "points_note": "per-frame attach points in frame pixels (1x). Subtract anchor*512 to get offsets from the sprite position.",
+   "fps": {
+    "idle": 8,
+    "walk": 12,
+    "jump": 10,
+    "punch": 15,
+    "kick": 14,
+    "crouch": 12,
+    "hit": 12,
+    "block": 12,
+    "ko": 10,
+    "victory": 8,
+    "special1_hardware_throw": 12,
+    "special2_charge": 12
+   },
+   "loop": {
+    "idle": true,
+    "walk": true,
+    "jump": false,
+    "punch": false,
+    "kick": false,
+    "crouch": false,
+    "hit": false,
+    "block": false,
+    "ko": false,
+    "victory": true,
+    "special1_hardware_throw": false,
+    "special2_charge": false
+   },
+   "air_frames": "jump frames are drawn with the hips at standing height: move the sprite up/down in code for the jump arc.",
+   "specials": {
+    "special1_hardware_throw": {
+     "spawn": [
+      2,
+      4
+     ],
+     "projectile": [
+      "ram",
+      "gpu"
+     ],
+     "note": "RAM on frame 2, GPU on frame 4"
+    },
+    "special2_charge": {
+     "spawn": [
+      5
+     ],
+     "projectile": "dash_impact",
+     "note": "move the character forward fast on frames 1-4 (speed lines baked in); hit lands on frame 5"
+    }
+   },
+   "points": {
+    "sparsh_idle_00": {
+     "hand_lead": [
+      300.3,
+      218.8
+     ],
+     "hand_rear": [
+      275.9,
+      225.1
+     ],
+     "head": [
+      243.9,
+      160.9
+     ]
+    },
+    "sparsh_idle_01": {
+     "hand_lead": [
+      300.6,
+      219.6
+     ],
+     "hand_rear": [
+      276.7,
+      225.9
+     ],
+     "head": [
+      245.6,
+      161.3
+     ]
+    },
+    "sparsh_idle_02": {
+     "hand_lead": [
+      301.1,
+      221.4
+     ],
+     "hand_rear": [
+      278.4,
+      227.7
+     ],
+     "head": [
+      249.0,
+      162.2
+     ]
+    },
+    "sparsh_idle_03": {
+     "hand_lead": [
+      301.4,
+      222.4
+     ],
+     "hand_rear": [
+      279.2,
+      228.7
+     ],
+     "head": [
+      250.7,
+      162.8
+     ]
+    },
+    "sparsh_idle_04": {
+     "hand_lead": [
+      301.1,
+      221.4
+     ],
+     "hand_rear": [
+      278.4,
+      227.7
+     ],
+     "head": [
+      249.0,
+      162.2
+     ]
+    },
+    "sparsh_idle_05": {
+     "hand_lead": [
+      300.6,
+      219.6
+     ],
+     "hand_rear": [
+      276.7,
+      225.9
+     ],
+     "head": [
+      245.6,
+      161.3
+     ]
+    },
+    "sparsh_walk_00": {
+     "hand_lead": [
+      304.3,
+      217.8
+     ],
+     "hand_rear": [
+      279.9,
+      223.7
+     ],
+     "head": [
+      248.9,
+      160.0
+     ]
+    },
+    "sparsh_walk_01": {
+     "hand_lead": [
+      306.8,
+      229.0
+     ],
+     "hand_rear": [
+      283.5,
+      227.2
+     ],
+     "head": [
+      252.7,
+      167.0
+     ]
+    },
+    "sparsh_walk_02": {
+     "hand_lead": [
+      303.6,
+      236.8
+     ],
+     "hand_rear": [
+      280.8,
+      232.1
+     ],
+     "head": [
+      248.9,
+      172.9
+     ]
+    },
+    "sparsh_walk_03": {
+     "hand_lead": [
+      300.9,
+      228.7
+     ],
+     "hand_rear": [
+      277.6,
+      227.3
+     ],
+     "head": [
+      245.2,
+      166.5
+     ]
+    },
+    "sparsh_walk_04": {
+     "hand_lead": [
+      304.3,
+      225.2
+     ],
+     "hand_rear": [
+      279.9,
+      231.2
+     ],
+     "head": [
+      248.9,
+      167.4
+     ]
+    },
+    "sparsh_walk_05": {
+     "hand_lead": [
+      307.3,
+      215.8
+     ],
+     "hand_rear": [
+      281.9,
+      229.1
+     ],
+     "head": [
+      252.7,
+      162.5
+     ]
+    },
+    "sparsh_walk_06": {
+     "hand_lead": [
+      304.4,
+      214.7
+     ],
+     "hand_rear": [
+      278.5,
+      231.3
+     ],
+     "head": [
+      248.9,
+      163.1
+     ]
+    },
+    "sparsh_walk_07": {
+     "hand_lead": [
+      301.5,
+      219.5
+     ],
+     "hand_rear": [
+      275.9,
+      233.3
+     ],
+     "head": [
+      245.2,
+      166.1
+     ]
+    },
+    "sparsh_jump_00": {
+     "hand_lead": [
+      317.0,
+      283.1
+     ],
+     "hand_rear": [
+      292.1,
+      292.5
+     ],
+     "head": [
+      264.1,
+      192.0
+     ]
+    },
+    "sparsh_jump_01": {
+     "hand_lead": [
+      266.4,
+      122.1
+     ],
+     "hand_rear": [
+      278.6,
+      135.0
+     ],
+     "head": [
+      235.5,
+      157.6
+     ]
+    },
+    "sparsh_jump_02": {
+     "hand_lead": [
+      292.4,
+      190.3
+     ],
+     "hand_rear": [
+      280.4,
+      204.6
+     ],
+     "head": [
+      245.6,
+      158.6
+     ]
+    },
+    "sparsh_jump_03": {
+     "hand_lead": [
+      294.0,
+      194.6
+     ],
+     "hand_rear": [
+      281.0,
+      207.6
+     ],
+     "head": [
+      250.7,
+      159.4
+     ]
+    },
+    "sparsh_jump_04": {
+     "hand_lead": [
+      320.3,
+      198.3
+     ],
+     "hand_rear": [
+      311.1,
+      226.9
+     ],
+     "head": [
+      240.6,
+      158.1
+     ]
+    },
+    "sparsh_jump_05": {
+     "hand_lead": [
+      323.0,
+      269.2
+     ],
+     "hand_rear": [
+      298.1,
+      272.9
+     ],
+     "head": [
+      265.6,
+      197.0
+     ]
+    },
+    "sparsh_punch_00": {
+     "hand_lead": [
+      265.4,
+      224.7
+     ],
+     "hand_rear": [
+      268.0,
+      225.0
+     ],
+     "head": [
+      228.7,
+      161.1
+     ]
+    },
+    "sparsh_punch_01": {
+     "hand_lead": [
+      329.5,
+      227.8
+     ],
+     "hand_rear": [
+      278.7,
+      228.4
+     ],
+     "head": [
+      253.8,
+      164.3
+     ]
+    },
+    "sparsh_punch_02": {
+     "hand_lead": [
+      357.8,
+      224.3
+     ],
+     "hand_rear": [
+      287.1,
+      232.7
+     ],
+     "head": [
+      273.9,
+      170.1
+     ]
+    },
+    "sparsh_punch_03": {
+     "hand_lead": [
+      357.3,
+      222.8
+     ],
+     "hand_rear": [
+      287.1,
+      232.7
+     ],
+     "head": [
+      273.9,
+      170.1
+     ]
+    },
+    "sparsh_punch_04": {
+     "hand_lead": [
+      331.5,
+      221.0
+     ],
+     "hand_rear": [
+      280.5,
+      227.7
+     ],
+     "head": [
+      256.0,
+      163.7
+     ]
+    },
+    "sparsh_kick_00": {
+     "hand_lead": [
+      288.9,
+      217.2
+     ],
+     "hand_rear": [
+      265.9,
+      228.1
+     ],
+     "head": [
+      231.2,
+      163.1
+     ]
+    },
+    "sparsh_kick_01": {
+     "hand_lead": [
+      277.1,
+      209.6
+     ],
+     "hand_rear": [
+      256.0,
+      224.8
+     ],
+     "head": [
+      218.5,
+      159.0
+     ]
+    },
+    "sparsh_kick_02": {
+     "hand_lead": [
+      266.7,
+      224.1
+     ],
+     "hand_rear": [
+      202.5,
+      306.2
+     ],
+     "head": [
+      180.6,
+      169.2
+     ]
+    },
+    "sparsh_kick_03": {
+     "hand_lead": [
+      266.7,
+      224.1
+     ],
+     "hand_rear": [
+      202.5,
+      306.2
+     ],
+     "head": [
+      180.6,
+      169.2
+     ]
+    },
+    "sparsh_kick_04": {
+     "hand_lead": [
+      277.1,
+      209.6
+     ],
+     "hand_rear": [
+      256.0,
+      224.8
+     ],
+     "head": [
+      218.5,
+      159.0
+     ]
+    },
+    "sparsh_kick_05": {
+     "hand_lead": [
+      291.2,
+      219.1
+     ],
+     "hand_rear": [
+      267.9,
+      229.1
+     ],
+     "head": [
+      233.8,
+      164.2
+     ]
+    },
+    "sparsh_crouch_00": {
+     "hand_lead": [
+      307.2,
+      243.6
+     ],
+     "hand_rear": [
+      285.1,
+      251.3
+     ],
+     "head": [
+      253.1,
+      190.0
+     ]
+    },
+    "sparsh_crouch_01": {
+     "hand_lead": [
+      312.5,
+      287.7
+     ],
+     "hand_rear": [
+      292.5,
+      296.3
+     ],
+     "head": [
+      260.4,
+      237.4
+     ]
+    },
+    "sparsh_crouch_02": {
+     "hand_lead": [
+      319.1,
+      288.4
+     ],
+     "hand_rear": [
+      296.8,
+      293.9
+     ],
+     "head": [
+      265.3,
+      238.5
+     ]
+    },
+    "sparsh_hit_00": {
+     "hand_lead": [
+      177.3,
+      309.8
+     ],
+     "hand_rear": [
+      146.1,
+      313.3
+     ],
+     "head": [
+      151.3,
+      179.0
+     ]
+    },
+    "sparsh_hit_01": {
+     "hand_lead": [
+      231.1,
+      295.6
+     ],
+     "hand_rear": [
+      187.9,
+      312.0
+     ],
+     "head": [
+      172.2,
+      171.4
+     ]
+    },
+    "sparsh_hit_02": {
+     "hand_lead": [
+      271.1,
+      260.3
+     ],
+     "hand_rear": [
+      248.7,
+      267.7
+     ],
+     "head": [
+      206.2,
+      163.4
+     ]
+    },
+    "sparsh_block_00": {
+     "hand_lead": [
+      282.5,
+      195.0
+     ],
+     "hand_rear": [
+      266.6,
+      207.2
+     ],
+     "head": [
+      223.5,
+      161.5
+     ]
+    },
+    "sparsh_block_01": {
+     "hand_lead": [
+      265.1,
+      182.1
+     ],
+     "hand_rear": [
+      255.4,
+      195.1
+     ],
+     "head": [
+      209.9,
+      163.5
+     ]
+    },
+    "sparsh_block_02": {
+     "hand_lead": [
+      257.2,
+      182.7
+     ],
+     "hand_rear": [
+      247.5,
+      196.0
+     ],
+     "head": [
+      200.9,
+      164.2
+     ]
+    },
+    "sparsh_ko_00": {
+     "hand_lead": [
+      133.2,
+      319.0
+     ],
+     "hand_rear": [
+      90.2,
+      303.3
+     ],
+     "head": [
+      132.7,
+      190.3
+     ]
+    },
+    "sparsh_ko_01": {
+     "hand_lead": [
+      53.3,
+      286.2
+     ],
+     "hand_rear": [
+      41.6,
+      260.2
+     ],
+     "head": [
+      99.0,
+      222.6
+     ]
+    },
+    "sparsh_ko_02": {
+     "hand_lead": [
+      54.9,
+      302.7
+     ],
+     "hand_rear": [
+      60.5,
+      278.7
+     ],
+     "head": [
+      100.9,
+      290.6
+     ]
+    },
+    "sparsh_ko_03": {
+     "hand_lead": [
+      78.4,
+      412.1
+     ],
+     "hand_rear": [
+      76.9,
+      419.9
+     ],
+     "head": [
+      112.4,
+      442.5
+     ]
+    },
+    "sparsh_ko_04": {
+     "hand_lead": [
+      80.1,
+      385.3
+     ],
+     "hand_rear": [
+      87.7,
+      379.4
+     ],
+     "head": [
+      113.6,
+      425.7
+     ]
+    },
+    "sparsh_ko_05": {
+     "hand_lead": [
+      70.4,
+      445.9
+     ],
+     "hand_rear": [
+      72.2,
+      443.1
+     ],
+     "head": [
+      112.4,
+      452.9
+     ]
+    },
+    "sparsh_victory_00": {
+     "hand_lead": [
+      232.4,
+      116.7
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      220.1,
+      159.4
+     ]
+    },
+    "sparsh_victory_01": {
+     "hand_lead": [
+      234.0,
+      118.5
+     ],
+     "hand_rear": [
+      167.1,
+      228.7
+     ],
+     "head": [
+      227.8,
+      159.0
+     ]
+    },
+    "sparsh_victory_02": {
+     "hand_lead": [
+      234.0,
+      116.6
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      218.4,
+      159.6
+     ]
+    },
+    "sparsh_victory_03": {
+     "hand_lead": [
+      230.0,
+      118.7
+     ],
+     "hand_rear": [
+      163.1,
+      229.2
+     ],
+     "head": [
+      222.7,
+      159.1
+     ]
+    },
+    "sparsh_special1_hardware_throw_00": {
+     "hand_lead": [
+      216.8,
+      299.3
+     ],
+     "hand_rear": [
+      252.0,
+      227.3
+     ],
+     "head": [
+      213.4,
+      161.3
+     ]
+    },
+    "sparsh_special1_hardware_throw_01": {
+     "hand_lead": [
+      137.8,
+      169.2
+     ],
+     "hand_rear": [
+      240.3,
+      235.0
+     ],
+     "head": [
+      193.1,
+      169.4
+     ]
+    },
+    "sparsh_special1_hardware_throw_02": {
+     "hand_lead": [
+      353.0,
+      185.3
+     ],
+     "hand_rear": [
+      301.1,
+      239.6
+     ],
+     "head": [
+      273.6,
+      171.3
+     ]
+    },
+    "sparsh_special1_hardware_throw_03": {
+     "hand_lead": [
+      325.0,
+      219.5
+     ],
+     "hand_rear": [
+      148.3,
+      172.4
+     ],
+     "head": [
+      228.7,
+      165.1
+     ]
+    },
+    "sparsh_special1_hardware_throw_04": {
+     "hand_lead": [
+      361.6,
+      243.6
+     ],
+     "hand_rear": [
+      352.0,
+      184.6
+     ],
+     "head": [
+      283.2,
+      174.4
+     ]
+    },
+    "sparsh_special1_hardware_throw_05": {
+     "hand_lead": [
+      364.5,
+      234.3
+     ],
+     "hand_rear": [
+      356.1,
+      214.4
+     ],
+     "head": [
+      278.4,
+      172.8
+     ]
+    },
+    "sparsh_special1_hardware_throw_06": {
+     "hand_lead": [
+      333.0,
+      224.0
+     ],
+     "hand_rear": [
+      318.0,
+      224.6
+     ],
+     "head": [
+      257.9,
+      164.5
+     ]
+    },
+    "sparsh_special2_charge_00": {
+     "hand_lead": [
+      303.7,
+      384.5
+     ],
+     "hand_rear": [
+      360.7,
+      276.2
+     ],
+     "head": [
+      312.8,
+      258.0
+     ]
+    },
+    "sparsh_special2_charge_01": {
+     "hand_lead": [
+      353.5,
+      273.5
+     ],
+     "hand_rear": [
+      349.5,
+      233.9
+     ],
+     "head": [
+      295.6,
+      196.3
+     ]
+    },
+    "sparsh_special2_charge_02": {
+     "hand_lead": [
+      330.4,
+      321.3
+     ],
+     "hand_rear": [
+      333.1,
+      216.2
+     ],
+     "head": [
+      295.6,
+      213.4
+     ]
+    },
+    "sparsh_special2_charge_03": {
+     "hand_lead": [
+      357.4,
+      245.7
+     ],
+     "hand_rear": [
+      346.7,
+      271.1
+     ],
+     "head": [
+      295.6,
+      200.9
+     ]
+    },
+    "sparsh_special2_charge_04": {
+     "hand_lead": [
+      328.2,
+      259.0
+     ],
+     "hand_rear": [
+      259.0,
+      325.2
+     ],
+     "head": [
+      300.7,
+      199.1
+     ]
+    },
+    "sparsh_special2_charge_05": {
+     "hand_lead": [
+      319.8,
+      240.8
+     ],
+     "hand_rear": [
+      255.7,
+      314.5
+     ],
+     "head": [
+      285.6,
+      182.6
+     ]
+    },
+    "sparsh_special2_charge_06": {
+     "hand_lead": [
+      308.9,
+      225.3
+     ],
+     "hand_rear": [
+      289.9,
+      265.9
+     ],
+     "head": [
+      264.6,
+      167.3
+     ]
+    }
+   }
+  }
+ }
+}

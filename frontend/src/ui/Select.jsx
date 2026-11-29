@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { PROFS } from '../profs.js'
-import Silhouette from './Silhouette.jsx'
+import ProfSprite from './ProfSprite.jsx'
 
-function Portrait({ id }) {
+function Portrait({ prof }) {
   const [ok, setOk] = useState(true)
-  if (!ok) return null
-  return <img className="portrait" src={`${import.meta.env.BASE_URL}sprites/portraits/${id}.png`} alt="" onError={() => setOk(false)} />
+  if (!ok) return <ProfSprite prof={prof} animate={false} size={100} />
+  return <img className="portrait" src={`${import.meta.env.BASE_URL}sprites/portraits/${prof.id}.png`} alt="" loading="lazy" onError={() => setOk(false)} />
 }
 
 export default function Select({ prof, onPick, onDone }) {
@@ -25,8 +25,7 @@ export default function Select({ prof, onPick, onDone }) {
               style={{ '--accent': p.css }} onClick={() => onPick(p.id)}
             >
               <div className="id-photo">
-                <Silhouette prof={p} animate={on} size={110} />
-                <Portrait id={p.id} />
+                <Portrait prof={p} />
               </div>
               <div className="id-body">
                 <span className="id-name">{p.name}</span>
@@ -41,6 +40,7 @@ export default function Select({ prof, onPick, onDone }) {
         })}
       </div>
       <aside className="dossier" style={{ '--accent': current.css }}>
+        <div className="dossier-stage"><ProfSprite key={current.id} prof={current} size={150} /></div>
         <h2 className="dossier-name">{current.name}</h2>
         <dl className="stats">
           <Stat label="Power" v={current.power} />

@@ -1,0 +1,535 @@
+{
+ "frames": {
+  "pyari_shockwave_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_01": {
+   "frame": {
+    "x": 912,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_02": {
+   "frame": {
+    "x": 1824,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_03": {
+   "frame": {
+    "x": 2736,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_04": {
+   "frame": {
+    "x": 0,
+    "y": 492,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_05": {
+   "frame": {
+    "x": 912,
+    "y": 492,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_06": {
+   "frame": {
+    "x": 1824,
+    "y": 492,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_shockwave_07": {
+   "frame": {
+    "x": 2736,
+    "y": 492,
+    "w": 912,
+    "h": 492
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 912,
+    "h": 492
+   },
+   "sourceSize": {
+    "w": 912,
+    "h": 492
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.75
+   }
+  },
+  "pyari_laser_hit_00": {
+   "frame": {
+    "x": 3648,
+    "y": 492,
+    "w": 216,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 216
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_hit_01": {
+   "frame": {
+    "x": 3864,
+    "y": 492,
+    "w": 216,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 216
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_hit_02": {
+   "frame": {
+    "x": 0,
+    "y": 984,
+    "w": 216,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 216
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_hit_03": {
+   "frame": {
+    "x": 216,
+    "y": 984,
+    "w": 216,
+    "h": 216
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 216
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 216
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_rock_00": {
+   "frame": {
+    "x": 432,
+    "y": 984,
+    "w": 144,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_rock_01": {
+   "frame": {
+    "x": 576,
+    "y": 984,
+    "w": 144,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_rock_02": {
+   "frame": {
+    "x": 720,
+    "y": 984,
+    "w": 144,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_rock_03": {
+   "frame": {
+    "x": 864,
+    "y": 984,
+    "w": 144,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 144,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 144,
+    "h": 144
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_segment_00": {
+   "frame": {
+    "x": 1008,
+    "y": 984,
+    "w": 270,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 114
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_segment_01": {
+   "frame": {
+    "x": 1278,
+    "y": 984,
+    "w": 270,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 114
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_segment_02": {
+   "frame": {
+    "x": 1548,
+    "y": 984,
+    "w": 270,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 114
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "pyari_laser_segment_03": {
+   "frame": {
+    "x": 1818,
+    "y": 984,
+    "w": 270,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 270,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 270,
+    "h": 114
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  }
+ },
+ "animations": {
+  "shockwave": [
+   "pyari_shockwave_00",
+   "pyari_shockwave_01",
+   "pyari_shockwave_02",
+   "pyari_shockwave_03",
+   "pyari_shockwave_04",
+   "pyari_shockwave_05",
+   "pyari_shockwave_06",
+   "pyari_shockwave_07"
+  ],
+  "laser_hit": [
+   "pyari_laser_hit_00",
+   "pyari_laser_hit_01",
+   "pyari_laser_hit_02",
+   "pyari_laser_hit_03"
+  ],
+  "rock": [
+   "pyari_rock_00",
+   "pyari_rock_01",
+   "pyari_rock_02",
+   "pyari_rock_03"
+  ],
+  "laser_segment": [
+   "pyari_laser_segment_00",
+   "pyari_laser_segment_01",
+   "pyari_laser_segment_02",
+   "pyari_laser_segment_03"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "pyari_weapons.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 4096,
+   "h": 2048
+  },
+  "scale": "2",
+  "profwars": {
+   "character": "Pyari",
+   "notes": {
+    "shockwave": "Ability 1 ground shockwave (anchor = ground contact)",
+    "laser_hit": "Ability 2 beam end cap / impact",
+    "rock": "Ability 1 debris",
+    "laser_segment": "Ability 2 beam body: repeat horizontally (TilingSprite) [tileable]"
+   },
+   "scale_note": "Drawn at 2x; scale \"2\" makes PixiJS show them at the same scale as the character sheet."
+  }
+ }
+}

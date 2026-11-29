@@ -1,4 +1,4 @@
-import { SPECIAL_COST } from './constants.js'
+import { SPECIAL_COST, CLIMBS, FLOOR } from './constants.js'
 
 const RANGED = new Set(['proj', 'double', 'spread', 'wave', 'ripple', 'lob', 'boomerang', 'ground', 'beam'])
 
@@ -30,6 +30,25 @@ export class Bot {
     const r = Math.random()
 
     // incoming projectile? jump or block
+    // follow them up the building or back down
+    if (o.y < f.y - 160 || f.climbing) {
+      const plan = {}
+      if (f.climbing) plan.up = o.y < f.y - 30
+      else if (f.climbZone() && f.onGround) plan.up = true
+      else {
+        const z = CLIMBS.reduce((best, z) => {
+          const zx = (z.x0 + z.x1) / 2
+          const d = Math.abs(zx - f.x) + Math.abs(zx - o.x) * 0.5 + (z.y1 < f.y - 120 ? 99999 : 0)
+          return !best || d < best.d ? { z, d, zx } : best
+        }, null)
+        if (z) plan[z.zx > f.x ? 'right' : 'left'] = true
+        if (r < 0.08) out.pressed.up = true
+      }
+      if (f.energy >= SPECIAL_COST && r < 0.15) out.pressed.s1 = true
+      this.plan = plan
+      return { ...plan, pressed: out.pressed }
+    }
+    if (o.y > f.y + 160 && f.onGround && f.y < FLOOR - 1) { out.pressed.down = true; return out }
     const threat = game.entities.find((e) => !e.nohit && e.target === f.side && Math.abs(e.x - f.x) < 260 && Math.sign(f.x - e.x) === Math.sign(e.vx || 0))
     if (threat && r < 0.35 + this.level * 0.45) {
       if (threat.ground) out.pressed.up = true

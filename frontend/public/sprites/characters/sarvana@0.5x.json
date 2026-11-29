@@ -1,0 +1,2592 @@
+{
+ "frames": {
+  "sarvana_idle_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_idle_01": {
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_idle_02": {
+   "frame": {
+    "x": 512,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_idle_03": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_idle_04": {
+   "frame": {
+    "x": 1024,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_idle_05": {
+   "frame": {
+    "x": 1280,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_00": {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_01": {
+   "frame": {
+    "x": 1792,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_02": {
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_03": {
+   "frame": {
+    "x": 256,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_04": {
+   "frame": {
+    "x": 512,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_05": {
+   "frame": {
+    "x": 768,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_06": {
+   "frame": {
+    "x": 1024,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_walk_07": {
+   "frame": {
+    "x": 1280,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_00": {
+   "frame": {
+    "x": 1536,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_01": {
+   "frame": {
+    "x": 1792,
+    "y": 256,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_02": {
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_03": {
+   "frame": {
+    "x": 256,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_04": {
+   "frame": {
+    "x": 512,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_jump_05": {
+   "frame": {
+    "x": 768,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_punch_00": {
+   "frame": {
+    "x": 1024,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_punch_01": {
+   "frame": {
+    "x": 1280,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_punch_02": {
+   "frame": {
+    "x": 1536,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_punch_03": {
+   "frame": {
+    "x": 1792,
+    "y": 512,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_punch_04": {
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_00": {
+   "frame": {
+    "x": 256,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_01": {
+   "frame": {
+    "x": 512,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_02": {
+   "frame": {
+    "x": 768,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_03": {
+   "frame": {
+    "x": 1024,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_04": {
+   "frame": {
+    "x": 1280,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_kick_05": {
+   "frame": {
+    "x": 1536,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_crouch_00": {
+   "frame": {
+    "x": 1792,
+    "y": 768,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_crouch_01": {
+   "frame": {
+    "x": 0,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_crouch_02": {
+   "frame": {
+    "x": 256,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_hit_00": {
+   "frame": {
+    "x": 512,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_hit_01": {
+   "frame": {
+    "x": 768,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_hit_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_block_00": {
+   "frame": {
+    "x": 1280,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_block_01": {
+   "frame": {
+    "x": 1536,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_block_02": {
+   "frame": {
+    "x": 1792,
+    "y": 1024,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_00": {
+   "frame": {
+    "x": 0,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_01": {
+   "frame": {
+    "x": 256,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_02": {
+   "frame": {
+    "x": 512,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_03": {
+   "frame": {
+    "x": 768,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_04": {
+   "frame": {
+    "x": 1024,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_ko_05": {
+   "frame": {
+    "x": 1280,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_victory_00": {
+   "frame": {
+    "x": 1536,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_victory_01": {
+   "frame": {
+    "x": 1792,
+    "y": 1280,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_victory_02": {
+   "frame": {
+    "x": 0,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_victory_03": {
+   "frame": {
+    "x": 256,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_00": {
+   "frame": {
+    "x": 512,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_01": {
+   "frame": {
+    "x": 768,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_02": {
+   "frame": {
+    "x": 1024,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_03": {
+   "frame": {
+    "x": 1280,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_04": {
+   "frame": {
+    "x": 1536,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_05": {
+   "frame": {
+    "x": 1792,
+    "y": 1536,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special1_wig_throw_06": {
+   "frame": {
+    "x": 0,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_00": {
+   "frame": {
+    "x": 256,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_01": {
+   "frame": {
+    "x": 512,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_02": {
+   "frame": {
+    "x": 768,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_03": {
+   "frame": {
+    "x": 1024,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_04": {
+   "frame": {
+    "x": 1280,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_05": {
+   "frame": {
+    "x": 1536,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "sarvana_special2_opamp_stars_06": {
+   "frame": {
+    "x": 1792,
+    "y": 1792,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  }
+ },
+ "animations": {
+  "idle": [
+   "sarvana_idle_00",
+   "sarvana_idle_01",
+   "sarvana_idle_02",
+   "sarvana_idle_03",
+   "sarvana_idle_04",
+   "sarvana_idle_05"
+  ],
+  "walk": [
+   "sarvana_walk_00",
+   "sarvana_walk_01",
+   "sarvana_walk_02",
+   "sarvana_walk_03",
+   "sarvana_walk_04",
+   "sarvana_walk_05",
+   "sarvana_walk_06",
+   "sarvana_walk_07"
+  ],
+  "jump": [
+   "sarvana_jump_00",
+   "sarvana_jump_01",
+   "sarvana_jump_02",
+   "sarvana_jump_03",
+   "sarvana_jump_04",
+   "sarvana_jump_05"
+  ],
+  "punch": [
+   "sarvana_punch_00",
+   "sarvana_punch_01",
+   "sarvana_punch_02",
+   "sarvana_punch_03",
+   "sarvana_punch_04"
+  ],
+  "kick": [
+   "sarvana_kick_00",
+   "sarvana_kick_01",
+   "sarvana_kick_02",
+   "sarvana_kick_03",
+   "sarvana_kick_04",
+   "sarvana_kick_05"
+  ],
+  "crouch": [
+   "sarvana_crouch_00",
+   "sarvana_crouch_01",
+   "sarvana_crouch_02"
+  ],
+  "hit": [
+   "sarvana_hit_00",
+   "sarvana_hit_01",
+   "sarvana_hit_02"
+  ],
+  "block": [
+   "sarvana_block_00",
+   "sarvana_block_01",
+   "sarvana_block_02"
+  ],
+  "ko": [
+   "sarvana_ko_00",
+   "sarvana_ko_01",
+   "sarvana_ko_02",
+   "sarvana_ko_03",
+   "sarvana_ko_04",
+   "sarvana_ko_05"
+  ],
+  "victory": [
+   "sarvana_victory_00",
+   "sarvana_victory_01",
+   "sarvana_victory_02",
+   "sarvana_victory_03"
+  ],
+  "special1_wig_throw": [
+   "sarvana_special1_wig_throw_00",
+   "sarvana_special1_wig_throw_01",
+   "sarvana_special1_wig_throw_02",
+   "sarvana_special1_wig_throw_03",
+   "sarvana_special1_wig_throw_04",
+   "sarvana_special1_wig_throw_05",
+   "sarvana_special1_wig_throw_06"
+  ],
+  "special2_opamp_stars": [
+   "sarvana_special2_opamp_stars_00",
+   "sarvana_special2_opamp_stars_01",
+   "sarvana_special2_opamp_stars_02",
+   "sarvana_special2_opamp_stars_03",
+   "sarvana_special2_opamp_stars_04",
+   "sarvana_special2_opamp_stars_05",
+   "sarvana_special2_opamp_stars_06"
+  ]
+ },
+ "meta": {
+  "app": "prof-wars sprite builder",
+  "version": "1.0",
+  "image": "sarvana@0.5x.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "0.5",
+  "profwars": {
+   "character": "Saravana",
+   "height_ft": 6.0,
+   "frame_size": 512,
+   "anchor_note": "anchor = feet on the ground line, at the hips in the neutral stance. Characters face right; set scale.x = -1 to face left.",
+   "points_note": "per-frame attach points in frame pixels (1x). Subtract anchor*512 to get offsets from the sprite position.",
+   "fps": {
+    "idle": 8,
+    "walk": 12,
+    "jump": 10,
+    "punch": 15,
+    "kick": 14,
+    "crouch": 12,
+    "hit": 12,
+    "block": 12,
+    "ko": 10,
+    "victory": 8,
+    "special1_wig_throw": 12,
+    "special2_opamp_stars": 12
+   },
+   "loop": {
+    "idle": true,
+    "walk": true,
+    "jump": false,
+    "punch": false,
+    "kick": false,
+    "crouch": false,
+    "hit": false,
+    "block": false,
+    "ko": false,
+    "victory": true,
+    "special1_wig_throw": false,
+    "special2_opamp_stars": false
+   },
+   "air_frames": "jump frames are drawn with the hips at standing height: move the sprite up/down in code for the jump arc.",
+   "specials": {
+    "special1_wig_throw": {
+     "spawn": [
+      3
+     ],
+     "projectile": "wig",
+     "note": "head is bald from frame 1; wig flies from frame 3"
+    },
+    "special2_opamp_stars": {
+     "spawn": [
+      2,
+      4
+     ],
+     "projectile": "opamp_star",
+     "note": "two stars: frame 2 (lead hand) and frame 4 (rear hand)"
+    }
+   },
+   "points": {
+    "sarvana_idle_00": {
+     "hand_lead": [
+      287.3,
+      270.0
+     ],
+     "hand_rear": [
+      265.7,
+      275.0
+     ],
+     "head": [
+      241.7,
+      206.7
+     ]
+    },
+    "sarvana_idle_01": {
+     "hand_lead": [
+      287.5,
+      270.7
+     ],
+     "hand_rear": [
+      266.3,
+      275.7
+     ],
+     "head": [
+      243.3,
+      207.0
+     ]
+    },
+    "sarvana_idle_02": {
+     "hand_lead": [
+      287.9,
+      272.1
+     ],
+     "hand_rear": [
+      267.7,
+      277.1
+     ],
+     "head": [
+      246.5,
+      207.8
+     ]
+    },
+    "sarvana_idle_03": {
+     "hand_lead": [
+      288.1,
+      272.9
+     ],
+     "hand_rear": [
+      268.3,
+      277.9
+     ],
+     "head": [
+      248.0,
+      208.3
+     ]
+    },
+    "sarvana_idle_04": {
+     "hand_lead": [
+      287.9,
+      272.1
+     ],
+     "hand_rear": [
+      267.7,
+      277.1
+     ],
+     "head": [
+      246.5,
+      207.8
+     ]
+    },
+    "sarvana_idle_05": {
+     "hand_lead": [
+      287.5,
+      270.7
+     ],
+     "hand_rear": [
+      266.3,
+      275.7
+     ],
+     "head": [
+      243.3,
+      207.0
+     ]
+    },
+    "sarvana_walk_00": {
+     "hand_lead": [
+      290.5,
+      269.1
+     ],
+     "hand_rear": [
+      268.9,
+      273.8
+     ],
+     "head": [
+      246.1,
+      205.9
+     ]
+    },
+    "sarvana_walk_01": {
+     "hand_lead": [
+      292.5,
+      278.4
+     ],
+     "hand_rear": [
+      271.8,
+      276.6
+     ],
+     "head": [
+      249.4,
+      211.7
+     ]
+    },
+    "sarvana_walk_02": {
+     "hand_lead": [
+      289.9,
+      284.7
+     ],
+     "hand_rear": [
+      269.6,
+      280.6
+     ],
+     "head": [
+      246.1,
+      216.5
+     ]
+    },
+    "sarvana_walk_03": {
+     "hand_lead": [
+      287.7,
+      278.1
+     ],
+     "hand_rear": [
+      267.0,
+      276.8
+     ],
+     "head": [
+      242.8,
+      211.3
+     ]
+    },
+    "sarvana_walk_04": {
+     "hand_lead": [
+      290.5,
+      275.5
+     ],
+     "hand_rear": [
+      268.9,
+      280.2
+     ],
+     "head": [
+      246.1,
+      212.3
+     ]
+    },
+    "sarvana_walk_05": {
+     "hand_lead": [
+      292.9,
+      267.9
+     ],
+     "hand_rear": [
+      270.5,
+      278.5
+     ],
+     "head": [
+      249.4,
+      208.3
+     ]
+    },
+    "sarvana_walk_06": {
+     "hand_lead": [
+      290.5,
+      266.9
+     ],
+     "hand_rear": [
+      267.7,
+      280.3
+     ],
+     "head": [
+      246.1,
+      208.8
+     ]
+    },
+    "sarvana_walk_07": {
+     "hand_lead": [
+      288.2,
+      270.6
+     ],
+     "hand_rear": [
+      265.7,
+      281.7
+     ],
+     "head": [
+      242.8,
+      210.9
+     ]
+    },
+    "sarvana_jump_00": {
+     "hand_lead": [
+      300.7,
+      322.6
+     ],
+     "hand_rear": [
+      278.7,
+      329.9
+     ],
+     "head": [
+      260.6,
+      232.4
+     ]
+    },
+    "sarvana_jump_01": {
+     "hand_lead": [
+      259.6,
+      190.9
+     ],
+     "hand_rear": [
+      268.0,
+      201.4
+     ],
+     "head": [
+      234.8,
+      204.0
+     ]
+    },
+    "sarvana_jump_02": {
+     "hand_lead": [
+      280.8,
+      246.8
+     ],
+     "hand_rear": [
+      269.4,
+      258.3
+     ],
+     "head": [
+      243.7,
+      205.0
+     ]
+    },
+    "sarvana_jump_03": {
+     "hand_lead": [
+      282.0,
+      250.3
+     ],
+     "hand_rear": [
+      269.8,
+      260.7
+     ],
+     "head": [
+      248.0,
+      205.6
+     ]
+    },
+    "sarvana_jump_04": {
+     "hand_lead": [
+      303.7,
+      253.3
+     ],
+     "hand_rear": [
+      294.5,
+      276.6
+     ],
+     "head": [
+      239.2,
+      204.4
+     ]
+    },
+    "sarvana_jump_05": {
+     "hand_lead": [
+      305.6,
+      311.2
+     ],
+     "hand_rear": [
+      283.7,
+      313.8
+     ],
+     "head": [
+      261.0,
+      236.3
+     ]
+    },
+    "sarvana_punch_00": {
+     "hand_lead": [
+      258.9,
+      274.9
+     ],
+     "hand_rear": [
+      259.4,
+      275.1
+     ],
+     "head": [
+      228.5,
+      206.9
+     ]
+    },
+    "sarvana_punch_01": {
+     "hand_lead": [
+      311.1,
+      277.4
+     ],
+     "hand_rear": [
+      267.9,
+      277.6
+     ],
+     "head": [
+      251.0,
+      209.6
+     ]
+    },
+    "sarvana_punch_02": {
+     "hand_lead": [
+      334.0,
+      274.5
+     ],
+     "hand_rear": [
+      274.6,
+      280.8
+     ],
+     "head": [
+      269.1,
+      214.5
+     ]
+    },
+    "sarvana_punch_03": {
+     "hand_lead": [
+      333.6,
+      273.2
+     ],
+     "hand_rear": [
+      274.6,
+      280.8
+     ],
+     "head": [
+      269.1,
+      214.5
+     ]
+    },
+    "sarvana_punch_04": {
+     "hand_lead": [
+      312.7,
+      271.8
+     ],
+     "hand_rear": [
+      269.3,
+      277.0
+     ],
+     "head": [
+      252.8,
+      209.0
+     ]
+    },
+    "sarvana_kick_00": {
+     "hand_lead": [
+      278.1,
+      268.8
+     ],
+     "hand_rear": [
+      257.6,
+      277.7
+     ],
+     "head": [
+      230.7,
+      208.5
+     ]
+    },
+    "sarvana_kick_01": {
+     "hand_lead": [
+      268.5,
+      262.4
+     ],
+     "hand_rear": [
+      249.7,
+      275.0
+     ],
+     "head": [
+      219.6,
+      205.1
+     ]
+    },
+    "sarvana_kick_02": {
+     "hand_lead": [
+      260.5,
+      273.5
+     ],
+     "hand_rear": [
+      206.5,
+      341.4
+     ],
+     "head": [
+      189.6,
+      212.6
+     ]
+    },
+    "sarvana_kick_03": {
+     "hand_lead": [
+      260.5,
+      273.5
+     ],
+     "hand_rear": [
+      206.5,
+      341.4
+     ],
+     "head": [
+      189.6,
+      212.6
+     ]
+    },
+    "sarvana_kick_04": {
+     "hand_lead": [
+      268.5,
+      262.4
+     ],
+     "hand_rear": [
+      249.7,
+      275.0
+     ],
+     "head": [
+      219.6,
+      205.1
+     ]
+    },
+    "sarvana_kick_05": {
+     "hand_lead": [
+      279.9,
+      270.4
+     ],
+     "hand_rear": [
+      259.2,
+      278.5
+     ],
+     "head": [
+      232.9,
+      209.5
+     ]
+    },
+    "sarvana_crouch_00": {
+     "hand_lead": [
+      292.8,
+      290.3
+     ],
+     "hand_rear": [
+      273.1,
+      296.2
+     ],
+     "head": [
+      249.2,
+      230.5
+     ]
+    },
+    "sarvana_crouch_01": {
+     "hand_lead": [
+      297.0,
+      326.3
+     ],
+     "hand_rear": [
+      279.0,
+      333.0
+     ],
+     "head": [
+      255.2,
+      269.3
+     ]
+    },
+    "sarvana_crouch_02": {
+     "hand_lead": [
+      302.3,
+      326.9
+     ],
+     "hand_rear": [
+      282.5,
+      330.9
+     ],
+     "head": [
+      259.5,
+      270.2
+     ]
+    },
+    "sarvana_hit_00": {
+     "hand_lead": [
+      186.1,
+      344.6
+     ],
+     "hand_rear": [
+      159.1,
+      347.9
+     ],
+     "head": [
+      156.7,
+      223.9
+     ]
+    },
+    "sarvana_hit_01": {
+     "hand_lead": [
+      230.0,
+      332.9
+     ],
+     "hand_rear": [
+      193.1,
+      346.7
+     ],
+     "head": [
+      176.5,
+      216.2
+     ]
+    },
+    "sarvana_hit_02": {
+     "hand_lead": [
+      263.2,
+      304.0
+     ],
+     "hand_rear": [
+      243.2,
+      310.2
+     ],
+     "head": [
+      207.1,
+      209.1
+     ]
+    },
+    "sarvana_block_00": {
+     "hand_lead": [
+      272.9,
+      250.6
+     ],
+     "hand_rear": [
+      258.3,
+      260.6
+     ],
+     "head": [
+      223.5,
+      207.2
+     ]
+    },
+    "sarvana_block_01": {
+     "hand_lead": [
+      258.8,
+      240.0
+     ],
+     "hand_rear": [
+      249.3,
+      250.9
+     ],
+     "head": [
+      211.3,
+      209.0
+     ]
+    },
+    "sarvana_block_02": {
+     "hand_lead": [
+      252.1,
+      240.5
+     ],
+     "hand_rear": [
+      242.6,
+      251.6
+     ],
+     "head": [
+      203.3,
+      209.6
+     ]
+    },
+    "sarvana_ko_00": {
+     "hand_lead": [
+      150.2,
+      352.1
+     ],
+     "hand_rear": [
+      113.5,
+      339.9
+     ],
+     "head": [
+      140.1,
+      234.1
+     ]
+    },
+    "sarvana_ko_01": {
+     "hand_lead": [
+      86.3,
+      323.4
+     ],
+     "hand_rear": [
+      75.6,
+      303.4
+     ],
+     "head": [
+      110.5,
+      262.3
+     ]
+    },
+    "sarvana_ko_02": {
+     "hand_lead": [
+      89.8,
+      336.2
+     ],
+     "hand_rear": [
+      93.9,
+      318.1
+     ],
+     "head": [
+      112.7,
+      320.3
+     ]
+    },
+    "sarvana_ko_03": {
+     "hand_lead": [
+      110.5,
+      424.8
+     ],
+     "hand_rear": [
+      109.3,
+      432.8
+     ],
+     "head": [
+      122.4,
+      449.3
+     ]
+    },
+    "sarvana_ko_04": {
+     "hand_lead": [
+      111.9,
+      403.4
+     ],
+     "hand_rear": [
+      118.0,
+      400.3
+     ],
+     "head": [
+      123.5,
+      436.6
+     ]
+    },
+    "sarvana_ko_05": {
+     "hand_lead": [
+      103.9,
+      444.5
+     ],
+     "hand_rear": [
+      105.4,
+      443.8
+     ],
+     "head": [
+      122.4,
+      449.3
+     ]
+    },
+    "sarvana_victory_00": {
+     "hand_lead": [
+      231.9,
+      186.5
+     ],
+     "hand_rear": [
+      173.6,
+      278.6
+     ],
+     "head": [
+      220.1,
+      205.6
+     ]
+    },
+    "sarvana_victory_01": {
+     "hand_lead": [
+      233.2,
+      188.0
+     ],
+     "hand_rear": [
+      176.8,
+      278.2
+     ],
+     "head": [
+      227.5,
+      205.1
+     ]
+    },
+    "sarvana_victory_02": {
+     "hand_lead": [
+      233.2,
+      186.4
+     ],
+     "hand_rear": [
+      173.6,
+      278.6
+     ],
+     "head": [
+      218.2,
+      205.9
+     ]
+    },
+    "sarvana_victory_03": {
+     "hand_lead": [
+      229.9,
+      188.1
+     ],
+     "hand_rear": [
+      173.6,
+      278.6
+     ],
+     "head": [
+      223.0,
+      205.3
+     ]
+    },
+    "sarvana_special1_wig_throw_00": {
+     "hand_lead": [
+      207.9,
+      205.2
+     ],
+     "hand_rear": [
+      256.0,
+      275.6
+     ],
+     "head": [
+      226.5,
+      206.4
+     ]
+    },
+    "sarvana_special1_wig_throw_01": {
+     "hand_lead": [
+      209.2,
+      190.6
+     ],
+     "hand_rear": [
+      249.7,
+      276.5
+     ],
+     "head": [
+      211.9,
+      207.8
+     ]
+    },
+    "sarvana_special1_wig_throw_02": {
+     "hand_lead": [
+      230.5,
+      268.6
+     ],
+     "hand_rear": [
+      212.8,
+      342.5
+     ],
+     "head": [
+      198.1,
+      213.7
+     ]
+    },
+    "sarvana_special1_wig_throw_03": {
+     "hand_lead": [
+      336.6,
+      266.3
+     ],
+     "hand_rear": [
+      235.7,
+      345.2
+     ],
+     "head": [
+      267.6,
+      215.3
+     ]
+    },
+    "sarvana_special1_wig_throw_04": {
+     "hand_lead": [
+      335.9,
+      244.5
+     ],
+     "hand_rear": [
+      241.8,
+      346.8
+     ],
+     "head": [
+      275.9,
+      217.9
+     ]
+    },
+    "sarvana_special1_wig_throw_05": {
+     "hand_lead": [
+      209.5,
+      209.1
+     ],
+     "hand_rear": [
+      206.8,
+      212.1
+     ],
+     "head": [
+      236.2,
+      206.5
+     ]
+    },
+    "sarvana_special1_wig_throw_06": {
+     "hand_lead": [
+      213.3,
+      210.8
+     ],
+     "hand_rear": [
+      211.2,
+      212.5
+     ],
+     "head": [
+      229.0,
+      206.5
+     ]
+    },
+    "sarvana_special2_opamp_stars_00": {
+     "hand_lead": [
+      244.4,
+      335.5
+     ],
+     "hand_rear": [
+      265.7,
+      275.0
+     ],
+     "head": [
+      241.7,
+      206.7
+     ]
+    },
+    "sarvana_special2_opamp_stars_01": {
+     "hand_lead": [
+      154.3,
+      237.2
+     ],
+     "hand_rear": [
+      240.2,
+      282.7
+     ],
+     "head": [
+      202.5,
+      212.8
+     ]
+    },
+    "sarvana_special2_opamp_stars_02": {
+     "hand_lead": [
+      333.6,
+      265.4
+     ],
+     "hand_rear": [
+      286.8,
+      291.4
+     ],
+     "head": [
+      263.3,
+      214.2
+     ]
+    },
+    "sarvana_special2_opamp_stars_03": {
+     "hand_lead": [
+      314.1,
+      270.8
+     ],
+     "hand_rear": [
+      162.5,
+      245.8
+     ],
+     "head": [
+      237.3,
+      210.3
+     ]
+    },
+    "sarvana_special2_opamp_stars_04": {
+     "hand_lead": [
+      334.6,
+      295.8
+     ],
+     "hand_rear": [
+      331.1,
+      264.2
+     ],
+     "head": [
+      271.7,
+      216.5
+     ]
+    },
+    "sarvana_special2_opamp_stars_05": {
+     "hand_lead": [
+      336.6,
+      270.6
+     ],
+     "hand_rear": [
+      328.0,
+      269.2
+     ],
+     "head": [
+      267.6,
+      215.3
+     ]
+    },
+    "sarvana_special2_opamp_stars_06": {
+     "hand_lead": [
+      312.8,
+      270.3
+     ],
+     "hand_rear": [
+      298.2,
+      275.5
+     ],
+     "head": [
+      252.2,
+      209.3
+     ]
+    }
+   }
+  }
+ }
+}
