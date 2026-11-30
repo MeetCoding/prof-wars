@@ -1,6 +1,5 @@
 import { SPECIAL_COST, FLOOR } from './constants.js'
-
-const RANGED = new Set(['proj', 'double', 'spread', 'wave', 'ripple', 'lob', 'boomerang', 'ground', 'beam'])
+import { MOVES, RANGED } from './fighter.js'
 
 // A practice opponent. level 0..1 changes reaction speed and aggression.
 export class Bot {
@@ -18,6 +17,12 @@ export class Bot {
     return res
   }
 
+  // the opponent is in the recovery frames of a melee attack that didn't connect
+  whiff(o, dist, reach) {
+    const m = MOVES[o.act]
+    return !!m && !o.hitDone && o.actT > m.off && dist < reach * 1.4 && dist > reach * 0.7
+  }
+
   decide(dt, game) {
     const f = this.f
     const o = game.opponentOf(f)
@@ -31,7 +36,11 @@ export class Bot {
     const dx = o.x - f.x
     const dist = Math.abs(dx)
     const dir = Math.sign(dx) || 1
-    const reach = f.H * 0.55 * f.prof.reach
+    // centre-to-centre distance at which each attack lands (front-edge reach + their body)
+    const hitAt = (m) => f.width * 0.5 + MOVES[m].reach * f.H * f.prof.reach + o.width - 6
+    const reach = hitAt('kick')
+    const punchAt = hitAt('punch')
+    const tooClose = dist < (f.width + o.width) * 1.3
     const oppAttacking = ['punch', 'kick', 'airkick', 'special'].includes(o.act)
     const plan = {}
     const r = Math.random()
@@ -58,12 +67,19 @@ export class Bot {
     } else if (f.energy >= SPECIAL_COST && r < 0.25 + this.level * 0.2) {
       const i = [0, 1].sort(() => Math.random() - 0.5).find((k) => {
         const t = f.prof.specials[k].type
-        return RANGED.has(t) ? dist > reach * 0.9 : dist < reach * 2.2
+        return RANGED.has(t) ? dist > Math.max(reach * 0.9, f.H * 0.6) : dist < reach * 2.2
       })
       if (i !== undefined) out.pressed[i === 0 ? 's1' : 's2'] = true
-    } else if (dist > reach * 1.05) {
+    } else if (this.level > 0.6 && this.whiff(o, dist, reach)) {
+      // hard bot: their attack missed at the edge of its range, step in and punish
+      plan[dir > 0 ? 'right' : 'left'] = dist > punchAt * 0.9
+      out.pressed[dist > punchAt ? 'kick' : 'punch'] = true
+    } else if (dist > reach * 1.0) {
       plan[dir > 0 ? 'right' : 'left'] = true
       if (r < 0.06) out.pressed.jump = true
+    } else if (tooClose && r < 0.35 + this.level * 0.3) {
+      plan[dir > 0 ? 'left' : 'right'] = true // too close: back off to a good range
+      if (r < 0.15) out.pressed[dist < punchAt ? 'punch' : 'kick'] = true
     } else {
       if (r < 0.12) plan[dir > 0 ? 'left' : 'right'] = true // step back
       else if (o.crouch || r < 0.45) out.pressed.kick = true

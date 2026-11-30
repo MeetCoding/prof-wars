@@ -18,8 +18,11 @@ export function fireSpecial(game, f, def, idx, remote = null) {
   const nextId = () => (remote ? ids.shift() : `${f.side}.${++seq}`)
   const H = f.H
   const face = f.face
-  const hand = { x: f.x + face * H * 0.42, y: f.y - H * 0.72 }
   const opp = game.opponentOf(f)
+  // projectiles leave from the hand, but never spawn past the opponent's front edge
+  let reachX = H * 0.42
+  if (opp && Math.sign(opp.x - f.x) === face) reachX = Math.max(f.width * 0.6, Math.min(reachX, Math.abs(opp.x - f.x) - opp.width - 20))
+  const hand = { x: f.x + face * reachX, y: f.y - H * 0.72 }
   const target = opp ? opp.side : 1 - f.side
   const base = { owner: f.side, target, sim, def, prof: f.prof.id, color: def.color, t: 0, hits: 0, maxHits: 1 }
   const ents = []
@@ -69,8 +72,10 @@ export function fireSpecial(game, f, def, idx, remote = null) {
       const len = def.range * K
       ent({ kind: def.fromEye ? 'laser' : 'bolt', x: origin.x, y: origin.y, vx: 0, vy: 0, r: 0, life: 0.38, len, face, nohit: true })
       if (sim && opp) {
-        const x0 = face > 0 ? origin.x : origin.x - len
-        const box = { x0, x1: x0 + len, y0: origin.y - 50, y1: origin.y + (def.fromEye ? 180 : 80) }
+        // the beam hurts from the caster's body outwards, so it can't whiff point-blank
+        const start = f.x + face * f.width * 0.5
+        const x0 = face > 0 ? start : origin.x - len
+        const box = { x0, x1: face > 0 ? origin.x + len : start, y0: origin.y - 50, y1: origin.y + (def.fromEye ? 180 : 80) }
         if (game.boxHits(box, opp)) game.reportHit(f, opp, def.dmg, def.name, true, { stun: def.stun || 0, kb: 180 * face })
       }
       game.shake(def.fromEye ? 8 : 5)
@@ -189,14 +194,14 @@ export function drawEntity(g, e, spriteDrawn = false) {
     }
     case 'perceptron':
       glow(g, e.x, e.y, 34, c)
-      for (const dy of [-18, 0, 18]) g.moveTo(e.x - s * 34, e.y + dy).lineTo(e.x, e.y).stroke({ width: 3, color: c })
-      g.circle(e.x, e.y, 13).fill(0x000000).circle(e.x, e.y, 13).stroke({ width: 3, color: c })
-      g.moveTo(e.x, e.y).lineTo(e.x + s * 24, e.y).stroke({ width: 4, color: c })
+      for (const dy of [-18, 0, 18]) g.moveTo(e.x - s * 34, e.y + dy).lineTo(e.x, e.y).stroke({ width: 6, color: c })
+      g.circle(e.x, e.y, 13).fill(0x000000).circle(e.x, e.y, 13).stroke({ width: 6, color: c })
+      g.moveTo(e.x, e.y).lineTo(e.x + s * 24, e.y).stroke({ width: 6, color: c })
       break
     case 'notice':
       glow(g, e.x, e.y, 36, 0xff7af5)
       rot(g, e.x, e.y, Math.sin(e.t * 9) * 0.25, [[-22, -28], [22, -28], [22, 28], [-22, 28]], 0xffffff, 0xff7af5)
-      for (let i = 0; i < 4; i++) g.moveTo(e.x - 14, e.y - 14 + i * 9).lineTo(e.x + 14, e.y - 14 + i * 9).stroke({ width: 2, color: 0x7a3a7a })
+      for (let i = 0; i < 4; i++) g.moveTo(e.x - 14, e.y - 14 + i * 9).lineTo(e.x + 14, e.y - 14 + i * 9).stroke({ width: 6, color: 0x7a3a7a })
       g.rect(e.x - 14, e.y - 24, 28, 6).fill(0xe5484d)
       break
     case 'ram':
@@ -210,7 +215,7 @@ export function drawEntity(g, e, spriteDrawn = false) {
         const a = e.t * 20 + (i * Math.PI) / 3
         pts.push([e.x + Math.cos(a) * 20, e.y + Math.sin(a) * 20], [e.x + Math.cos(a + 0.5) * 7, e.y + Math.sin(a + 0.5) * 7])
       }
-      g.poly(pts.flat()).fill(0x1a2a18).stroke({ width: 2, color: 0x7cff6b })
+      g.poly(pts.flat()).fill(0x1a2a18).stroke({ width: 6, color: 0x7cff6b })
       g.circle(e.x, e.y, 4).fill(0x7cff6b)
       break
     }
@@ -221,14 +226,14 @@ export function drawEntity(g, e, spriteDrawn = false) {
         const k = i / 18
         g.lineTo(e.x - s * 90 * (1 - k), e.y0 + Math.sin((e.t - 0.08 * (1 - k)) * 11) * 38)
       }
-      g.stroke({ width: 6, color: c, cap: 'round' })
+      g.stroke({ width: 6, color: c, cap: 'butt' })
       g.circle(e.x, e.y, 9).fill(0xffffff)
       break
     }
     case 'ripple':
       for (let i = 0; i < 3; i++) {
         const r = e.r * (0.45 + 0.28 * i) + Math.sin(e.t * 8 + i) * 6
-        g.ellipse(e.x, e.y, r * 0.55, r).stroke({ width: 5 - i, color: c, alpha: 0.8 - i * 0.2 })
+        g.ellipse(e.x, e.y, r * 0.55, r).stroke({ width: 6 - i, color: c, alpha: 0.8 - i * 0.2 })
       }
       break
     case 'bowl':
@@ -254,38 +259,39 @@ export function drawEntity(g, e, spriteDrawn = false) {
       for (let i = 0; i < 5; i++) {
         const x = e.x - s * i * 26
         const h = (5 - i) * 13 + Math.sin(e.t * 30 + i) * 6
-        g.poly([x - 16, e.y, x, e.y - h, x + 16, e.y]).fill({ color: 0x000000 }).stroke({ width: 2, color: c, alpha: 0.9 })
+        g.poly([x - 16, e.y, x, e.y - h, x + 16, e.y]).fill({ color: 0x5a4135 }).stroke({ width: 6, color: c, alpha: 0.9 })
       }
       glow(g, e.x, e.y - 20, 50, c)
       break
     case 'bolt': {
       const k = 1 - e.t / e.life
-      for (const [w, col, al] of [[16, c, 0.35 * k], [5, 0xffffff, k]]) {
+      for (const [w, col, al] of [[24, c, 0.4 * k], [12, c, k], [4, 0xffffff, k]]) {
         g.moveTo(e.x, e.y)
         const n = 12
         for (let i = 1; i <= n; i++) g.lineTo(e.x + e.face * e.len * (i / n), e.y + (i < n ? (Math.random() - 0.5) * 60 : 0))
         g.stroke({ width: w, color: col, alpha: al, join: 'miter' })
       }
       // Yagi-Uda antenna in hand
-      g.moveTo(e.x - e.face * 10, e.y).lineTo(e.x + e.face * 46, e.y).stroke({ width: 4, color: 0xd6f6ff })
-      for (let i = 0; i < 4; i++) g.moveTo(e.x + e.face * i * 13, e.y - 14 + i).lineTo(e.x + e.face * i * 13, e.y + 14 - i).stroke({ width: 3, color: 0xd6f6ff })
+      g.moveTo(e.x - e.face * 10, e.y).lineTo(e.x + e.face * 46, e.y).stroke({ width: 6, color: 0xd6f6ff })
+      for (let i = 0; i < 4; i++) g.moveTo(e.x + e.face * i * 13, e.y - 14 + i).lineTo(e.x + e.face * i * 13, e.y + 14 - i).stroke({ width: 6, color: 0xd6f6ff })
       break
     }
     case 'laser': {
       const k = 1 - e.t / e.life
       const x1 = e.x + e.face * e.len, y1 = e.y + 110
-      g.moveTo(e.x, e.y).lineTo(x1, y1).stroke({ width: 34 * k + 6, color: c, alpha: 0.35 })
-      g.moveTo(e.x, e.y).lineTo(x1, y1).stroke({ width: 12 * k + 2, color: 0xffe0d8 })
+      g.moveTo(e.x, e.y).lineTo(x1, y1).stroke({ width: 36 * k + 12, color: c, alpha: 0.45 })
+      g.moveTo(e.x, e.y).lineTo(x1, y1).stroke({ width: 18 * k + 6, color: c })
+      g.moveTo(e.x, e.y).lineTo(x1, y1).stroke({ width: 6 * k + 3, color: 0xfff4ee })
       g.circle(e.x, e.y, 16 * k + 5).fill(0xffffff)
       break
     }
     case 'smith': {
       const r = 88 + Math.sin(e.t * 6) * 3
       const fade = Math.min(1, (e.life - e.t) * 3)
-      g.circle(e.x, e.y, r).fill({ color: 0x3fd0ff, alpha: 0.12 * fade }).circle(e.x, e.y, r).stroke({ width: 4, color: 0x3fd0ff, alpha: fade })
-      for (const k of [0.33, 0.6]) g.circle(e.x + r * k, e.y, r * (1 - k)).stroke({ width: 2, color: 0x9fe8ff, alpha: 0.8 * fade })
-      g.moveTo(e.x - r, e.y).lineTo(e.x + r, e.y).stroke({ width: 2, color: 0x9fe8ff, alpha: 0.8 * fade })
-      for (const sgn of [1, -1]) g.moveTo(e.x + r, e.y).arc(e.x + r, e.y + sgn * r, r, sgn > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI, sgn > 0).stroke({ width: 2, color: 0x9fe8ff, alpha: 0.6 * fade })
+      g.circle(e.x, e.y, r).fill({ color: 0x3fd0ff, alpha: 0.12 * fade }).circle(e.x, e.y, r).stroke({ width: 6, color: 0x3fd0ff, alpha: fade })
+      for (const k of [0.33, 0.6]) g.circle(e.x + r * k, e.y, r * (1 - k)).stroke({ width: 6, color: 0x9fe8ff, alpha: 0.8 * fade })
+      g.moveTo(e.x - r, e.y).lineTo(e.x + r, e.y).stroke({ width: 6, color: 0x9fe8ff, alpha: 0.8 * fade })
+      for (const sgn of [1, -1]) g.moveTo(e.x + r, e.y).arc(e.x + r, e.y + sgn * r, r, sgn > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI, sgn > 0).stroke({ width: 6, color: 0x9fe8ff, alpha: 0.6 * fade })
       break
     }
     case 'whip': {
@@ -293,7 +299,7 @@ export function drawEntity(g, e, spriteDrawn = false) {
       const len = e.len * Math.min(1, k * 2.2)
       const cable = e.tip === 'controller'
       g.moveTo(e.x, e.y).quadraticCurveTo(e.x + e.face * len * 0.5, e.y - 60 * (1 - k), e.x + e.face * len, e.y + 10)
-        .stroke({ width: cable ? 4 : 9, color: cable ? 0x222233 : c, cap: 'round' })
+        .stroke({ width: cable ? 6 : 12, color: cable ? 0x222233 : c, cap: 'butt' })
       if (!spriteDrawn && k > 0.4) g.circle(e.x + e.face * len, e.y + 10, 16 * (1 - k) + 4).fill({ color: 0xffffff, alpha: 1 - k })
       break
     }
@@ -315,7 +321,7 @@ export function drawEntity(g, e, spriteDrawn = false) {
     case 'fish': {
       const sx = Math.sign(e.vx) || 1
       const f = e.flip ?? 1
-      g.ellipse(e.x + 30 * f, e.y, 36, 13).fill(0xbfe3ff).stroke({ width: 2, color: 0x24425a })
+      g.ellipse(e.x + 30 * f, e.y, 36, 13).fill(0xbfe3ff).stroke({ width: 6, color: 0x24425a })
       g.poly([e.x + 60 * f, e.y, e.x + 80 * f, e.y - 16, e.x + 80 * f, e.y + 16]).fill(0xbfe3ff)
       void sx
       break
@@ -329,5 +335,5 @@ function glow(g, x, y, r, c) {
 
 function rot(g, x, y, a, pts, fill, stroke) {
   const ca = Math.cos(a), sa = Math.sin(a)
-  g.poly(pts.flatMap(([px, py]) => [x + px * ca - py * sa, y + px * sa + py * ca])).fill(fill).stroke({ width: 3, color: stroke })
+  g.poly(pts.flatMap(([px, py]) => [x + px * ca - py * sa, y + px * sa + py * ca])).fill(fill).stroke({ width: 6, color: stroke })
 }

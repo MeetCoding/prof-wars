@@ -1,6 +1,6 @@
-import { Application, Container, Graphics, Text } from 'pixi.js'
-import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN } from './constants.js'
-import { Fighter } from './fighter.js'
+import { Application, Container, Graphics, Text, RenderTexture, Sprite } from 'pixi.js'
+import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R } from './constants.js'
+import { Fighter, MOVES, MELEE } from './fighter.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
 import { updateEntity, drawEntity, fireSpecial } from './specials.js'
@@ -36,7 +36,7 @@ export class Game {
   async init() {
     const { el, mode, you, opp } = this.opts
     const app = new Application()
-    await app.init({ resizeTo: el, antialias: true, background: 0x000000, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true })
+    await app.init({ resizeTo: el, antialias: false, background: 0x000000, resolution: Math.min(window.devicePixelRatio || 1, 2), autoDensity: true })
     if (this.destroyed) { app.destroy(true); return }
     this.app = app
     el.appendChild(app.canvas)
@@ -44,13 +44,21 @@ export class Game {
     this.world = new Container()
     this.stage = await buildStage()
     if (this.destroyed) return
-    app.stage.addChild(this.stage.back, this.world)
+    // effects render into a low-res texture (one texel = one 3 px stage pixel) and are scaled up with
+    // nearest-neighbour, so whips, bolts, lasers and sparks snap to the same pixel grid as the art
+    this.fxRoot = new Container()
+    this.fxTex = RenderTexture.create({ width: 8, height: 8, resolution: 1, scaleMode: 'nearest', antialias: false })
+    this.fxSprite = new Sprite(this.fxTex)
+    this.over = new Container() // popups, above the effects, same transform as the world
+    app.stage.addChild(this.stage.back, this.world, this.fxSprite, this.over, this.stage.fore)
     this.shadows = new Graphics()
     this.fg = [new Graphics(), new Graphics()]
     this.fxG = new Graphics()
     this.wpLayer = new Container()
     this.popLayer = new Container()
-    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.fxG, this.wpLayer, this.popLayer)
+    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.stage.air)
+    this.fxRoot.addChild(this.fxG, this.wpLayer)
+    this.over.addChild(this.popLayer)
 
     const profs = [null, null]
     profs[this.side] = you.prof
@@ -106,21 +114,26 @@ export class Game {
     this.zoomMin = Math.max(this.viewW / WORLD_W, this.viewH / WORLD_H)
   }
 
-  // camera follows both fighters and zooms out (down to the whole campus) when they split up
+  // camera: a tight, low framing like a classic 2D action game. At fighting distance the view is
+  // ~1.25x zoomed with the fighters' feet ~78% down the screen, so tall buildings run off the top.
+  // It zooms out when the fighters split up or climb, and pushes in a little more when they're close.
   updateCamera(dt, snap) {
     const [a, b] = this.fighters
     for (const f of this.fighters) {
       if (f.anchorY === undefined || f.onGround || f.climbing || f.y > f.anchorY || f.y < f.anchorY - 420) f.anchorY = f.y
     }
-    const needW = Math.abs(a.x - b.x) + 900
-    const needH = Math.abs(a.anchorY - b.anchorY) + Math.max(a.H, b.H) + 520
-    const zoom = Math.max(this.zoomMin, Math.min(1, this.viewW / needW, this.viewH / needH))
+    const dist = Math.abs(a.x - b.x)
+    const needW = dist + 700
+    const needH = Math.abs(a.anchorY - b.anchorY) + Math.max(a.H, b.H) + 420
+    const close = 1.25 + 0.1 * Math.max(0, Math.min(1, (900 - dist) / 500))
+    const zoom = Math.max(this.zoomMin, Math.min(close, this.viewW / needW, this.viewH / needH))
     const VW = this.viewW / zoom, VH = this.viewH / zoom
     const cx = (a.x + b.x) / 2
-    const cy = (Math.min(a.anchorY - a.H, b.anchorY - b.H) + Math.max(a.anchorY, b.anchorY)) / 2
+    const feet = Math.max(a.anchorY, b.anchorY)
+    const top = Math.min(a.anchorY - a.H, b.anchorY - b.H)
     const t = {
       x: Math.max(0, Math.min(WORLD_W - VW, cx - VW / 2)),
-      y: Math.max(0, Math.min(WORLD_H - VH, cy - VH * 0.48)),
+      y: Math.max(0, Math.min(WORLD_H - VH, Math.min(feet - VH * 0.78, top - VH * 0.12))),
       zoom,
     }
     if (!this.cam || snap) this.cam = t
@@ -193,14 +206,21 @@ export class Game {
         if (m.move !== 'drain') {
           if (tf.ctrl !== 'remote') tf.takeHit(m, att)
           else { tf.flash = 0.08 }
-          if (att.ctrl !== 'remote' && m.target !== m.from) att.energy = Math.min(100, att.energy + (m.blocked ? 3 : 9))
+          if (att.ctrl !== 'remote' && m.target !== m.from) {
+            att.energy = Math.min(100, att.energy + (m.blocked ? 3 : 9))
+            this.attackerPushback(att, tf, m)
+          }
           if (tf.ctrl !== 'remote') tf.energy = Math.min(100, tf.energy + 5)
           this.spark(tf.x, tf.y - tf.H * 0.6, m.blocked ? 0xffffff : att.prof.accent, m.blocked ? 6 : 12)
           if (m.blocked && m.amount === 0 && tf.shieldT > 0) this.popup(tf.x, tf.y - tf.H - 30, '|Γ| = 1', 0x3fd0ff)
           else if (m.blocked) this.popup(tf.x, tf.y - tf.H - 20, 'Blocked', 0xffffff)
           else this.popup(tf.x + (Math.random() - 0.5) * 40, tf.y - tf.H - 20, `-${Math.round(m.amount)}`, 0xffe53b)
-          this.hitstop = m.blocked ? 0.03 : 0.06
-          this.shake(m.amount > 12 ? 9 : 4)
+          // hitstop and camera punch scale with the damage
+          const heavy = Math.min(1, (m.amount || 0) / 20)
+          this.hitstop = m.blocked ? 0.04 : 0.05 + 0.09 * heavy
+          this.hitTarget = tf
+          this.camKick = Math.max(this.camKick || 0, m.blocked ? 0.01 : 0.015 + 0.035 * heavy)
+          this.shake(m.blocked ? 3 : 4 + 6 * heavy)
           if (m.fx?.stun && !m.blocked && m.move === 'DISCO Notice') this.attachFx(tf, 'disco', m.fx.stun)
         } else if (Math.random() < 0.5) this.popup(tf.x, tf.y - tf.H - 10, '~', 0xc77dff)
         break
@@ -211,7 +231,7 @@ export class Game {
         const w = m.winner
         this.fighters.forEach((f, i) => {
           if (w === -1) return
-          if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0 }
+          if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0; if (m.reason !== 'time') f.knockOut(this.fighters[w].x) }
         })
         this.banner(m.reason === 'time' ? (w === -1 ? 'Draw' : 'Time') : 'K.O.')
         this.shake(14)
@@ -243,6 +263,42 @@ export class Game {
     this.hudVersion++
   }
 
+  // Street Fighter rules: a blocked hit pushes the attacker back too, and if the victim is
+  // pinned against a wall the attacker takes the pushback instead (no corner lock-ins)
+  attackerPushback(att, tf, m) {
+    const mv = MOVES[m.move]
+    if (!mv || !MELEE.has(m.move)) return
+    const dir = tf.x > att.x ? 1 : -1
+    const pinned = dir > 0 ? tf.x + tf.width >= WALL_R - 4 : tf.x - tf.width <= WALL_L + 4
+    if (pinned) att.kbv -= dir * mv.push * 0.8
+    else if (m.blocked) att.kbv -= dir * mv.push * 0.4
+  }
+
+  // Bodies never overlap: after both fighters have moved, split the overlap between them
+  // (or give it all to the free one when the other is against a wall). Online, each client
+  // only moves its own fighter against the other's last known position.
+  resolveBodies() {
+    const [a, b] = this.fighters
+    if (a.act === 'ko' || b.act === 'ko') return
+    if (Math.abs(a.y - b.y) >= Math.min(a.H, b.H) * 0.5) return
+    const minD = a.width + b.width
+    const d = b.x - a.x
+    const over = minD - Math.abs(d)
+    if (over <= 0) return
+    const s = d !== 0 ? Math.sign(d) : a.face
+    const canMove = (f) => f.ctrl !== 'remote'
+    let ma = 0.5, mb = 0.5
+    if (!canMove(a)) { ma = 0; mb = 1 } else if (!canMove(b)) { ma = 1; mb = 0 }
+    else if (a.atWall(-s)) { ma = 0; mb = 1 } else if (b.atWall(s)) { ma = 1; mb = 0 }
+    a.x -= s * over * ma
+    b.x += s * over * mb
+    a.x = Math.max(WALL_L, Math.min(WALL_R, a.x))
+    b.x = Math.max(WALL_L, Math.min(WALL_R, b.x))
+    // walking into someone is a slow shove, not a slide through
+    if (canMove(a) && Math.sign(a.vx) === s) a.vx *= 0.3
+    if (canMove(b) && Math.sign(b.vx) === -s) b.vx *= 0.3
+  }
+
   banner(text) {
     this.hud.banner = text
     this.hud.bannerKey++
@@ -253,14 +309,27 @@ export class Game {
   shake(a) { this.shakeAmt = Math.max(this.shakeAmt, a) }
 
   spark(x, y, color, n = 12) {
+    this.addEntity({ id: 'f' + Math.random(), kind: '_flash', x, y, vx: 0, vy: 0, t: 0, life: 0.14, nohit: true, owner: -1, color, size: 24 + n * 3 })
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, sp = 200 + Math.random() * 500
       this.addEntity({ id: 'p' + Math.random(), kind: '_spark', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 150, ay: 1400, life: 0.35 + Math.random() * 0.2, t: 0, nohit: true, color, owner: -1 })
     }
   }
 
+  // pixel dust puffs at the feet: landing, take-off, turn skids and KO bounces
+  dust(f, ev) {
+    const ground = f.y
+    const n = ev === 'land' || ev === 'bounce' ? 10 : ev === 'jump' ? 6 : 4
+    const spread = ev === 'skid' ? [f.face * -1] : [-1, 1]
+    for (let i = 0; i < n; i++) {
+      const dir = spread[i % spread.length]
+      const sp = 90 + Math.random() * (ev === 'bounce' ? 320 : 200)
+      this.addEntity({ id: 'd' + Math.random(), kind: '_dust', x: f.x + dir * (10 + Math.random() * f.width), y: ground - 6, vx: dir * sp, vy: -40 - Math.random() * 120, ay: 300, life: 0.35 + Math.random() * 0.25, t: 0, nohit: true, owner: -1, size: 9 + 3 * Math.floor(Math.random() * 3) })
+    }
+  }
+
   popup(x, y, text, color = 0xffffff) {
-    const t = new Text({ text, style: { fontFamily: 'Permanent Marker, cursive', fontSize: 52, fill: color, stroke: { color: 0x000000, width: 7 } } })
+    const t = new Text({ text, style: { fontFamily: 'Pixelify Sans, sans-serif', fontWeight: '700', fontSize: 54, fill: color, stroke: { color: 0x2e2620, width: 9, join: 'miter' }, dropShadow: { color: 0x2e2620, distance: 6, angle: Math.PI / 2, blur: 0, alpha: 1 } } })
     t.anchor.set(0.5)
     t.x = x; t.y = y
     t.life = 0.9
@@ -275,6 +344,7 @@ export class Game {
   // ------------------------------------------------------------------ loop
   frame(dt) {
     if (this.destroyed) return
+    if (this.paused) { this.draw(0); return }
     if (this.hitstop > 0) { this.hitstop -= dt; this.draw(0); return }
     this.acc += dt
     while (this.acc >= STEP) {
@@ -297,7 +367,10 @@ export class Game {
     this.me.update(dt, myIn, this)
     if (this.them.ctrl === 'bot') this.them.update(dt, this.bot.read(dt, this), this)
     else this.them.updatePuppet(dt)
+    this.resolveBodies()
     for (const e of this.entities) {
+      if (e.kind === '_flash') { e.t += dt; if (e.t > e.life) e.dead = true; continue }
+      if (e.kind === '_dust') { e.t += dt; e.vx *= Math.exp(-dt * 5); e.vy += e.ay * dt; e.x += e.vx * dt; e.y += e.vy * dt; if (e.t > e.life) e.dead = true; continue }
       if (e.kind === '_spark') { e.t += dt; e.vy += e.ay * dt; e.x += e.vx * dt; e.y += e.vy * dt; if (e.t > e.life) e.dead = true; continue }
       if (e.kind && e.kind[0] === '_') { e.t += dt; if (e.t > e.life) e.dead = true; continue }
       updateEntity(e, dt, this)
@@ -325,14 +398,16 @@ export class Game {
   drawFrame(dt) {
     // camera
     const cam = this.updateCamera(dt)
-    const sc = this.s0 * cam.zoom
+    this.camKick = (this.camKick || 0) * Math.exp(-dt * 9)
+    const sc = this.s0 * cam.zoom * (1 + this.camKick)
     this.shakeAmt *= Math.exp(-dt * 10)
     const sx = (Math.random() - 0.5) * this.shakeAmt * sc
     const sy = (Math.random() - 0.5) * this.shakeAmt * sc
     this.world.scale.set(sc)
     this.world.x = -cam.x * sc + sx
     this.world.y = -cam.y * sc + sy
-    this.stage.update(cam, this.s0)
+    this.over.scale.set(sc); this.over.position.copyFrom(this.world.position)
+    this.stage.update(cam, this.s0, dt, { w: this.app.screen.width, h: this.app.screen.height }, this.fighters)
 
     // shadows
     const sh = this.shadows
@@ -343,6 +418,7 @@ export class Game {
       sh.ellipse(f.x, ground + 2, f.H * 0.22 * k, 9 * k).fill({ color: 0x000000, alpha: 0.5 })
     }
 
+    this.sortFighters()
     this.fighters.forEach((f, i) => {
       const g = this.fg[i]
       g.clear()
@@ -357,7 +433,11 @@ export class Game {
         drawProp(g, f)
       }
       if (this.skins[i]) {
-        this.skins[i].update(f, anim, time)
+        // victim shudders during hitstop
+        const shudder = this.hitstop > 0 && this.hitTarget === f ? (Math.floor(performance.now() / 30) % 2 ? 4 : -4) : 0
+        const sk = this.skins[i]
+        sk.update(f, anim, time, dt, shudder)
+        for (const ev of sk.pres.events.splice(0)) this.dust(f, ev)
       } else {
         drawFighter(g, { x: f.x, y: f.y, face: f.face, H: f.H, prof: f.prof, anim, time, flash: f.flash, wig: f.wig })
       }
@@ -375,9 +455,20 @@ export class Game {
     const g = this.fxG
     g.clear()
     for (const e of this.entities) {
-      if (e.kind === '_spark') {
+      if (e.kind === '_dust') {
         const k = 1 - e.t / e.life
-        g.rect(e.x - 4, e.y - 4, 8 * k + 2, 8 * k + 2).fill({ color: e.color, alpha: k })
+        const sz = Math.round((e.size * (0.6 + 0.6 * (e.t / e.life))) / 3) * 3
+        g.rect(Math.round(e.x / 3) * 3, Math.round(e.y / 3) * 3, sz, sz).fill({ color: 0xd9c9a3, alpha: 0.75 * k })
+      } else if (e.kind === '_flash') {
+        // four-point impact star with a white core
+        const k = 1 - e.t / e.life, s = e.size * (0.6 + 0.4 * k)
+        g.poly([e.x - s, e.y, e.x - s * 0.18, e.y - s * 0.18, e.x, e.y - s, e.x + s * 0.18, e.y - s * 0.18, e.x + s, e.y, e.x + s * 0.18, e.y + s * 0.18, e.x, e.y + s, e.x - s * 0.18, e.y + s * 0.18]).fill({ color: e.color, alpha: k })
+        g.poly([e.x - s * 0.5, e.y, e.x, e.y - s * 0.5, e.x + s * 0.5, e.y, e.x, e.y + s * 0.5]).fill({ color: 0xffffff, alpha: k })
+      } else if (e.kind === '_spark') {
+        const k = 1 - e.t / e.life
+        // a short streak along the velocity
+        const len = 0.03
+        g.moveTo(e.x, e.y).lineTo(e.x - e.vx * len, e.y - e.vy * len).stroke({ width: 6 * k + 3, color: e.color, alpha: Math.min(1, k * 1.5) })
       } else if (e.kind === '_disco') {
         const f = this.fighters[e.follow]
         const x = f.x, y = f.y - f.H - 70
@@ -400,6 +491,8 @@ export class Game {
         if (!drawn || e.kind === 'whip') drawEntity(g, e, drawn)
       }
     }
+    this.smears(g)
+    this.renderFx(sc)
     // popups
     for (const t of [...this.popLayer.children]) {
       t.life -= dt
@@ -407,6 +500,57 @@ export class Game {
       t.alpha = Math.min(1, t.life * 2.5)
       if (t.life <= 0) t.destroy()
     }
+  }
+
+  renderFx(sc) {
+    const p = Math.max(2, 3 * sc) // screen px per effects texel
+    const w = Math.ceil(this.app.screen.width / p) + 1, h = Math.ceil(this.app.screen.height / p) + 1
+    if (this.fxTex.width !== w || this.fxTex.height !== h) {
+      const old = this.fxTex
+      this.fxTex = RenderTexture.create({ width: w, height: h, resolution: 1, scaleMode: 'nearest', antialias: false })
+      this.fxSprite.texture = this.fxTex
+      old.destroy(true)
+    }
+    // snap the effects grid to the stage's 3 px grid so both pixelate the same way
+    const ox = ((this.world.x / p) % 1 + 1) % 1, oy = ((this.world.y / p) % 1 + 1) % 1
+    this.fxRoot.scale.set(sc / p)
+    this.fxRoot.position.set(this.world.x / p - ox, this.world.y / p - oy)
+    this.app.renderer.render({ container: this.fxRoot, target: this.fxTex, clear: true })
+    this.fxSprite.scale.set(p)
+    this.fxSprite.position.set(ox * p, oy * p)
+  }
+
+  // smear arcs on punches and kicks (the swoosh classic action games draw behind a limb)
+  smears(g) {
+    for (const f of this.fighters) {
+      const m = { punch: [0.62, 0.9, 0.36], kick: [0.3, 0.62, 0.48], airkick: [0.2, 0.6, 0.46] }[f.act]
+      const mv = m && { punch: { on: 0.08, off: 0.17 }, kick: { on: 0.14, off: 0.28 }, airkick: { on: 0.08, off: 0.3 } }[f.act]
+      if (!m || f.actT < mv.on - 0.04 || f.actT > mv.off + 0.06) continue
+      const k = Math.min(1, (f.actT - mv.on + 0.04) / (mv.off - mv.on + 0.1))
+      const cx = f.x - f.face * f.H * 0.02, cy = f.y - f.H * (m[0] + m[1]) / 2
+      const r = f.H * m[2]
+      const a0 = f.face > 0 ? -0.9 : Math.PI + 0.9, a1 = f.face > 0 ? 0.5 : Math.PI - 0.5
+      const end = a0 + (a1 - a0) * Math.min(1, k * 1.6)
+      const alpha = 1 - k
+      g.arc(cx, cy, r, Math.min(a0, end), Math.max(a0, end)).stroke({ width: 18, color: f.prof.accent, alpha: 0.5 * alpha })
+      g.arc(cx, cy, r, Math.min(a0, end), Math.max(a0, end)).stroke({ width: 6, color: 0xffffff, alpha: 0.9 * alpha })
+    }
+  }
+
+  // whoever is attacking is drawn in front, so fists and feet don't vanish into the other body
+  sortFighters() {
+    const atk = (f) => ['punch', 'kick', 'airkick', 'special'].includes(f.ctrl === 'remote' ? f.act : f.act)
+    const [a, b] = this.fighters
+    let top = this.topSide ?? 1
+    if (atk(a) && !atk(b)) top = 0
+    else if (atk(b) && !atk(a)) top = 1
+    else if (atk(a) && atk(b)) top = a.actT < b.actT ? 0 : 1 // the most recent attacker
+    if (top === this.topSide) return
+    this.topSide = top
+    const w = this.world
+    const layer = (i) => [this.skins?.[i]?.sprite, this.fg[i]].filter(Boolean)
+    const front = w.getChildIndex(this.stage.front)
+    for (const i of [1 - top, top]) for (const o of layer(i)) w.setChildIndex(o, front - 1)
   }
 
   leave() {

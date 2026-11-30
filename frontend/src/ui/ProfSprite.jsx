@@ -5,7 +5,7 @@ import Silhouette from './Silhouette.jsx'
 const atlases = {}
 function loadAtlas(id) {
   if (!atlases[id]) {
-    const base = `${import.meta.env.BASE_URL}sprites/characters/${id}@0.5x`
+    const base = `${import.meta.env.BASE_URL}sprites/characters/${id}`
     atlases[id] = Promise.all([
       fetch(`${base}.json`).then((r) => (r.ok ? r.json() : Promise.reject())),
       new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = `${base}.png` }),
@@ -47,8 +47,8 @@ export default function ProfSprite({ prof, anim = 'idle', animate = true, size =
       const fr = atlas.json.frames[frames[i]]
       const { x, y, w, h } = fr.frame
       const a = fr.anchor || { x: 0.5, y: 1 }
-      // the tallest prof (~381 px in the stage) fills ~92% of the box; everyone keeps relative height
-      const s = (H * dpr * 0.92) / 190
+      // the tallest prof (~381 px in the stage = 254 atlas px at scale 2/3) fills ~92% of the box
+      const s = (H * dpr * 0.92) / 254
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, cv.width, cv.height)
       ctx.translate(cv.width / 2, cv.height * 0.97)

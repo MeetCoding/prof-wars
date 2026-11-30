@@ -7,7 +7,7 @@
   "w": 3840,
   "h": 2160
  },
- "floor_y": 2040,
+ "floor_y": 1800,
  "pixel": 3,
  "layers": [
   {
@@ -15,6 +15,13 @@
    "image": "sky.png",
    "parallax": 0.04,
    "width": 1998,
+   "height": 1122
+  },
+  {
+   "name": "clouds",
+   "image": "clouds.png",
+   "parallax": 0.07,
+   "width": 2200,
    "height": 1122
   },
   {
@@ -53,99 +60,168 @@
    "height": 2160
   }
  ],
+ "fore": {
+  "parallax": 1.25,
+  "sprites": [
+   {
+    "kind": "trunk",
+    "image": "fore_trunk.png",
+    "width": 660,
+    "height": 2700
+   },
+   {
+    "kind": "lamp",
+    "image": "fore_lamp.png",
+    "width": 180,
+    "height": 2400
+   },
+   {
+    "kind": "bush",
+    "image": "fore_bush.png",
+    "width": 900,
+    "height": 480
+   }
+  ],
+  "place": [
+   {
+    "kind": "bush",
+    "x": 380
+   },
+   {
+    "kind": "trunk",
+    "x": 900
+   },
+   {
+    "kind": "bush",
+    "x": 1520
+   },
+   {
+    "kind": "lamp",
+    "x": 2050
+   },
+   {
+    "kind": "bush",
+    "x": 2700
+   },
+   {
+    "kind": "trunk",
+    "x": 3350
+   },
+   {
+    "kind": "bush",
+    "x": 3980
+   },
+   {
+    "kind": "lamp",
+    "x": 4550
+   }
+  ]
+ },
+ "flag": {
+  "x": 2069,
+  "y": 1140,
+  "w": 72,
+  "h": 54
+ },
+ "banner": {
+  "x0": 1000,
+  "x1": 1140,
+  "y": 1470,
+  "text": "THOMSO"
+ },
  "camera": "cameraX in 0..1920, cameraY in 0..1080. Draw each layer at (-cameraX*parallax, -cameraY*parallax).",
  "platforms": [
   {
    "name": "library_roof",
    "x": 150,
    "w": 760,
-   "y": 1620
+   "y": 1380
   },
   {
    "name": "library_canopy",
    "x": 430,
    "w": 200,
-   "y": 1500
+   "y": 1260
   },
   {
    "name": "thomason_wing_west",
    "x": 1170,
    "w": 440,
-   "y": 1620
+   "y": 1380
   },
   {
    "name": "thomason_portico",
    "x": 1610,
    "w": 500,
-   "y": 1600
+   "y": 1360
   },
   {
    "name": "thomason_wing_east",
    "x": 2110,
    "w": 440,
-   "y": 1620
+   "y": 1380
   },
   {
    "name": "thomason_dome_drum",
    "x": 1700,
    "w": 320,
-   "y": 1440
+   "y": 1200
   },
   {
    "name": "thomason_lantern",
    "x": 1805,
    "w": 110,
-   "y": 1290
+   "y": 1050
   },
   {
    "name": "ece_step_1",
    "x": 2640,
    "w": 130,
-   "y": 1770
+   "y": 1530
   },
   {
    "name": "ece_step_2",
    "x": 2950,
    "w": 130,
-   "y": 1510
+   "y": 1270
   },
   {
    "name": "ece_step_3",
    "x": 2640,
    "w": 130,
-   "y": 1250
+   "y": 1010
   },
   {
    "name": "ece_step_4",
    "x": 2950,
    "w": 130,
-   "y": 990
+   "y": 750
   },
   {
    "name": "ece_top",
    "x": 2700,
    "w": 320,
-   "y": 740
+   "y": 500
   },
   {
    "name": "civil_roof",
    "x": 3170,
    "w": 620,
-   "y": 1640
+   "y": 1400
   },
   {
    "name": "civil_fin_deck",
    "x": 3380,
    "w": 200,
-   "y": 1520
+   "y": 1280
   },
   {
    "name": "ground",
    "x": 0,
    "w": 3840,
-   "y": 2040
+   "y": 1800
   }
  ],
  "climb_zones": [],
- "platform_note": "One-way roofs: land from above, drop through with S. A full jump (~470 px) reaches any roof from below it."
+ "platform_note": "One-way roofs: land from above, drop through with S. A full jump (~455 px) reaches any roof from below it."
 }

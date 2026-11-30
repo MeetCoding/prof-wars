@@ -8,6 +8,7 @@ import Select from './ui/Select.jsx'
 import Lobby from './ui/Lobby.jsx'
 import Fight from './ui/Fight.jsx'
 import Result from './ui/Result.jsx'
+import Backdrop from './ui/Backdrop.jsx'
 
 export default function App() {
   const [screen, setScreen] = useState('login')
@@ -65,7 +66,8 @@ export default function App() {
 
   const practice = (level) => {
     const others = PROFS.filter((p) => p.id !== prof)
-    const opp = others[Math.floor(Math.random() * others.length)]
+    const want = import.meta.env.DEV && new URLSearchParams(location.search).get('opp') // dev: pick the bot's prof
+    const opp = others.find((p) => p.id === want) || others[Math.floor(Math.random() * others.length)]
     net.current?.send({ t: 'status', status: 'practice' })
     setMatch({ mode: 'bot', side: 0, level, you: { name: me.name, prof: PROF[prof] }, opp: { name: `Bot (${level < 0.35 ? 'easy' : level > 0.7 ? 'hard' : 'normal'})`, prof: opp } })
     setScreen('fight')
@@ -98,6 +100,7 @@ export default function App() {
 
   return (
     <div className={`app screen-${screen}`}>
+      {screen !== 'fight' && <Backdrop />}
       {screen === 'login' && <Login onLogin={onLogin} notice={notice} />}
       {screen === 'select' && <Select prof={prof} onPick={pickProf} onDone={() => setScreen('lobby')} />}
       {screen === 'lobby' && (

@@ -9,6 +9,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const host = useRef(null)
   const game = useRef(null)
   const [hud, setHud] = useState(null)
+  const [paused, setPaused] = useState(false) // the pause menu (Esc); online fights keep running
   const [confirm, setConfirm] = useState(false)
   // PC players get the controls card before the first round
   const [manual, setManual] = useState(() => !isTouch && localStorage.getItem('pw.skipManual') !== '1')
@@ -50,12 +51,16 @@ export default function Fight({ match, net, onEnd, onQuit }) {
     const onKey = (e) => {
       if (e.code === 'KeyH') setManual((m) => !m)
       else if (manual && (e.code === 'Enter' || e.code === 'Escape')) { e.preventDefault(); closeManual() }
+      else if (e.code === 'Escape') { e.preventDefault(); if (confirm) setConfirm(false); else setPaused((p) => !p) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
 
   const closeManual = () => { setManual(false); begin() }
+
+  // practice fights really pause; online fights can't (the other player keeps going)
+  useEffect(() => { if (match.mode === 'bot' && game.current) game.current.paused = paused || confirm }, [paused, confirm, match.mode])
 
   const quit = () => {
     game.current?.leave()
@@ -69,25 +74,38 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       <div className="fight-canvas" ref={host} />
       {(!hud || hud.loading) && <div className="loading">Setting up the stage…</div>}
       {hud && !hud.loading && (
-        <div className="hud">
-          <Bar i={0} hud={hud} prof={profs[0]} mine={side === 0} />
+        <div className={`hud ${isTouch ? 'hud-touch' : ''}`}>
+          <Card i={0} hud={hud} prof={profs[0]} mine={side === 0} />
           <div className="clock" aria-label={`${hud.time} seconds left`}>
             <span>{hud.time}</span>
             <small>Round {hud.round || 1}</small>
           </div>
-          <Bar i={1} hud={hud} prof={profs[1]} mine={side === 1} />
+          <Card i={1} hud={hud} prof={profs[1]} mine={side === 1} />
         </div>
       )}
       {hud?.banner && <div key={hud.bannerKey} className="banner">{hud.banner}</div>}
       {hud?.toast && <div key={hud.toast.key} className="fight-toast">{hud.toast.text}</div>}
-      <button className="leave" onClick={() => setConfirm(true)}>Leave</button>
-      {!isTouch && <button className="help-btn" onClick={() => setManual(true)}>Controls (H)</button>}
+      <button className="pause-btn" onClick={() => setPaused(true)} aria-label="Pause menu"><span /><span /></button>
+      {!isTouch && !paused && !manual && <p className="esc-hint"><kbd>Esc</kbd> menu</p>}
       {manual && <Manual prof={match.you.prof} online={match.mode === 'online'} first={!started.current} onClose={closeManual} />}
+      {paused && !confirm && (
+        <div className="confirm" role="dialog" aria-modal="true" aria-label="Pause menu">
+          <div className="confirm-box">
+            <h2>Paused</h2>
+            {match.mode === 'online' && <p className="hint">The fight keeps going while this menu is open.</p>}
+            <button className="btn btn-primary" autoFocus onClick={() => setPaused(false)}>Resume</button>
+            <button className="btn" onClick={() => { setPaused(false); setManual(true) }}>Controls</button>
+            <button className="btn" onClick={() => setConfirm(true)}>Leave the fight</button>
+          </div>
+        </div>
+      )}
       {confirm && (
         <div className="confirm" role="dialog" aria-modal="true" aria-label="Leave the fight">
-          <p>{match.mode === 'online' ? 'Leaving counts as a loss.' : 'Leave this practice fight?'}</p>
-          <button className="btn btn-primary" onClick={quit}>Leave the fight</button>
-          <button className="btn btn-quiet" onClick={() => setConfirm(false)}>Keep fighting</button>
+          <div className="confirm-box">
+            <h2>{match.mode === 'online' ? 'Leaving counts as a loss.' : 'Leave this practice fight?'}</h2>
+            <button className="btn btn-primary" autoFocus onClick={quit}>Leave the fight</button>
+            <button className="btn btn-quiet" onClick={() => { setConfirm(false); setPaused(false) }}>Keep fighting</button>
+          </div>
         </div>
       )}
       {isTouch && <TouchPad game={game} prof={match.you.prof} energy={hud?.energy?.[side] ?? 0} />}
@@ -133,23 +151,30 @@ function Manual({ prof, online, first, onClose }) {
   )
 }
 
-function Bar({ i, hud, prof, mine }) {
-  const hp = hud.hp[i]
+// player card along the bottom: framed portrait, name, chunky HP bar with a damage trail,
+// energy in two segments of 50 (one special each) and round pips
+function Card({ i, hud, prof, mine }) {
+  const hp = Math.max(0, Math.round(hud.hp[i]))
   const en = hud.energy[i]
+  const seg = (k) => Math.max(0, Math.min(1, (en - k * 50) / 50))
   return (
-    <div className={`bar bar-${i} ${mine ? 'mine' : ''}`} style={{ '--accent': prof.css }}>
-      <div className="bar-name">
-        <img className="bar-face" src={face(prof.id)} alt="" />
-        <b>{hud.names[i]}</b> <span>{prof.name}</span>
-        <span className="pips">{[0, 1].map((k) => <i key={k} className={k < hud.score[i] ? 'won' : ''} />)}</span>
-      </div>
-      <div className="hp" role="meter" aria-valuenow={Math.round(hp)} aria-valuemin={0} aria-valuemax={100} aria-label="Health">
-        <div className="hp-lag" style={{ width: `${hp}%` }} />
-        <div className="hp-fill" style={{ width: `${hp}%` }} />
-      </div>
-      <div className="en" aria-label={`Energy ${en}`}>
-        <div className="en-fill" style={{ width: `${en}%` }} />
-        <span className="en-mark" />
+    <div className={`card card-${i} ${mine ? 'mine' : ''} ${hp <= 25 ? 'low' : ''}`} style={{ '--accent': prof.css }}>
+      <div className="card-face"><img src={face(prof.id)} alt="" /></div>
+      <div className="card-body">
+        <div className="card-name">
+          <b>{hud.names[i]}</b>{mine && <em>you</em>}
+          <span className="pips" aria-label={`${hud.score[i]} rounds won`}>{[0, 1].map((k) => <i key={k} className={k < hud.score[i] ? 'won' : ''} />)}</span>
+        </div>
+        <div className="card-prof">{prof.name}</div>
+        <div className="hp" role="meter" aria-valuenow={hp} aria-valuemin={0} aria-valuemax={100} aria-label="Health">
+          <div className="hp-lag" style={{ width: `${hp}%` }} />
+          <div className="hp-fill" style={{ width: `${hp}%` }} />
+        </div>
+        <div className="en" aria-label={`Energy ${en}`}>
+          {[0, 1].map((k) => (
+            <div key={k} className={`en-seg ${seg(k) >= 1 ? 'full' : ''}`}><div style={{ width: `${seg(k) * 100}%` }} /></div>
+          ))}
+        </div>
       </div>
     </div>
   )
