@@ -82,6 +82,46 @@ rooms: dict[str, "Room"] = {}
 codes: dict[str, Player] = {}  # private room code -> host
 RECONNECT_S = 15
 CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I or O
+# ---------------------------------------------------------------- hit validation (TASKS.md 9)
+# Clients report their own hits; the server checks each one against what it has seen before applying it:
+# the damage fits the move, the attacker was actually doing that move recently, the two fighters were
+# within reach (last reported positions, with slack for latency and knockback), and hits aren't spammed.
+MELEE = {  # move: (base damage, reach as a fraction of fighter height) from frontend/src/game/moves.js
+    "punch": (5, 0.32), "kick": (7, 0.42), "hpunch": (12, 0.38), "hkick": (11, 0.48), "airkick": (8, 0.40), "throw": (12, 0.30),
+}
+POWER_MAX = 1.2 * 1.1  # strongest prof, plus the comeback boost
+SPECIAL_MAX = 18 * 1.3 * POWER_MAX  # strongest special, EX version
+H_MAX = 360  # tallest fighter (world px)
+HIT_RATE = 10  # hits per second per attacker, at most
+
+
+def check_hit(room: "Room", side: int, target: int, dmg: float, move: str) -> Optional[str]:
+    now = time.time()
+    seen = room.seen[side]
+    recent = lambda acts, within: any(now - seen.get(a, 0) <= within for a in acts)
+    hits = room.hit_times[side]
+    while hits and now - hits[0] > 1.0:
+        hits.pop(0)
+    if len(hits) >= HIT_RATE:
+        return "rate"
+    if target == side:  # self-inflicted (life drain recoil, hazards): small amounts only
+        return None if dmg <= 15 else "self"
+    if move in MELEE:
+        base, reach = MELEE[move]
+        if dmg > base * POWER_MAX + 0.5:
+            return "dmg"
+        if not recent(tuple(MELEE), 0.6):  # any attack recently (a hit can beat that frame's state update)
+            return "act"
+        a, b = room.pos[side], room.pos[target]
+        if a and b and (abs(a[0] - b[0]) > reach * H_MAX * 1.25 + 320 or abs(a[1] - b[1]) > 480):
+            return "reach"
+        return None
+    if move == "super":
+        return None if dmg <= MAX_HIT and recent(("super",), 2.5) else "super"
+    # specials: projectiles and the like can land a while after the cast
+    return None if dmg <= SPECIAL_MAX and recent(("special", "super"), 3.0) else "special"
+
+
 # online fights pick a stage at random; hazards stay off online (tournament rules)
 STAGE_IDS = ["campus", "library", "mess", "ecelab", "cricket", "convocation", "thomso"]
 chat_log: list[dict] = []
@@ -125,6 +165,10 @@ class Room:
         self.spectators: set[Player] = set()
         self.paused = False  # a player dropped: the clock waits up to RECONNECT_S for them
         self.drop_tasks: dict[int, asyncio.Task] = {}
+        self.pos: list[Optional[tuple]] = [None, None]  # last reported (x, y) per side
+        self.seen: list[dict] = [{}, {}]  # act -> last time it was reported, per side
+        self.hit_times: list[list[float]] = [[], []]
+        self.rejected = [0, 0]
         rooms[self.id] = self
         for i, pl in enumerate(self.p):
             pl.room, pl.side, pl.status = self, i, "fighting"
@@ -465,6 +509,10 @@ async def handle(pl: Player, msg: dict) -> None:
 
     # ---- in-fight traffic (hot path first)
     if t == "st" and room:
+        if isinstance(msg.get("x"), (int, float)) and isinstance(msg.get("y"), (int, float)):
+            room.pos[pl.side] = (msg["x"], msg["y"])
+        if isinstance(msg.get("a"), str):
+            room.seen[pl.side][msg["a"][:12]] = time.time()
         room.block[pl.side] = bool(msg.get("bl"))
         room.shield[pl.side] = bool(msg.get("sh"))
         room.parry[pl.side] = bool(msg.get("pa"))
@@ -484,6 +532,18 @@ async def handle(pl: Player, msg: dict) -> None:
     if t == "hit" and room:
         target = pl.side if msg.get("self") else 1 - pl.side
         fx = msg.get("fx") if isinstance(msg.get("fx"), dict) else {}
+        move = str(msg.get("move", ""))[:24]
+        try:
+            dmg = float(msg.get("dmg", 0))
+        except (TypeError, ValueError):
+            return
+        why = check_hit(room, pl.side, target, dmg, move)
+        if why:
+            room.rejected[pl.side] += 1
+            if room.rejected[pl.side] in (1, 10, 50):
+                print(f"rejected hit from {pl.name}: {why} ({move} {dmg})", flush=True)
+            return
+        room.hit_times[pl.side].append(time.time())
         await room.damage(target, msg.get("dmg", 0), pl.side, str(msg.get("move", ""))[:24],
                           bool(msg.get("special")), fx, msg.get("proj"))
         return
