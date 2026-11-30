@@ -386,3 +386,21 @@ kbd {
   .clock span { font-size: 22px; }
   .clock small { display: none; }
 }
+
+/* ---------- super cut-in: the prof's face slams in with the super's name */
+.cutin {
+  position: absolute; top: 30%; left: 0; right: 0; height: 150px; display: flex; align-items: center; gap: 24px;
+  padding: 0 8%; background: var(--ink); box-shadow: 0 -6px 0 0 var(--gold), 0 6px 0 0 var(--gold); pointer-events: none; z-index: 4;
+  animation: cutin 1.4s steps(8) forwards;
+}
+.cutin-1 { flex-direction: row-reverse; text-align: right; }
+.cutin img { height: 180%; align-self: flex-end; filter: drop-shadow(6px 0 0 var(--brick)); image-rendering: pixelated; }
+.cutin small { display: block; font-family: var(--display); font-size: 16px; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
+.cutin b { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 72px); line-height: 1; color: var(--sand-light); text-shadow: 6px 6px 0 var(--brick); }
+@keyframes cutin { 0% { transform: translateX(-100%); } 12% { transform: translateX(0); } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+.cutin-1 { animation-name: cutin-r; }
+@keyframes cutin-r { 0% { transform: translateX(100%); } 12% { transform: translateX(0); } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-100%); opacity: 0; } }
+.en-seg.super > div { background: var(--brick); animation: ready 0.4s steps(2) infinite; }
+.vols { display: grid; gap: 6px; width: 100%; margin-top: 6px; }
+.vol { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 9px; font-family: var(--display); font-size: 15px; }
+.vol input { accent-color: var(--gold); }

@@ -25,7 +25,7 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_.\- ]{2,16}$")
 ROUND_TIME = 60
 ROUNDS_TO_WIN = 2
 MAX_HP = 100
-MAX_HIT = 25
+MAX_HIT = 40  # a Final Exam super can deal 36
 
 app = FastAPI(title="Prof Wars")
 app.add_middleware(
@@ -101,6 +101,7 @@ class Room:
         self.time_left = ROUND_TIME
         self.block = [False, False]
         self.shield = [False, False]
+        self.parry = [False, False]
         self.ready = [False, False]
         self.over = False
         self.task: Optional[asyncio.Task] = None
@@ -167,10 +168,13 @@ class Room:
         if not self.active:
             return
         dmg = max(0.0, min(float(dmg), MAX_HIT))
-        blocked = False
-        if self.shield[target]:
+        blocked = parried = False
+        unblockable = bool(fx.get("unblockable"))
+        if self.shield[target] and not unblockable:
             dmg, blocked = 0.0, True
-        elif self.block[target] and target != src:
+        elif self.parry[target] and target != src and not unblockable:
+            dmg, blocked, parried, fx = 0.0, True, True, {}
+        elif self.block[target] and target != src and not unblockable:
             dmg *= 0.5 if special else 0.2
             blocked = True
             fx = {k: v for k, v in fx.items() if k in ("kb",)}
@@ -178,7 +182,7 @@ class Room:
                 fx["kb"] = float(fx["kb"]) * 0.3
         self.hp[target] = max(0, round(self.hp[target] - dmg, 1))
         await self.send_all({"t": "dmg", "target": target, "from": src, "hp": self.hp, "amount": dmg,
-                             "blocked": blocked, "move": move, "fx": fx, "proj": proj})
+                             "blocked": blocked, "parried": parried, "move": move, "fx": fx, "proj": proj})
         drain = float(fx.get("drain", 0) or 0) if not blocked else 0
         if drain > 0:
             self.dots.append(asyncio.create_task(self.dot(target, min(drain, 15), src)))
@@ -330,6 +334,7 @@ async def handle(pl: Player, msg: dict) -> None:
     if t == "st" and room:
         room.block[pl.side] = bool(msg.get("bl"))
         room.shield[pl.side] = bool(msg.get("sh"))
+        room.parry[pl.side] = bool(msg.get("pa"))
         msg["t"] = "opp_st"
         await room.p[1 - pl.side].send(msg)
         return

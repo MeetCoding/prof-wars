@@ -1,6 +1,9 @@
 import { Application, Container, Graphics, Text, RenderTexture, Sprite } from 'pixi.js'
 import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform } from './constants.js'
 import { Fighter, MOVES, MELEE } from './fighter.js'
+import { METER, METER_MAX, SUPERS, SUPER, BAR } from './moves.js'
+import { exDef } from './specials.js'
+import { sfx, startAudio } from './audio.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
 import { updateEntity, drawEntity, fireSpecial } from './specials.js'
@@ -68,6 +71,10 @@ export class Game {
     ctrl[this.side] = 'local'
     ctrl[1 - this.side] = mode === 'online' ? 'remote' : 'bot'
     this.fighters = [new Fighter(0, profs[0], ctrl[0]), new Fighter(1, profs[1], ctrl[1])]
+    // sliding arena: soft walls ~1.5 screens apart that follow the fighters (Tug of War has none)
+    this.arena = this.opts.arena === false ? null : { c: (SPAWN[0] + SPAWN[1]) / 2, half: 1150 }
+    this.fighters.forEach((f) => { f.arena = this.arena })
+    startAudio()
     this.me = this.fighters[this.side]
     this.them = this.fighters[1 - this.side]
     if (mode === 'bot') this.bot = new Bot(this.them, this.opts.botLevel ?? 0.5)
@@ -155,12 +162,13 @@ export class Game {
   opponentOf(f) { return this.fighters[1 - f.side] }
 
   boxHits(box, target) {
+    if (target.invulnT > 0) return false
     const hb = target.hurtbox()
     return box.x0 < hb.x1 && box.x1 > hb.x0 && box.y0 < hb.y1 && box.y1 > hb.y0
   }
 
   reportHit(attacker, target, dmg, move, special, fx = {}, proj = null) {
-    if (!this.fighting) return
+    if (!this.fighting || target.invulnT > 0) return
     // optimistic feedback
     this.spark(target.x - target.face * 8, target.y - target.H * 0.62, attacker.prof.accent)
     this.ref.hit({ from: attacker.side, target: target.side, dmg, move, special, fx, proj, mySide: this.side })
@@ -168,13 +176,65 @@ export class Game {
 
   relaySpecial(f, idx, ids) {
     if (f.ctrl !== 'local' || this.opts.mode !== 'online') return
-    this.ref.relay({ k: 'sp', i: idx, x: Math.round(f.x), y: Math.round(f.y), f: f.face, ids })
+    this.ref.relay({ k: 'sp', i: idx, x: Math.round(f.x), y: Math.round(f.y), f: f.face, ids, ex: f.ex ? 1 : 0 })
   }
 
   addEntity(e) { this.entities.push(e) }
 
-  notEnough(f) {
-    if (f.ctrl === 'local') this.toast('Not enough energy yet')
+  notEnough(f, why) {
+    if (f.ctrl === 'local') this.toast(why === 'super' ? 'Final Exam needs 3 full bars' : 'That special is recharging')
+  }
+
+  sfx(name, f) {
+    // pan by where it happens on screen
+    let pan = 0
+    if (f && this.cam && this.app) pan = Math.max(-1, Math.min(1, ((f.x - this.cam.x) / (this.viewW / this.cam.zoom)) * 2 - 1)) * 0.6
+    sfx(name, { pan })
+  }
+
+  comboPopup(f, n) {
+    const t = this.popup(f.x + f.face * f.H * 0.5, f.y - f.H - 70, `${n} HITS`, 0xffb627)
+    if (t) t.scale.set(0.75 + Math.min(0.5, n * 0.06))
+  }
+
+  tech(a, b) {
+    this.popup((a.x + b.x) / 2, a.y - a.H - 40, 'TECH!', 0xffffff)
+    this.spark((a.x + b.x) / 2, a.y - a.H * 0.6, 0xffffff, 8)
+    this.sfx('tech', a)
+    this.hitstop = 0.08
+  }
+
+  // Final Exam: freeze the world, show the cut-in, then the blast lands at SUPER.fireT
+  superStart(f) {
+    this.cinematic = SUPER.freeze
+    this.hud.cutin = { prof: f.prof.id, name: SUPERS[f.prof.id] || 'Final Exam', side: f.side, key: Math.random() }
+    this.hudVersion++
+    this.sfx('superStart', f)
+    this.camKick = 0.08
+    if (f.ctrl === 'local' && this.opts.mode === 'online') this.ref.relay({ k: 'super' })
+    setTimeout(() => { if (!this.destroyed) { this.hud.cutin = null; this.hudVersion++ } }, 1400)
+  }
+
+  superBlast(f, opp) {
+    const x = opp && Math.abs(opp.x - f.x) < SUPER.range ? opp.x : f.x + f.face * 500
+    const y = (opp ? opp.y : f.y) - f.H * 0.55
+    this.addEntity({ id: 'f' + Math.random(), kind: '_flash', x, y, vx: 0, vy: 0, t: 0, life: 0.35, nohit: true, owner: -1, color: f.prof.accent, size: 220 })
+    for (let i = 0; i < 4; i++) this.spark(x + (Math.random() - 0.5) * 200, y + (Math.random() - 0.5) * 160, f.prof.accent, 14)
+    this.shake(18)
+    this.camKick = 0.1
+    this.flashScreen = 0.25
+    this.sfx('superHit', f)
+  }
+
+  // the comeback: once a round, under 25% HP, +10% damage and half a bar
+  checkComeback(f) {
+    const hp = this.hud.hp[f.side]
+    if (f.ctrl === 'remote' || f.suppUsed || hp > 25 || hp <= 0) return
+    f.suppUsed = true
+    f.supp = true
+    f.gain(BAR / 2)
+    this.popup(f.x, f.y - f.H - 60, 'SUPPLEMENTARY!', 0xa84b30)
+    this.sfx('comeback', f)
   }
 
   toast(text) {
@@ -193,6 +253,8 @@ export class Game {
         this.entities = []
         this.fighters[0].reset(SPAWN[0], 1)
         this.fighters[1].reset(SPAWN[1], -1)
+        if (this.arena) this.arena.c = (SPAWN[0] + SPAWN[1]) / 2
+        this.sfx('round')
         this.cam = null
         this.fighters.forEach((f) => { f.tx = undefined })
         this.countdown = m.countdown
@@ -206,25 +268,38 @@ export class Game {
         const tf = this.fighters[m.target]
         const att = this.fighters[m.from]
         if (m.proj) this.entities = this.entities.filter((e) => { if (e.id !== m.proj) return true; dropWeaponSprite(e); return false })
-        if (m.move !== 'drain') {
+        if (m.move !== 'drain' && m.parried) {
+          // parry: the defender takes nothing and gains meter, the attacker staggers
+          if (tf.ctrl !== 'remote') tf.gain(METER.parry)
+          if (att.ctrl !== 'remote') { att.setAct('parried'); att.special = null; att.dashT = 0; att.kbv = -Math.sign(tf.x - att.x) * 300 }
+          tf.flash = 0.12
+          this.addEntity({ id: 'f' + Math.random(), kind: '_flash', x: (tf.x + att.x) / 2, y: tf.y - tf.H * 0.6, vx: 0, vy: 0, t: 0, life: 0.2, nohit: true, owner: -1, color: 0xffffff, size: 90 })
+          this.popup(tf.x, tf.y - tf.H - 30, 'PARRY!', 0x9fe8ff)
+          this.hitstop = 0.14
+          this.camKick = 0.03
+          this.sfx('parry', tf)
+        } else if (m.move !== 'drain') {
           if (tf.ctrl !== 'remote') tf.takeHit(m, att)
           else { tf.flash = 0.08 }
           if (att.ctrl !== 'remote' && m.target !== m.from) {
-            att.energy = Math.min(100, att.energy + (m.blocked ? 3 : 9))
+            att.gain(m.blocked ? METER.blockedHit : METER.hit)
             this.attackerPushback(att, tf, m)
           }
-          if (tf.ctrl !== 'remote') tf.energy = Math.min(100, tf.energy + 5)
+          if (tf.ctrl !== 'remote') tf.gain(m.blocked ? METER.blockHit : METER.takeHit)
           this.spark(tf.x, tf.y - tf.H * 0.6, m.blocked ? 0xffffff : att.prof.accent, m.blocked ? 6 : 12)
           if (m.blocked && m.amount === 0 && tf.shieldT > 0) this.popup(tf.x, tf.y - tf.H - 30, '|Γ| = 1', 0x3fd0ff)
           else if (m.blocked) this.popup(tf.x, tf.y - tf.H - 20, 'Blocked', 0xffffff)
           else this.popup(tf.x + (Math.random() - 0.5) * 40, tf.y - tf.H - 20, `-${Math.round(m.amount)}`, 0xffe53b)
+          if (m.move === 'throw' && !m.blocked) this.popup(tf.x, tf.y - tf.H - 60, 'VIVA!', 0xffb627)
           // hitstop and camera punch scale with the damage
           const heavy = Math.min(1, (m.amount || 0) / 20)
           this.hitstop = m.blocked ? 0.04 : 0.05 + 0.09 * heavy
           this.hitTarget = tf
           this.camKick = Math.max(this.camKick || 0, m.blocked ? 0.01 : 0.015 + 0.035 * heavy)
           this.shake(m.blocked ? 3 : 4 + 6 * heavy)
+          this.sfx(m.blocked ? 'block' : m.move === 'throw' ? 'throw' : heavy > 0.55 || m.move === 'hpunch' || m.move === 'hkick' ? 'hitH' : 'hitL', tf)
           if (m.fx?.stun && !m.blocked && m.move === 'DISCO Notice') this.attachFx(tf, 'disco', m.fx.stun)
+          this.checkComeback(tf)
         } else if (Math.random() < 0.5) this.popup(tf.x, tf.y - tf.H - 10, '~', 0xc77dff)
         break
       }
@@ -237,6 +312,7 @@ export class Game {
           if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0; if (m.reason !== 'time') f.knockOut(this.fighters[w].x) }
         })
         this.banner(m.reason === 'time' ? (w === -1 ? 'Draw' : 'Time') : 'K.O.')
+        this.sfx(m.reason === 'time' ? 'round' : 'ko')
         this.shake(14)
         break
       }
@@ -250,17 +326,17 @@ export class Game {
         this.banner('They left')
         break
       case 'opp_st':
-        if (this.them.ctrl === 'remote') this.them.applySnapshot(m)
+        if (this.them.ctrl === 'remote') this.them.applySnapshot(m, this)
         break
       case 'opp_fx':
         if (m.k === 'sp') {
           const f = this.them
           const ox = f.x, oy = f.y, of = f.face
           f.x = m.x; f.y = m.y; f.face = m.f
-          fireSpecial(this, f, f.prof.specials[m.i], m.i, { ids: m.ids })
+          fireSpecial(this, f, m.ex ? exDef(f.prof.specials[m.i]) : f.prof.specials[m.i], m.i, { ids: m.ids })
           if (f.prof.specials[m.i].type === 'shield') f.shieldT = f.prof.specials[m.i].dur
           f.x = ox; f.y = oy; f.face = of
-        }
+        } else if (m.k === 'super') this.superStart(this.them)
         break
     }
     this.hudVersion++
@@ -321,6 +397,7 @@ export class Game {
 
   // pixel dust puffs at the feet: landing, take-off, turn skids and KO bounces
   dust(f, ev) {
+    if (ev === 'jump' || ev === 'land' || ev === 'bounce') this.sfx(ev === 'jump' ? 'jump' : 'land', f)
     const ground = f.y
     const n = ev === 'land' || ev === 'bounce' ? 10 : ev === 'jump' ? 6 : 4
     const spread = ev === 'skid' ? [f.face * -1] : [-1, 1]
@@ -337,6 +414,7 @@ export class Game {
     t.x = x; t.y = y
     t.life = 0.9
     this.popLayer.addChild(t)
+    return t
   }
 
   attachFx(f, kind, dur) {
@@ -348,6 +426,7 @@ export class Game {
   frame(dt) {
     if (this.destroyed) return
     if (this.paused) { this.draw(0); return }
+    if (this.cinematic > 0) { this.cinematic -= dt; this.draw(0); return }
     if (this.hitstop > 0) { this.hitstop -= dt; this.draw(0); return }
     this.acc += dt
     while (this.acc >= STEP) {
@@ -362,15 +441,18 @@ export class Game {
     }
     const e = this.hud.energy
     const ne = [Math.floor(this.fighters[0].energy), Math.floor(this.fighters[1].energy)]
+    void METER_MAX
     if (ne[0] !== e[0] || ne[1] !== e[1]) { this.hud.energy = ne; this.hudVersion++ }
   }
 
   step(dt) {
+    this.clock = (this.clock || 0) + dt
     const myIn = this.input.read()
     this.me.update(dt, myIn, this)
     if (this.them.ctrl === 'bot') this.them.update(dt, this.bot.read(dt, this), this)
     else this.them.updatePuppet(dt)
-    // fighters may overlap (no body push); spacing comes from hit pushback and the bot's footwork
+    // fighters may overlap (no body push); the sliding arena keeps them in one fight
+    this.updateArena(dt)
     for (const e of this.entities) {
       if (e.kind === '_flash') { e.t += dt; if (e.t > e.life) e.dead = true; continue }
       if (e.kind === '_dust') { e.t += dt; e.vx *= Math.exp(-dt * 5); e.vy += e.ay * dt; e.x += e.vx * dt; e.y += e.vy * dt; if (e.t > e.life) e.dead = true; continue }
@@ -495,6 +577,17 @@ export class Game {
       }
     }
     this.smears(g)
+    // the arena wall someone just hit: a pixel rope that flashes
+    if (this.wallFlash && this.wallFlash.t > 0) {
+      const w = this.wallFlash
+      w.t -= dt
+      for (let k = 0; k < 10; k++) g.rect(w.x - 3, w.y - 180 + k * 36, 6, 18).fill({ color: 0xfff1d0, alpha: Math.min(1, w.t * 5) })
+    }
+    // full-screen flash on a super's blast
+    if (this.flashScreen > 0) {
+      this.flashScreen -= dt
+      g.rect(this.cam.x - 200, this.cam.y - 200, this.viewW / this.cam.zoom + 400, this.viewH / this.cam.zoom + 400).fill({ color: 0xffffff, alpha: Math.min(0.8, this.flashScreen * 3) })
+    }
     this.renderFx(sc)
     this.edgeArrow(sc)
     // popups
@@ -557,6 +650,35 @@ export class Game {
       g.arc(cx, cy, r, Math.min(a0, end), Math.max(a0, end)).stroke({ width: 18, color: f.prof.accent, alpha: 0.5 * alpha })
       g.arc(cx, cy, r, Math.min(a0, end), Math.max(a0, end)).stroke({ width: 6, color: 0xffffff, alpha: 0.9 * alpha })
     }
+  }
+
+  // the arena's centre drifts after the fighters' midpoint at most 300 px/s, so it only moves when both
+  // drift the same way; fighters stop at its walls (each client clamps the fighters it simulates)
+  updateArena(dt) {
+    const a = this.arena
+    if (!a) return
+    const [p, q] = this.fighters
+    const target = (p.x + q.x) / 2
+    a.c += Math.max(-300 * dt, Math.min(300 * dt, target - a.c))
+    for (const f of this.fighters) {
+      if (f.ctrl === 'remote') continue
+      const lo = a.c - a.half, hi = a.c + a.half
+      if (f.x < lo || f.x > hi) {
+        const side = f.x < lo ? -1 : 1
+        f.x = side < 0 ? lo : hi
+        if (Math.sign(f.vx + f.kbv) === side && Math.abs(f.vx + f.kbv) > 250) { this.wallHit(f, side); f.kbv = 0 }
+        f.vx = Math.sign(f.vx) === side ? 0 : f.vx
+      }
+    }
+  }
+
+  wallHit(f, side) {
+    const t = this.clock || 0
+    if (f.lastWall && t - f.lastWall < 0.3) return
+    f.lastWall = t
+    this.dust(f, 'land')
+    this.wallFlash = { x: f.x + side * f.width, y: f.y - f.H * 0.5, t: 0.25 }
+    this.sfx('wall', f)
   }
 
   // whoever is attacking is drawn in front, so fists and feet don't vanish into the other body

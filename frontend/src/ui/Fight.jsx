@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Game } from '../game/Game.js'
+import { volumes, setVolume } from '../game/audio.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -84,6 +85,12 @@ export default function Fight({ match, net, onEnd, onQuit }) {
         </div>
       )}
       {hud?.banner && <div key={hud.bannerKey} className="banner">{hud.banner}</div>}
+      {hud?.cutin && (
+        <div key={hud.cutin.key} className={`cutin cutin-${hud.cutin.side}`} aria-live="polite">
+          <img src={face(hud.cutin.prof)} alt="" />
+          <div><small>Final Exam</small><b>{hud.cutin.name}</b></div>
+        </div>
+      )}
       {hud?.toast && <div key={hud.toast.key} className="fight-toast">{hud.toast.text}</div>}
       <button className="pause-btn" onClick={() => setPaused(true)} aria-label="Pause menu"><span /><span /></button>
       {!isTouch && !paused && !manual && <p className="esc-hint"><kbd>Esc</kbd> menu</p>}
@@ -95,6 +102,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
             {match.mode === 'online' && <p className="hint">The fight keeps going while this menu is open.</p>}
             <button className="btn btn-primary" autoFocus onClick={() => setPaused(false)}>Resume</button>
             <button className="btn" onClick={() => { setPaused(false); setManual(true) }}>Controls</button>
+            <Volumes />
             <button className="btn" onClick={() => setConfirm(true)}>Leave the fight</button>
           </div>
         </div>
@@ -128,18 +136,24 @@ function Manual({ prof, online, first, onClose }) {
           <tr><td><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd></td><td>Move</td></tr>
           <tr><td><kbd>W</kbd> or <kbd>Space</kbd></td><td>Jump. Hold for full height to land on a roof; tap for a short hop</td></tr>
           <tr><td><kbd>S</kbd></td><td>Crouch. On a ledge, drop down</td></tr>
-          <tr><td><kbd>J</kbd></td><td>Punch</td></tr>
-          <tr><td><kbd>K</kbd></td><td>Kick</td></tr>
-          <tr><td>Hold <kbd>L</kbd> or <kbd>Shift</kbd></td><td>Block</td></tr>
-          <tr><td><kbd>U</kbd></td><td>{s1.name}: {s1.blurb}</td></tr>
-          <tr><td><kbd>I</kbd></td><td>{s2.name}: {s2.blurb}</td></tr>
+          <tr><td>Tap <kbd>J</kbd> / hold <kbd>J</kbd></td><td>Light punch / heavy punch</td></tr>
+          <tr><td>Tap <kbd>K</kbd> / hold <kbd>K</kbd></td><td>Light kick / heavy kick (launches: juggle them)</td></tr>
+          <tr><td><kbd>J</kbd> + <kbd>K</kbd></td><td>Throw (Viva): beats block. Throw back at the same time to tech</td></tr>
+          <tr><td>Hold <kbd>L</kbd> or <kbd>Shift</kbd></td><td>Block. Tap it just before a hit to parry</td></tr>
+          <tr><td><kbd>S</kbd> + <kbd>L</kbd></td><td>Roll through them</td></tr>
+          <tr><td>Double-tap <kbd>A</kbd> / <kbd>D</kbd></td><td>Dash forward or backdash</td></tr>
+          <tr><td><kbd>U</kbd> (hold: EX)</td><td>{s1.name}: {s1.blurb}</td></tr>
+          <tr><td><kbd>I</kbd> (hold: EX)</td><td>{s2.name}: {s2.blurb}</td></tr>
+          <tr><td><kbd>U</kbd> + <kbd>I</kbd></td><td>Final Exam super (3 full bars)</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Pause menu</td></tr>
           <tr><td><kbd>H</kbd></td><td>Show these controls again</td></tr>
         </tbody>
       </table>
       <ul className="tips">
         <li>Every roof is one full jump up. The ECE tower has steps on alternate sides all the way to the top.</li>
-        <li>Crouching dodges punches. Kicks hit crouchers. Tap attacks in a rhythm to chain them.</li>
-        <li>Specials cost half the yellow energy bar. It fills over time and when you hit or get hit.</li>
+        <li>Light, light, heavy chains into a combo. Heavies are slow: if they block one, you get punished.</li>
+        <li>Specials recharge on their own. The 3-bar meter fills when you attack, block, parry or walk forward: 1 bar = EX special, 3 bars = Final Exam.</li>
+        <li>Under 25% health you get one Supplementary: +10% damage and half a bar.</li>
         <li>Best of three rounds, 60 seconds each.</li>
       </ul>
       <div className="manual-foot">
@@ -156,7 +170,7 @@ function Manual({ prof, online, first, onClose }) {
 function Card({ i, hud, prof, mine }) {
   const hp = Math.max(0, Math.round(hud.hp[i]))
   const en = hud.energy[i]
-  const seg = (k) => Math.max(0, Math.min(1, (en - k * 50) / 50))
+  const seg = (k) => Math.max(0, Math.min(1, (en - k * 50) / 50)) // 3 bars of 50: EX costs 1, the super 3
   return (
     <div className={`card card-${i} ${mine ? 'mine' : ''} ${hp <= 25 ? 'low' : ''}`} style={{ '--accent': prof.css }}>
       <div className="card-face"><img src={face(prof.id)} alt="" /></div>
@@ -171,8 +185,8 @@ function Card({ i, hud, prof, mine }) {
           <div className="hp-fill" style={{ width: `${hp}%` }} />
         </div>
         <div className="en" aria-label={`Energy ${en}`}>
-          {[0, 1].map((k) => (
-            <div key={k} className={`en-seg ${seg(k) >= 1 ? 'full' : ''}`}><div style={{ width: `${seg(k) * 100}%` }} /></div>
+          {[0, 1, 2].map((k) => (
+            <div key={k} className={`en-seg ${seg(k) >= 1 ? 'full' : ''} ${en >= 150 ? 'super' : ''}`}><div style={{ width: `${seg(k) * 100}%` }} /></div>
           ))}
         </div>
       </div>
@@ -188,7 +202,7 @@ function TouchPad({ game, prof, energy }) {
     onPointerCancel: () => inp()?.up(k),
     onPointerLeave: () => inp()?.up(k),
   })
-  const ready = energy >= 50
+  const ready = energy >= 50 // EX ready (specials themselves recharge on a cooldown)
   return (
     <div className="touch" onContextMenu={(e) => e.preventDefault()}>
       <div className="pad">
@@ -206,4 +220,15 @@ function TouchPad({ game, prof, energy }) {
       </div>
     </div>
   )
+}
+
+function Volumes() {
+  const [v, setV] = useState({ ...volumes })
+  const row = (k, label) => (
+    <label className="vol">
+      <span>{label}</span>
+      <input type="range" min="0" max="1" step="0.05" value={v[k]} onChange={(e) => { const n = Number(e.target.value); setVolume(k, n); setV({ ...v, [k]: n }) }} />
+    </label>
+  )
+  return <div className="vols">{row('master', 'Volume')}{row('music', 'Music')}{row('sfx', 'Effects')}</div>
 }

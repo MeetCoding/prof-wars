@@ -14,12 +14,24 @@ cd frontend && npm install && npm run dev   # uses VITE_API_URL, default http://
 
 ## Controls
 
-PC players get a "How to fight" card before each match (press H to see it again). Esc opens the pause menu (resume, controls, leave); practice fights really pause, online fights keep going.
-A / D move (also mid punch or kick), W, ↑ or Space jump (also mid punch or kick) (hold for a full jump onto a roof, tap for a short hop), S crouch (dodges punches; on a roof, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
+PC players get a "How to fight" card before each match (press H to see it again); Esc opens the pause menu (resume, controls, volume, leave).
+
+| Action | Keys |
+| --- | --- |
+| Move / jump | A D or ← →; W, ↑ or Space (hold for a full jump, tap for a hop). Works mid punch or kick |
+| Light / heavy punch | tap J / hold J |
+| Light / heavy kick | tap K / hold K (the heavy kick launches) |
+| Throw ("Viva") | J + K together; beats block; throw at the same time to tech |
+| Block / parry | hold L or Shift / tap it just before a hit |
+| Roll / dash | S + L / double-tap a direction (backdash away from them) |
+| Specials | U, I (recharge on their own); hold for the EX version (1 bar) |
+| Final Exam super | U + I with 3 full bars |
+
+Light, light, heavy chains into a combo (damage scales down per hit, juggles stop after 3). The 3-bar meter fills from attacking, blocking, parrying and walking forward. Under 25% health you get one Supplementary: +10% damage and half a bar. Phones get on-screen buttons in landscape (hold a button for the heavy or EX version).
 
 ## Stage
 
-The campus is endless: the stage tile (3840 px) repeats to the left and right and every layer is drawn to tile seamlessly, so the buildings cycle as you run. Fighters can overlap and pass through each other; an arrow at the screen edge points to an opponent who ran out of view.
+The campus is endless: the stage tile (3840 px) repeats to the left and right and every layer is drawn to tile seamlessly, so the buildings cycle as you run. Fights happen inside a sliding arena about 2300 px wide that follows the fighters, so corners still exist; fighters can overlap and pass through each other. Sound effects are synthesised in WebAudio (`src/game/audio.js`), no recordings.
 
 A low IIT Roorkee skyline in pixel art (3 px grid, lit from the upper right), drawn by `tools/stage/build_stage.py`: Mahatma Gandhi Central Library, the James Thomason Building (wings, portico, dome drum and clock lantern), the ECE tower and a Kanvinde-style Civil Engineering block, with a thick ground band (paving, kerb, lawn, soil), campus props (cycles, notice board, chai stall, bench, bins, scooter) and leaf-cluster trees. Every roof is one full jump above the ground or the step below it; only the ECE tower has steps, on alternating sides. The script writes the layers (sky, clouds, hills, far campus, trees, play, front and the parallax-1.25 foreground sprites) to `frontend/public/sprites/background/` and the platform list to `frontend/src/game/stage.json`; rerun it after editing the layout. The flag, fest banner, birds, falling leaves, drifting clouds and sun shafts are animated live in `src/game/stage.js`.
 

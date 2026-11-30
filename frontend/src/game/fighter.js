@@ -1,27 +1,26 @@
-import { FLOOR, GRAVITY, JUMP_V, WALK, CLIMB, PLATFORMS, CLIMBS, SPECIAL_COST, SPAWN, overPlatform } from './constants.js'
+import { FLOOR, GRAVITY, JUMP_V, WALK, PLATFORMS, SPAWN, overPlatform } from './constants.js'
+import { ANIMS } from './rig.js'
+import { fireSpecial, exDef, SPECIAL_ANIM, SPECIAL_FIRE_T } from './specials.js'
+import {
+  MOVES, MELEE, ATTACKS, SPECIAL_HITSTUN, SPECIAL_BLOCKSTUN, PARRY_WINDOW, PARRY_LOCK, PARRIED_STAGGER,
+  BACKDASH, FORWARD_DASH, ROLL, DOUBLE_TAP, comboScale, JUGGLE_LIMIT, BAR, METER_MAX, METER, SPECIAL_COOLDOWN, SUPER,
+} from './moves.js'
+
+export { MOVES, MELEE }
 
 const COYOTE = 0.1 // can still jump this long after walking off a ledge
 const BUFFER = 0.14 // presses this early are remembered
 const INTERP_MS = 90 // remote fighter is shown this far in the past
-import { ANIMS } from './rig.js'
-import { fireSpecial, SPECIAL_ANIM, SPECIAL_FIRE_T } from './specials.js'
 
-// basic moves. band = [low, high] fraction of attacker height measured up from its feet.
-// reach is measured from the front edge of the body (x + face * width/2), so standing inside the
-// opponent is never the best spot. push = ground pushback on hit (a slide, never a launch).
-export const MOVES = {
-  punch: { dur: 0.32, on: 0.08, off: 0.17, dmg: 6, reach: 0.32, band: [0.62, 0.92], push: 650 },
-  kick: { dur: 0.48, on: 0.14, off: 0.28, dmg: 9, reach: 0.42, band: [0.28, 0.62], push: 950 },
-  airkick: { dur: 0.4, on: 0.08, off: 0.3, dmg: 8, reach: 0.4, band: [0.15, 0.62], push: 800 },
-}
-export const MELEE = new Set(Object.keys(MOVES))
-const MELEE_ACTS = MELEE
 // specials that need room to travel: up close the caster hops back during the wind-up
 export const RANGED = new Set(['proj', 'double', 'spread', 'wave', 'ripple', 'lob', 'boomerang', 'ground', 'beam'])
 
-const LOCKED = new Set(['punch', 'kick', 'airkick', 'special', 'hit', 'ko', 'victory'])
-// punches and kicks don't root you: you can walk and jump while they play out
-const ROOTED = new Set(['special', 'hit', 'ko', 'victory'])
+const BUFFERED = ['punch', 'kick', 'hpunch', 'hkick', 'throw', 's1', 's2', 'ex1', 'ex2', 'super']
+const DASHES = new Set(['backdash', 'fdash', 'roll'])
+// acts that own the fighter until they end (no walking, no new moves)
+const ROOTED = new Set(['special', 'super', 'hit', 'ko', 'victory', 'parried', 'throw', ...DASHES])
+// acts the walk/idle/jump state machine must not overwrite
+const LOCKED = new Set([...ROOTED, ...MELEE])
 
 export class Fighter {
   constructor(side, prof, ctrl) {
@@ -29,11 +28,12 @@ export class Fighter {
     this.prof = prof
     this.ctrl = ctrl // 'local' | 'bot' | 'remote'
     this.energy = 0
+    this.arena = null // the sliding arena { c, half } shared by the game, or null (Tug of War)
     this.reset(SPAWN[side], side === 0 ? 1 : -1)
   }
 
   get H() { return this.prof.height }
-  // half-width of the body (push box and hurt box), measured from the idle frames of the sprite sheets
+  // half-width of the body (hurt box), measured from the idle frames of the sprite sheets
   get width() {
     const b = this.prof.build
     return this.H * (b === 'bulky' ? 0.24 : b === 'round' ? 0.23 : b === 'slim' || b === 'skinny' ? 0.19 : 0.21)
@@ -43,27 +43,34 @@ export class Fighter {
     const b = this.prof.build
     return (this.H / 339) * (b === 'bulky' ? 1.3 : b === 'round' ? 1.15 : b === 'tall' ? 1.05 : b === 'slim' ? 0.9 : b === 'skinny' ? 0.85 : 1)
   }
-  atWall() { return false } // the campus is endless: no walls
+  // pinned against a wall of the sliding arena on side dir (-1 left, 1 right)?
+  atWall(dir) {
+    const a = this.arena
+    if (!a) return false
+    return dir < 0 ? this.x <= a.c - a.half + 4 : this.x >= a.c + a.half - 4
+  }
 
   reset(x, face) {
     Object.assign(this, {
       x, y: FLOOR, vx: 0, vy: 0, kbv: 0, face, onGround: true, dropT: 0,
       act: 'idle', actT: 0, animT: 0, crouch: false, block: false,
-      stunT: 0, slowT: 0, shieldT: 0, flash: 0, hitDone: false, special: null, fired: false,
-      wig: true, frozen: false, dashT: 0, hopT: 0, launched: false, koBounce: 0, spIdx: -1, climbing: false, jumping: false, jumpBuf: 0, atkBuf: null, coyote: 0, px: x, py: FLOOR,
+      stunT: 0, slowT: 0, shieldT: 0, flash: 0, hitDone: false, special: null, fired: false, ex: false,
+      wig: true, frozen: false, dashT: 0, hopT: 0, launched: false, koBounce: 0, spIdx: -1, climbing: false, jumping: false,
+      jumpBuf: 0, atkBuf: null, coyote: 0, px: x, py: FLOOR,
+      hitT: 0, blockStunT: 0, parryT: 0, parryLock: 0, invulnT: 0, armorT: 0, spCool: [0, 0],
+      combo: 0, juggle: 0, lastTap: null, clock: 0, supp: false, suppUsed: false,
     })
   }
 
   get anim() {
     if (this.act === 'special') return this.special?.dash && this.dashT > 0 ? 'dash' : SPECIAL_ANIM[this.special?.type] || 'throw'
     if (this.stunT > 0 && this.act !== 'ko' && this.act !== 'hit') return 'stun'
-    if (this.climbing) return 'climb'
     return this.act
   }
 
   hurtbox() {
     const H = this.H
-    const h = this.act === 'ko' ? H * 0.2 : this.crouch ? H * 0.6 : H * 0.97
+    const h = this.act === 'ko' ? H * 0.2 : this.crouch || this.act === 'roll' ? H * 0.6 : H * 0.97
     const w = this.width
     return { x0: this.x - w, x1: this.x + w, y0: this.y - h, y1: this.y }
   }
@@ -72,14 +79,18 @@ export class Fighter {
     if (this.act !== a) { this.act = a; this.actT = 0; this.animT = 0; this.hitDone = false }
   }
 
-  startAttack(name) {
+  startAttack(name, game) {
     this.setAct(name)
     this.hitDone = false
+    this.crouch = false
+    this.block = false
+    game?.sfx?.(name === 'hpunch' || name === 'hkick' ? 'whooshH' : 'whoosh', this)
   }
 
   update(dt, inp, game) {
     const opp = game.opponentOf(this)
     this.px = this.x; this.py = this.y // previous step, for render interpolation
+    this.clock += dt
     this.animT += dt
     this.actT += dt
     this.flash = Math.max(0, this.flash - dt)
@@ -87,83 +98,93 @@ export class Fighter {
     this.slowT = Math.max(0, this.slowT - dt)
     this.shieldT = Math.max(0, this.shieldT - dt)
     this.dropT = Math.max(0, this.dropT - dt)
+    this.parryT = Math.max(0, this.parryT - dt)
+    this.parryLock = Math.max(0, this.parryLock - dt)
+    this.invulnT = Math.max(0, this.invulnT - dt)
+    this.armorT = Math.max(0, this.armorT - dt)
+    this.blockStunT = Math.max(0, this.blockStunT - dt)
+    this.spCool = this.spCool.map((c) => Math.max(0, c - dt))
     this.coyote = this.onGround ? COYOTE : Math.max(0, (this.coyote || 0) - dt)
-    if (game.fighting) this.energy = Math.min(100, this.energy + dt * 3.5)
 
     // ---- input buffering: presses made a moment too early still count
     const pr = inp.pressed || {}
     if (pr.jump) this.jumpBuf = BUFFER
     else this.jumpBuf = Math.max(0, (this.jumpBuf || 0) - dt)
-    for (const k of ['punch', 'kick', 's1', 's2']) if (pr[k]) this.atkBuf = { k, t: BUFFER + 0.05 }
+    for (const k of BUFFERED) if (pr[k]) this.atkBuf = { k, t: BUFFER + 0.05 }
     if (this.atkBuf) { this.atkBuf.t -= dt; if (this.atkBuf.t <= 0) this.atkBuf = null }
 
-    if (this.act === 'hit' && this.actT >= 0.3) this.setAct('idle')
-    if (this.act === 'punch' || this.act === 'kick' || this.act === 'airkick') {
+    // ---- acts that end on a timer
+    if (this.act === 'hit' && this.actT >= this.hitT && (this.onGround || !this.launched)) this.setAct('idle')
+    if (this.act === 'parried' && this.actT >= PARRIED_STAGGER) this.setAct('idle')
+    if (DASHES.has(this.act)) {
+      const d = this.act === 'roll' ? ROLL : this.act === 'backdash' ? BACKDASH : FORWARD_DASH
+      if (this.actT >= d.dur) this.setAct(this.onGround ? 'idle' : 'jump')
+    }
+    if (ATTACKS.has(this.act)) {
       const m = MOVES[this.act]
-      if (!this.hitDone && this.actT >= m.on && this.actT <= m.off) this.meleeCheck(m, this.act, opp, game)
-      // chain: a buffered attack cancels the recovery frames (punch, punch, kick...)
-      const cancel = this.atkBuf && this.actT >= m.off + 0.03
+      if (!this.hitDone && this.actT >= m.on && this.actT <= m.off) {
+        if (this.act === 'throw') this.throwCheck(m, opp, game)
+        else this.meleeCheck(m, this.act, opp, game)
+      }
+      // cancels: a light cancels into anything once it hits (or after its active frames);
+      // a heavy only into a special, EX or super, and only on hit (light, light, heavy target combos)
+      const b = this.atkBuf
+      const special = b && ['s1', 's2', 'ex1', 'ex2', 'super'].includes(b.k)
+      const cancel = b && this.act !== 'throw' && (m.light ? this.actT >= (this.hitDone ? m.on + 0.02 : m.off + 0.03) : this.hitDone && special && this.actT >= m.off)
       if (this.actT >= m.dur || cancel) this.setAct(this.onGround ? 'idle' : 'jump')
     }
     if (this.act === 'special') this.updateSpecial(dt, opp, game)
+    if (this.act === 'super') this.updateSuper(dt, opp, game)
 
     let move = 0
-    const attacking = MELEE_ACTS.has(this.act)
-    // free: can start actions. mobile: can move and jump (also mid punch / kick)
-    const mobile = !ROOTED.has(this.act) && this.stunT <= 0 && !this.frozen && game.fighting
+    const attacking = MELEE.has(this.act)
+    // mobile: can walk and jump (also mid punch / kick). free: can also start new actions
+    const mobile = !ROOTED.has(this.act) && this.stunT <= 0 && this.blockStunT <= 0 && !this.frozen && game.fighting
     const free = mobile && !attacking
 
     if (mobile) {
       const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0)
-      this.block = !attacking && !!inp.block && this.onGround && !this.climbing
+      this.block = !attacking && !!inp.block && this.onGround
       this.crouch = !attacking && !!inp.down && this.onGround && !this.block
       move = dir * WALK * this.prof.speed * (this.slowT > 0 ? 0.5 : 1) * (attacking ? 0.85 : 1)
       if (this.block || this.crouch) move = 0
+      // walking at the opponent builds meter
+      if (opp && move && Math.sign(move) === Math.sign(opp.x - this.x)) this.gain(METER.forwardPerSec * dt)
 
-      // ---- climbing (W / up): only on columns, pipes, the dome ribs and the tower ladder
-      const zone = this.climbZone()
-      if (zone && inp.up && !this.block && !this.climbing) { this.climbing = true; this.onGround = false; this.crouch = false; this.jumping = false }
-      if (this.climbing) {
-        if (!zone) this.topOut()
-        else if (dir && !inp.up && !inp.down) { this.climbing = false; this.vy = 0 }
-        else {
-          this.vy = inp.up ? -CLIMB : inp.down ? CLIMB : 0
-          move *= 0.35
-          this.crouch = false
-          // hug narrow pipes and ladders
-          if (zone.x1 - zone.x0 < 120) this.x += ((zone.x0 + zone.x1) / 2 - this.x) * Math.min(1, dt * 10)
-        }
-      }
-
-      // ---- jumping (Space): coyote time, jump buffer, jump off a climb
-      if (this.jumpBuf > 0 && !this.block) {
-        if (this.climbing) {
-          this.climbing = false; this.vy = -JUMP_V * 0.8; this.jumping = true; this.jumpBuf = 0
-        } else if (this.onGround || this.coyote > 0) {
-          if (inp.down && this.onGround && this.y < FLOOR - 1) { this.dropT = 0.25; this.onGround = false; this.vy = 120 }
-          else { this.vy = -JUMP_V; this.jumping = true }
-          this.onGround = false; this.coyote = 0; this.jumpBuf = 0; this.crouch = false
-        }
+      // ---- jumping (Space): coyote time, jump buffer, short hop
+      if (this.jumpBuf > 0 && !this.block && (this.onGround || this.coyote > 0)) {
+        if (inp.down && this.onGround && this.y < FLOOR - 1 && !attacking) { this.dropT = 0.25; this.vy = 120 }
+        else { this.vy = -JUMP_V; this.jumping = true }
+        this.onGround = false; this.coyote = 0; this.jumpBuf = 0; this.crouch = false
       }
       if (pr.down && this.onGround && this.y < FLOOR - 1 && !inp.block && !attacking) { this.dropT = 0.25; this.onGround = false; this.vy = 120 }
 
-      const b = free ? this.atkBuf : null
-      if (b && (b.k === 's1' || b.k === 's2')) {
-        this.atkBuf = null
-        const i = b.k === 's1' ? 0 : 1
-        if (this.energy >= SPECIAL_COST) this.startSpecial(i, game)
-        else game.notEnough?.(this)
-      } else if (b && b.k === 'punch') { this.atkBuf = null; this.startAttack('punch'); this.crouch = false; this.climbing = false }
-      else if (b && b.k === 'kick') { this.atkBuf = null; this.startAttack(this.onGround ? 'kick' : 'airkick'); this.crouch = false; this.climbing = false }
+      if (free) {
+        // ---- defence: block pressed = parry window (S + block = roll); double-tap = dash
+        if (pr.parry && this.onGround) {
+          if (inp.down) this.startDash('roll', game)
+          else if (this.parryLock <= 0) { this.parryT = PARRY_WINDOW; this.parryLock = PARRY_WINDOW + PARRY_LOCK }
+        }
+        if (pr.backdash && this.onGround) this.startDash('backdash', game) // the bot asks for it directly
+        const tap = pr.tapLeft ? -1 : pr.tapRight ? 1 : 0
+        if (tap) {
+          if (this.lastTap && this.lastTap.dir === tap && this.clock - this.lastTap.t < DOUBLE_TAP && this.onGround) {
+            this.startDash(opp && Math.sign(opp.x - this.x) === tap ? 'fdash' : 'backdash', game, tap)
+            this.lastTap = null
+          } else this.lastTap = { dir: tap, t: this.clock }
+        }
+      }
+      if (free && !DASHES.has(this.act)) this.useBuffer(game)
+
       if (!LOCKED.has(this.act)) {
-        const a = this.climbing || !this.onGround ? 'jump' : this.block ? 'block' : this.crouch ? 'crouch' : move ? 'walk' : 'idle'
+        const a = !this.onGround ? 'jump' : this.block ? 'block' : this.crouch ? 'crouch' : move ? 'walk' : 'idle'
         if (a !== this.act) this.setAct(a)
       }
-      if (!attacking && (this.onGround || this.climbing) && opp && Math.abs(opp.x - this.x) > 8) this.face = opp.x > this.x ? 1 : -1
+      if (!attacking && this.onGround && opp && Math.abs(opp.x - this.x) > 8) this.face = opp.x > this.x ? 1 : -1
     } else {
-      if (this.act !== 'block') this.block = false
-      if (this.stunT > 0 || this.act === 'hit') { this.crouch = false; this.climbing = false }
-      if (!game.fighting) this.climbing = false
+      if (this.blockStunT > 0) { this.block = true; if (this.act !== 'block' && !ROOTED.has(this.act)) this.setAct('block') }
+      else if (this.act !== 'block') this.block = false
+      if (this.stunT > 0 || this.act === 'hit') this.crouch = false
     }
     // short hop: let go of Space early for a lower jump
     if (this.jumping && !inp.jump && this.vy < -JUMP_V * 0.42) this.vy = -JUMP_V * 0.42
@@ -175,6 +196,10 @@ export class Fighter {
     // ---- physics
     if (this.act === 'special' && this.dashT > 0) {
       this.vx = this.face * (this.special.dashSpeed || 1100)
+    } else if (DASHES.has(this.act)) {
+      const d = this.act === 'roll' ? ROLL : this.act === 'backdash' ? BACKDASH : FORWARD_DASH
+      const k = Math.max(0, 1 - this.actT / d.dur)
+      this.vx = this.dashDir * d.speed * (this.act === 'roll' ? 1 : 0.35 + 0.65 * k)
     } else if (this.onGround) {
       // quick but not instant: ~0.09 s to full speed, ~0.06 s to stop
       const acc = ((move !== 0 && Math.sign(move) === Math.sign(this.vx || move) ? 5200 : 8000) / Math.sqrt(this.mass)) * dt
@@ -190,10 +215,7 @@ export class Fighter {
     if (Math.abs(this.kbv) < 5) this.kbv = 0
     const prevY = this.y
     this.x += (this.vx + this.kbv) * dt
-    if (this.climbing) {
-      this.y += this.vy * dt
-      if (this.y >= FLOOR) { this.y = FLOOR; this.vy = 0; this.onGround = true; this.climbing = false }
-    } else if (!this.onGround) {
+    if (!this.onGround) {
       // rise as before, hang at the apex, fall faster: snappy, readable jumps
       const g = Math.abs(this.vy) < 220 ? GRAVITY * 0.55 : this.vy > 0 ? GRAVITY * 1.32 : GRAVITY
       this.vy = Math.min(this.vy + g * dt, 2600)
@@ -205,21 +227,38 @@ export class Fighter {
       if (!p) { this.onGround = false; this.vy = 0 }
     }
     this.y = Math.max(this.H + 20, this.y)
+    if (this.onGround && this.act !== 'hit') this.juggle = 0
   }
 
-  climbZone() {
-    const hands = this.H * 0.55
-    return CLIMBS.find((z) => this.x >= z.x0 - 30 && this.x <= z.x1 + 30 && this.y >= z.y0 - hands && this.y <= z.y1 + 60)
+  gain(n) { this.energy = Math.min(METER_MAX, this.energy + n) }
+
+  // spend the buffered press: super, EX, special, throw, normals
+  useBuffer(game) {
+    const b = this.atkBuf
+    if (!b) return
+    this.atkBuf = null
+    const k = b.k
+    if (k === 'super') {
+      if (this.energy >= METER_MAX && this.onGround) this.startSuper(game)
+      else game.notEnough?.(this, 'super')
+    } else if (k === 'ex1' || k === 'ex2' || k === 's1' || k === 's2') {
+      const i = k.endsWith('1') ? 0 : 1
+      const ex = k.startsWith('ex') && this.energy >= BAR
+      if (ex || this.spCool[i] <= 0) this.startSpecial(i, game, ex)
+      else game.notEnough?.(this, 'cooldown')
+    } else if (k === 'throw') {
+      if (this.onGround) this.startAttack('throw', game)
+    } else if (k === 'punch' || k === 'hpunch') this.startAttack(k, game)
+    else if (k === 'kick' || k === 'hkick') this.startAttack(this.onGround ? k : 'airkick', game)
   }
 
-  // reached the top of a climb: pull up onto the ledge above if there is one
-  topOut() {
-    this.climbing = false
-    const p = PLATFORMS.filter((p) => overPlatform(p, this.x, 40) && p.y <= this.y + 4 && p.y >= this.y - 170)
-      .sort((a, b) => b.y - a.y)[0]
-    if (p) {
-      this.y = p.y; this.vy = 0; this.onGround = true
-    } else this.vy = -560
+  startDash(kind, game, tapDir = 0) {
+    this.setAct(kind)
+    this.dashDir = kind === 'roll' ? this.face : kind === 'backdash' ? -this.face : tapDir || this.face
+    if (kind === 'roll') this.invulnT = ROLL.invuln
+    if (kind === 'backdash') this.invulnT = BACKDASH.invuln
+    this.block = false; this.crouch = false
+    game?.sfx?.('dash', this)
   }
 
   land(prevY) {
@@ -241,6 +280,16 @@ export class Fighter {
     }
   }
 
+  // combo bookkeeping on the attacker: is the opponent still reeling from our last hit?
+  comboStep(opp) {
+    const airborne = opp.y < FLOOR - 20 && !opp.onGround
+    const reeling = opp.act === 'hit' || (airborne && opp.act !== 'jump')
+    this.combo = reeling ? this.combo + 1 : 1
+    if (!reeling) this.juggle = 0
+    if (airborne && reeling) this.juggle++
+    return { airborne, reeling }
+  }
+
   meleeCheck(m, name, opp, game) {
     if (!opp || this.ctrl === 'remote') return
     const H = this.H
@@ -250,27 +299,80 @@ export class Fighter {
     const box = { x0, x1: x0 + reach, y0: this.y - m.band[1] * H, y1: this.y - m.band[0] * H }
     if (game.boxHits(box, opp)) {
       this.hitDone = true
-      game.reportHit(this, opp, m.dmg * this.prof.power, name, false, { kb: m.push * this.face })
+      const { reeling } = this.comboStep(opp)
+      if (reeling && this.juggle > JUGGLE_LIMIT) { this.combo = 1; return } // juggle limit: they fall out
+      const dmg = m.dmg * this.prof.power * comboScale(this.combo) * (this.supp ? 1.1 : 1)
+      game.reportHit(this, opp, dmg, name, false, { kb: m.push * this.face, hitstun: m.hitstun, launch: m.launch || 0 })
+      if (this.combo >= 2) game.comboPopup?.(this, this.combo)
     }
   }
 
-  startSpecial(i, game) {
-    const def = this.prof.specials[i]
-    this.energy -= SPECIAL_COST
+  // throws beat blocking, lose to any hit, can't grab someone in the air or reeling;
+  // two throws at once = a tech, both bounce apart
+  throwCheck(m, opp, game) {
+    if (!opp || this.ctrl === 'remote' || !opp.onGround || opp.invulnT > 0 || ['hit', 'ko', 'parried'].includes(opp.act)) return
+    const reach = m.reach * this.H
+    const front = this.x + this.face * this.width * 0.5
+    const x0 = this.face > 0 ? front - this.width : front - reach
+    const box = { x0, x1: x0 + reach + this.width, y0: this.y - this.H * 0.9, y1: this.y - this.H * 0.2 }
+    if (!game.boxHits(box, opp)) return
+    this.hitDone = true
+    if (opp.act === 'throw' && opp.actT <= MOVES.throw.off + 0.05) {
+      this.kbv = -this.face * 700
+      if (opp.ctrl !== 'remote') { opp.kbv = this.face * 700; opp.setAct('idle') }
+      this.setAct('idle')
+      game.tech?.(this, opp)
+      return
+    }
+    this.combo = 1
+    game.reportHit(this, opp, m.dmg * this.prof.power * (this.supp ? 1.1 : 1), 'throw', false,
+      { kb: m.push * this.face, hitstun: m.hitstun, launch: m.launch, unblockable: 1 })
+  }
+
+  startSpecial(i, game, ex = false) {
+    const base = this.prof.specials[i]
+    const def = ex ? exDef(base) : base
+    if (ex) { this.energy -= BAR; this.armorT = 0.35 }
     this.special = def
+    this.ex = ex
     this.spIdx = i
     this.fired = false
     this.dashT = 0
     this.block = false
     this.crouch = false
-    this.climbing = false
     this.setAct('special')
+    const anim = ANIMS[SPECIAL_ANIM[def.type]] || ANIMS.throw
+    this.spCool[i] = SPECIAL_COOLDOWN + Math.max(def.dur ?? anim.dur, anim.dur)
     this.hopBack(def, game)
-    game.onSpecialStart?.(this, i)
+    game.onSpecialStart?.(this, i, ex)
+  }
+
+  startSuper(game) {
+    this.energy = 0
+    this.fired = false
+    this.special = this.prof.specials[0]
+    this.spIdx = 0
+    this.block = false; this.crouch = false
+    this.setAct('super')
+    this.invulnT = SUPER.freeze + 0.1
+    game.superStart?.(this)
+  }
+
+  updateSuper(dt, opp, game) {
+    if (!this.fired && this.actT >= SUPER.fireT) {
+      this.fired = true
+      if (opp && this.ctrl !== 'remote' && Math.abs(opp.x - this.x) < SUPER.range && Math.abs(opp.y - this.y) < 320 && opp.invulnT <= 0) {
+        this.face = opp.x > this.x ? 1 : -1
+        game.reportHit(this, opp, SUPER.dmg * this.prof.power * (this.supp ? 1.1 : 1), 'super', true,
+          { kb: SUPER.push * this.face, launch: SUPER.launch, hitstun: SUPER.hitstun })
+      }
+      game.superBlast?.(this, opp)
+    }
+    if (this.actT >= SUPER.dur) this.setAct(this.onGround ? 'idle' : 'jump')
   }
 
   // ranged special fired up close: hop back during the wind-up so it has room to fly.
-  // back to the wall? shove the opponent out instead (only if we simulate them).
+  // back to a wall? shove the opponent out instead (only if we simulate them).
   hopBack(def, game) {
     const opp = game.opponentOf(this)
     if (!opp || !RANGED.has(def.type) || opp.act === 'ko') return
@@ -284,7 +386,7 @@ export class Fighter {
       if (this.onGround) { this.vy = -520; this.onGround = false; this.jumping = false }
       this.hopT = 0.3
     } else if (opp.ctrl !== 'remote') {
-      opp.kbv = -away * (need - gap + 40) * 7 // slides about (need - gap) at 7/s friction
+      opp.kbv = -away * (need - gap + 40) * 7
     }
   }
 
@@ -323,35 +425,42 @@ export class Fighter {
   // reactions applied on the victim's own simulation
   takeHit(ev, attacker) {
     const fx = ev.fx || {}
+    if (ev.parried) return // the defender parried: no stun, no push (the game handles the rest)
     this.flash = 0.08
+    const data = MOVES[ev.move]
     if (ev.blocked) {
       if (fx.kb) this.kbv += fx.kb * 1.33 // referee already scaled kb to 0.3: the victim slides 40%
+      this.blockStunT = Math.max(this.blockStunT, (data?.blockstun ?? SPECIAL_BLOCKSTUN) / 60)
       return
     }
     if (this.act === 'ko') return
+    // EX armour soaks one hit's stun (the damage still lands)
+    if (this.armorT > 0 && ev.move !== 'throw') { this.armorT = 0; return }
     if (fx.kb) {
       this.kbv += fx.kb / Math.pow(this.mass, 0.7)
-      // heavy special knockback launches; punches and kicks only ever slide
-      if (ev.special && Math.abs(fx.kb) >= 480) {
-        this.vy = -Math.min(1000, 380 + Math.abs(fx.kb) * 0.6) / Math.sqrt(this.mass)
-        this.onGround = false; this.launched = true; this.jumping = false
-      }
+      // heavy special knockback launches
+      if (ev.special && Math.abs(fx.kb) >= 480 && !fx.launch) fx.launch = Math.min(1000, 380 + Math.abs(fx.kb) * 0.6)
+    }
+    if (fx.launch) {
+      this.vy = -fx.launch / Math.sqrt(this.mass)
+      this.onGround = false; this.launched = true; this.jumping = false
     }
     if (fx.pull && attacker) {
       const dir = attacker.x > this.x ? 1 : -1
       this.kbv += dir * Math.min(900, Math.abs(attacker.x - this.x) * 2.2)
     }
-    this.climbing = false
     if (fx.stun) this.stunT = Math.max(this.stunT, fx.stun)
     if (fx.slow) this.slowT = Math.max(this.slowT, fx.slow)
     if (ev.move === 'drain') return
     if (this.act !== 'special' || this.special?.type !== 'dash') {
       this.setAct('hit')
+      this.hitT = (fx.hitstun ?? data?.hitstun ?? SPECIAL_HITSTUN) / 60
       this.special = null
       this.dashT = 0
     }
     this.block = false
     this.crouch = false
+    this.parryT = 0
   }
 
   // round lost: fly back and bounce once
@@ -362,7 +471,6 @@ export class Fighter {
     this.vy = -700 / Math.sqrt(this.mass)
     this.onGround = false
     this.koBounce = 1
-    this.climbing = false
   }
 
   // network snapshot of this fighter
@@ -371,20 +479,24 @@ export class Fighter {
       t: 'st', x: Math.round(this.x), y: Math.round(this.y), vx: Math.round(this.vx + this.kbv), vy: Math.round(this.vy),
       f: this.face, a: this.act, at: +this.actT.toFixed(3), an: this.anim, c: this.crouch ? 1 : 0,
       bl: this.block ? 1 : 0, sh: this.shieldT > 0 ? 1 : 0, w: this.wig ? 1 : 0, s: this.stunT > 0 ? 1 : 0,
-      sp: this.act === 'special' ? this.spIdx : -1, d: this.dashT > 0 ? 1 : 0, e: Math.round(this.energy), cl: this.climbing ? 1 : 0,
+      sp: this.act === 'special' || this.act === 'super' ? this.spIdx : -1, d: this.dashT > 0 ? 1 : 0, e: Math.round(this.energy),
+      pa: this.parryT > 0 ? 1 : 0, iv: this.invulnT > 0 ? 1 : 0, ex: this.ex ? 1 : 0,
     }
   }
 
   // remote puppet: snapshots go into a short buffer and are replayed ~90 ms behind real time,
   // interpolating between them (smooth even when packets arrive unevenly)
-  applySnapshot(s) {
+  applySnapshot(s, game) {
     const now = performance.now()
     this.snaps = this.snaps || []
     this.snaps.push({ t: now, x: s.x, y: s.y, vx: s.vx, vy: s.vy })
     if (this.snaps.length > 30) this.snaps.shift()
     if (this.x === undefined || Math.abs(this.x - s.x) > 600) { this.x = s.x; this.y = s.y; this.snaps = [this.snaps.at(-1)] }
     this.face = s.f
-    if (s.a !== this.act) { this.act = s.a; this.animT = s.at }
+    if (s.a !== this.act) {
+      if (MELEE.has(s.a)) game?.sfx?.(s.a === 'hpunch' || s.a === 'hkick' ? 'whooshH' : 'whoosh', this)
+      this.act = s.a; this.animT = s.at
+    }
     this.actT = s.at
     this.netAnim = s.an
     this.crouch = !!s.c; this.block = !!s.bl; this.shieldT = s.sh ? 0.2 : 0
@@ -392,9 +504,11 @@ export class Fighter {
     this.special = s.sp >= 0 ? this.prof.specials[s.sp] : null
     this.spIdx = s.sp
     this.dashT = s.d ? 0.1 : 0
-    this.climbing = !!s.cl
     this.energy = s.e
-    this.onGround = s.y >= FLOOR - 1 || !!s.cl || PLATFORMS.some((p) => Math.abs(p.y - s.y) < 2)
+    this.parryT = s.pa ? 0.05 : 0
+    this.invulnT = s.iv ? 0.05 : 0
+    this.ex = !!s.ex
+    this.onGround = s.y >= FLOOR - 1 || PLATFORMS.some((p) => Math.abs(p.y - s.y) < 2)
   }
 
   updatePuppet(dt) {

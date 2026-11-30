@@ -1,6 +1,6 @@
 // Referees own HP, rounds and the timer. LocalReferee mirrors the server's rules for practice
 // fights; NetReferee forwards everything to the FastAPI server.
-const ROUND_TIME = 60, TO_WIN = 2, MAX_HIT = 25
+const ROUND_TIME = 60, TO_WIN = 2, MAX_HIT = 40
 
 export class LocalReferee {
   constructor(emit) {
@@ -13,6 +13,7 @@ export class LocalReferee {
     this.timers = []
     this.block = [false, false]
     this.shield = [false, false]
+    this.parry = [false, false]
     this.clock = 0
   }
   later(sec, fn) { this.timers.push({ at: this.clock + sec, fn }) }
@@ -27,7 +28,7 @@ export class LocalReferee {
   }
   update(dt, fighters) {
     this.clock += dt
-    fighters.forEach((f, i) => { this.block[i] = f.block; this.shield[i] = f.shieldT > 0 })
+    fighters.forEach((f, i) => { this.block[i] = f.block; this.shield[i] = f.shieldT > 0; this.parry[i] = f.parryT > 0 })
     const due = this.timers.filter((t) => t.at <= this.clock)
     this.timers = this.timers.filter((t) => t.at > this.clock)
     due.forEach((t) => t.fn())
@@ -41,24 +42,26 @@ export class LocalReferee {
   hit({ from, target, dmg, move, special, fx, proj }) {
     if (!this.active) return
     dmg = Math.max(0, Math.min(dmg, MAX_HIT))
-    let blocked = false
-    if (this.shield[target]) { dmg = 0; blocked = true }
-    else if (this.block[target] && target !== from) {
+    let blocked = false, parried = false
+    const unblockable = !!fx.unblockable
+    if (this.shield[target] && !unblockable) { dmg = 0; blocked = true }
+    else if (this.parry[target] && target !== from && !unblockable) { dmg = 0; blocked = true; parried = true; fx = {} }
+    else if (this.block[target] && target !== from && !unblockable) {
       dmg *= special ? 0.5 : 0.2
       blocked = true
       fx = fx.kb ? { kb: fx.kb * 0.3 } : {}
     }
-    this.applyDmg(target, dmg, from, move, fx, proj, blocked)
+    this.applyDmg(target, dmg, from, move, fx, proj, blocked, parried)
     if (!blocked && fx.drain > 0) {
       const per = Math.min(fx.drain, 15) / 6
       const round = this.round
       for (let k = 1; k <= 6; k++) this.later(k * 0.5, () => { if (this.active && this.round === round) this.applyDmg(target, per, from, 'drain', {}, null, false) })
     }
   }
-  applyDmg(target, dmg, from, move, fx, proj, blocked) {
+  applyDmg(target, dmg, from, move, fx, proj, blocked, parried = false) {
     if (!this.active) return
     this.hp[target] = Math.max(0, Math.round((this.hp[target] - dmg) * 10) / 10)
-    this.emit({ t: 'dmg', target, from, hp: [...this.hp], amount: dmg, blocked, move, fx, proj })
+    this.emit({ t: 'dmg', target, from, hp: [...this.hp], amount: dmg, blocked, parried, move, fx, proj })
     if (this.hp[target] <= 0) this.endRound(1 - target, 'ko')
   }
   endRound(winner, reason) {

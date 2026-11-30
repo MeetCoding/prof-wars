@@ -11,6 +11,20 @@ export const SPECIAL_FIRE_T = {
 
 let seq = 0
 
+// EX version of a special (1 bar): harder, faster, longer
+export function exDef(def) {
+  return {
+    ...def, ex: true, name: `${def.name} EX`,
+    dmg: def.dmg * 1.3,
+    speed: def.speed ? def.speed * 1.25 : def.speed,
+    range: def.range ? def.range * 1.2 : def.range,
+    radius: def.radius ? def.radius * 1.2 : def.radius,
+    stun: def.stun ? def.stun * 1.3 : def.stun,
+    slow: def.slow ? def.slow * 1.3 : def.slow,
+    kb: def.kb ? def.kb * 1.2 : def.kb,
+  }
+}
+
 // Fire a special. If `remote` is given, this is a visual replay of the opponent's special.
 export function fireSpecial(game, f, def, idx, remote = null) {
   const sim = !remote
@@ -115,6 +129,7 @@ export function fireSpecial(game, f, def, idx, remote = null) {
       break
   }
   for (const e of ents) game.addEntity(e)
+  game.sfx?.(def.ex ? 'specialEx' : 'special', f)
   if (sim) game.relaySpecial(f, idx, ents.map((e) => e.id))
 }
 

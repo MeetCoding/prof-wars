@@ -36,7 +36,9 @@ export class SkinSprite {
   update(f, anim, time, dt = 0, shudder = 0) {
     const anims = this.skin.sheet.animations
     const pres = this.pres.update(f, dt)
-    let name = { airkick: 'kick', stun: 'hit', dash: 'walk', climb: 'jump' }[anim] ?? anim
+    let name = { airkick: 'kick', stun: 'hit', dash: 'walk', climb: 'jump', hpunch: 'punch', hkick: 'kick', throw: 'punch', backdash: 'jump', fdash: 'walk', roll: 'crouch', parried: 'hit' }[anim] ?? anim
+    // heavies play the light frames slower, with the wind-up held (until the 12-frame sets land)
+    if (anim === 'hpunch' || anim === 'hkick') time *= 0.55
     let fps = FPS[name] || 12
     let loop = LOOP.has(name)
     let fixed = null
@@ -44,7 +46,7 @@ export class SkinSprite {
       const o = pres.frameFor(f, name, anims)
       if (o) { name = o[0]; fixed = o[1] }
     }
-    if (f.act === 'special' && f.spIdx >= 0 && this.sp[f.spIdx]) {
+    if ((f.act === 'special' || f.act === 'super') && f.spIdx >= 0 && this.sp[f.spIdx]) {
       name = this.sp[f.spIdx]
       fps = 12
       loop = false
