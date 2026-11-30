@@ -232,6 +232,17 @@ export function setIntensity(x) { targetInt = Math.max(0, Math.min(1, x)) }
 
 // a crowd swell: filtered noise "roar" with a few whoops on top. amount 0..1
 let crowdUntil = 0
+// a crowd gasp (parries): a short intake of breath, filtered noise sweeping up and cut off
+export function gasp() {
+  ctx = audioContext(); out = musicOut()
+  if (!ctx || !out) return
+  const t = ctx.currentTime
+  const n = ctx.createBufferSource(), g = ctx.createGain(), bp = ctx.createBiquadFilter()
+  n.buffer = noise(); bp.type = 'bandpass'; bp.Q.value = 1.4
+  bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(1800, t + 0.35)
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42)
+  n.connect(bp).connect(g).connect(out); n.start(t, Math.random() * 0.5); n.stop(t + 0.5)
+}
 export function crowd(amount = 0.5) {
   ctx = audioContext(); out = musicOut()
   if (!ctx || !out) return

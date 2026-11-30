@@ -5,7 +5,7 @@ import { Fighter, MOVES, MELEE } from './fighter.js'
 import { METER, METER_MAX, SUPERS, SUPER, BAR } from './moves.js'
 import { exDef } from './specials.js'
 import { sfx, startAudio } from './audio.js'
-import { startMusic, stopMusic, setIntensity, crowd } from './music.js'
+import { startMusic, stopMusic, setIntensity, crowd, gasp } from './music.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
 import { updateEntity, drawEntity, fireSpecial } from './specials.js'
@@ -269,6 +269,7 @@ export class Game {
   comboPopup(f, n) {
     const t = this.popup(f.x + f.face * f.H * 0.5, f.y - f.H - 70, `${n} HITS`, 0xffb627)
     if (t) t.scale.set(0.75 + Math.min(0.5, n * 0.06))
+    if (n >= 4) crowd(Math.min(1, 0.3 + n * 0.1)) // the crowd cheers a long string
   }
 
   tech(a, b) {
@@ -390,6 +391,7 @@ export class Game {
         if (this.n > 2 && m.hp[m.target] <= 0 && tf.act !== 'ko') { tf.setAct('ko'); tf.knockOut(att.x); this.lastKO = tf; this.popup(tf.x, tf.y - tf.H - 40, 'OUT!', 0xff5a4e) }
         if (m.proj) this.entities = this.entities.filter((e) => { if (e.id !== m.proj) return true; dropWeaponSprite(e); return false })
         if (m.move !== 'drain' && m.parried) {
+          gasp()
           // parry: the defender takes nothing and gains meter, the attacker staggers
           if (tf.ctrl !== 'remote') tf.gain(METER.parry)
           if (att.ctrl !== 'remote') { att.setAct('parried'); att.special = null; att.dashT = 0; att.kbv = -Math.sign(tf.x - att.x) * 300 }
