@@ -575,3 +575,10 @@ kbd {
 .dept-pick label { display: flex; gap: 6px; align-items: center; }
 .dept-pick select { font: inherit; padding: 4px 6px; border: 0; background: var(--sand-light); box-shadow: inset 0 0 0 3px var(--ink); }
 .depts li.mine { box-shadow: inset 0 0 0 3px var(--brick); }
+
+.stage-pick { display: flex; gap: 9px; align-items: center; margin-top: 12px; font-size: 14px; }
+.stage-pick select { font: inherit; padding: 4px 6px; border: 0; background: var(--sand-light); box-shadow: inset 0 0 0 3px var(--ink); }
+.silence { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; width: min(420px, calc(100% - 40px)); pointer-events: none; }
+.silence i { height: 10px; background: linear-gradient(90deg, #ffd24a var(--p), rgba(46, 38, 32, 0.7) var(--p)); box-shadow: 0 0 0 2px var(--ink); }
+.silence i.full { animation: low 0.4s steps(2) infinite; }
+.silence span { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--sand-light); text-shadow: 0 2px 0 var(--ink); }

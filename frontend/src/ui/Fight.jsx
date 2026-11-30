@@ -39,7 +39,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
     // your equipped outfit, title and quote (online opponents bring theirs from the server)
     const you = match.mode === 'spectate' || match.you.look ? match.you : { ...match.you, look: loadout(match.you.prof.id) }
     const g = new Game({
-      el: host.current, mode: match.mode, side: match.side, you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug,
+      el: host.current, mode: match.mode, side: match.side, you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug, stage: match.stage,
       onEnd: (r) => onEnd(r),
     })
     game.current = g
@@ -112,6 +112,12 @@ export default function Fight({ match, net, onEnd, onQuit }) {
         <div key={hud.cutin.key} className={`cutin cutin-${hud.cutin.side}`} aria-live="polite">
           <img src={face(hud.cutin.prof)} alt="" />
           <div><small>Final Exam</small><b>{hud.cutin.name}</b></div>
+        </div>
+      )}
+      {hud?.silence && (
+        <div className="silence" aria-label="Silence meter">
+          {[0, 1].map((i) => <i key={i} className={hud.silence[i] >= 100 ? 'full' : ''} style={{ '--p': `${hud.silence[i]}%` }} />)}
+          <span>Silence meter: a special on a full meter costs a fine</span>
         </div>
       )}
       {hud?.tug && (

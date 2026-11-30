@@ -1,5 +1,6 @@
 import { Application, Container, Graphics, Text, RenderTexture, Sprite } from 'pixi.js'
-import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform } from './constants.js'
+import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform, setStage, STAGES } from './constants.js'
+import { Hazards } from './hazards.js'
 import { Fighter, MOVES, MELEE } from './fighter.js'
 import { METER, METER_MAX, SUPERS, SUPER, BAR } from './moves.js'
 import { exDef } from './specials.js'
@@ -29,6 +30,9 @@ export class Game {
     this.opts = opts
     this.side = opts.mode === 'online' ? opts.side : 0
     this.spectate = opts.mode === 'spectate' // watching someone else's online fight: both fighters are puppets
+    // the stage: picked in the lobby (offline) or by the server (online); hazards are offline only
+    this.stageDef = setStage(opts.stage || 'campus')
+    this.hazards = this.stageDef.twist && ['bot', 'local'].includes(opts.mode) && !opts.tutorial && !opts.training ? new Hazards(this, this.stageDef.twist) : null
     // today's event changes the rules offline only (not ranked online, tutorial or training)
     this.event = ['bot', 'local'].includes(opts.mode) && !opts.tutorial && !opts.training && opts.event !== false ? todayEvent() : null
     setMods(this.event?.mods)
@@ -99,7 +103,7 @@ export class Game {
     this.arena = this.opts.arena === false ? null : { c: (SPAWN[0] + SPAWN[1]) / 2, half: 1150 }
     this.fighters.forEach((f) => { f.arena = this.arena })
     startAudio()
-    startMusic(this.opts.stage || 'campus')
+    startMusic({ library: 'menu', mess: 'canteen', ecelab: 'lab', cricket: 'campus', convocation: 'menu', thomso: 'canteen' }[this.stageDef.id] || 'campus')
     this.me = this.fighters[this.side]
     this.them = this.fighters[1 - this.side]
     if (mode === 'bot') this.bot = new Bot(this.them, this.opts.botLevel ?? 0.5)
@@ -637,6 +641,7 @@ export class Game {
     this.entities = this.entities.filter((e) => { if (e.dead) dropWeaponSprite(e); return !e.dead })
     if (this.ref.update) this.ref.update(dt, this.fighters)
     if (this.tug) this.tugStep()
+    this.hazards?.update(dt)
   }
 
   draw(dt) {
@@ -737,6 +742,10 @@ export class Game {
     })
 
     if (this.dbg) { this.dbg.clear(); this.trainer.drawBoxes(this.dbg) }
+    if (this.hazards) {
+      if (!this.hzG) { this.hzG = new Graphics(); this.over.addChild(this.hzG) }
+      this.hzG.clear(); this.hazards.draw(this.hzG)
+    }
     // effects
     const g = this.fxG
     g.clear()

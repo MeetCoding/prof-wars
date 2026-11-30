@@ -3,6 +3,7 @@ import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
 import Options from './Options.jsx'
 import Today from './Today.jsx'
+import { STAGES, STAGE_ORDER } from '../game/constants.js'
 import { rankTitle, fetchLeaderboard, fetchDepartments } from '../net.js'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising', hosting: 'Waiting in a private room', watching: 'Watching a fight' }
@@ -85,6 +86,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
   const [msg, setMsg] = useState('')
   const [level, setLevel] = useState(0.5)
   const [code, setCode] = useState('')
+  const [stage, setStage] = useState(() => localStorage.getItem('pw.stage') || 'random')
   const [opts, setOpts] = useState(false)
   const [p2, setP2] = useState(() => PROFS.find((p) => p.id !== prof.id)?.id || 'biplab')
   const chatEnd = useRef(null)
@@ -192,6 +194,13 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
             ))}
           </div>
         </div>
+        <label className="stage-pick">Stage for offline fights
+          <select value={stage} onChange={(e) => { setStage(e.target.value); localStorage.setItem('pw.stage', e.target.value) }}>
+            <option value="random">Random</option>
+            {STAGE_ORDER.map((id) => <option key={id} value={id}>{STAGES[id].name}{STAGES[id].twist ? ' (hazards)' : ''}</option>)}
+          </select>
+        </label>
+        {stage !== 'random' && STAGES[stage]?.blurb && <p className="hint">{STAGES[stage].blurb}</p>}
         <button className="btn btn-quiet lectures-btn" onClick={onLectures}>New here? Attend the lectures (tutorial)</button>
         <button className="btn btn-quiet" onClick={() => setOpts(true)}>Options: keys, colours, effects</button>
         {opts && <Options onClose={() => setOpts(false)} />}

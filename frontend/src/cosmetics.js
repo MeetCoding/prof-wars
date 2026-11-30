@@ -107,4 +107,4 @@ export function paletteFilter(pixi, id) {
     },
   })
 }
-export function titleName(id) { return TITLES.find((t) => t.id === id)?.name || '' }
+export function titleName(id) { return id ? TITLES.find((t) => t.id === id)?.name || '' : '' }

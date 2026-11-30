@@ -82,6 +82,8 @@ rooms: dict[str, "Room"] = {}
 codes: dict[str, Player] = {}  # private room code -> host
 RECONNECT_S = 15
 CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I or O
+# online fights pick a stage at random; hazards stay off online (tournament rules)
+STAGE_IDS = ["campus", "library", "mess", "ecelab", "cricket", "convocation", "thomso"]
 chat_log: list[dict] = []
 
 
@@ -106,6 +108,7 @@ async def broadcast_lobby() -> None:
 class Room:
     def __init__(self, a: Player, b: Player):
         self.id = secrets.token_hex(4)
+        self.stage = secrets.choice(STAGE_IDS)
         self.p = [a, b]
         self.hp = [MAX_HP, MAX_HP]
         self.score = [0, 0]
@@ -137,7 +140,7 @@ class Room:
     async def spectate(self, sp: Player) -> None:
         self.spectators.add(sp)
         sp.watching, sp.status = self, "watching"
-        await sp.send({"t": "spectate", "room": self.id, "a": public(self.p[0]), "b": public(self.p[1])})
+        await sp.send({"t": "spectate", "room": self.id, "stage": self.stage, "a": public(self.p[0]), "b": public(self.p[1])})
         await sp.send(self.state())
         await self.send_all({"t": "spectators", "n": len(self.spectators)})
 
@@ -165,7 +168,7 @@ class Room:
         if t:
             t.cancel()
         opp = self.p[1 - pl.side]
-        await pl.send({"t": "match", "room": self.id, "side": pl.side, "you": public(pl), "opp": public(opp), "rejoin": True})
+        await pl.send({"t": "match", "room": self.id, "side": pl.side, "stage": self.stage, "you": public(pl), "opp": public(opp), "rejoin": True})
         await pl.send(self.state())
         if not self.drop_tasks:
             self.paused = False
@@ -174,7 +177,7 @@ class Room:
     async def start(self) -> None:
         for i, pl in enumerate(self.p):
             opp = self.p[1 - i]
-            await pl.send({"t": "match", "room": self.id, "side": i,
+            await pl.send({"t": "match", "room": self.id, "side": i, "stage": self.stage,
                            "you": public(pl), "opp": public(opp)})
         self.task = asyncio.create_task(self.run())
 

@@ -1,0 +1,150 @@
+{
+ "view": {
+  "w": 1920,
+  "h": 1080
+ },
+ "world": {
+  "w": 3840,
+  "h": 2160
+ },
+ "floor_y": 1800,
+ "pixel": 3,
+ "layers": [
+  {
+   "name": "sky",
+   "image": "sky.png",
+   "parallax": 0.04,
+   "width": 2004,
+   "height": 1122
+  },
+  {
+   "name": "clouds",
+   "image": "clouds.png",
+   "parallax": 0.07,
+   "width": 2208,
+   "height": 1122
+  },
+  {
+   "name": "hills",
+   "image": "hills.png",
+   "parallax": 0.12,
+   "width": 2160,
+   "height": 1209
+  },
+  {
+   "name": "campus_far",
+   "image": "campus_far.png",
+   "parallax": 0.32,
+   "width": 2544,
+   "height": 1425
+  },
+  {
+   "name": "trees_mid",
+   "image": "trees_mid.png",
+   "parallax": 0.6,
+   "width": 3072,
+   "height": 1728
+  },
+  {
+   "name": "play",
+   "image": "mess/play.png",
+   "parallax": 1.0,
+   "width": 3840,
+   "height": 2160
+  },
+  {
+   "name": "front",
+   "image": "front.png",
+   "parallax": 1.0,
+   "width": 3840,
+   "height": 2160
+  }
+ ],
+ "wrap": true,
+ "fore": {
+  "parallax": 1.25,
+  "period": 4800,
+  "sprites": [
+   {
+    "kind": "trunk",
+    "image": "fore_trunk.png",
+    "width": 660,
+    "height": 2700
+   },
+   {
+    "kind": "lamp",
+    "image": "fore_lamp.png",
+    "width": 180,
+    "height": 2400
+   },
+   {
+    "kind": "bush",
+    "image": "fore_bush.png",
+    "width": 900,
+    "height": 480
+   }
+  ],
+  "place": [
+   {
+    "kind": "bush",
+    "x": 380
+   },
+   {
+    "kind": "trunk",
+    "x": 900
+   },
+   {
+    "kind": "bush",
+    "x": 1520
+   },
+   {
+    "kind": "lamp",
+    "x": 2050
+   },
+   {
+    "kind": "bush",
+    "x": 2700
+   },
+   {
+    "kind": "trunk",
+    "x": 3350
+   },
+   {
+    "kind": "bush",
+    "x": 3980
+   },
+   {
+    "kind": "lamp",
+    "x": 4550
+   }
+  ]
+ },
+ "camera": "cameraX in 0..1920, cameraY in 0..1080. Draw each layer at (-cameraX*parallax, -cameraY*parallax).",
+ "platforms": [
+  {
+   "name": "mess_roof",
+   "x": 300,
+   "w": 2200,
+   "y": 1460
+  },
+  {
+   "x": 2800,
+   "w": 700,
+   "y": 1350
+  },
+  {
+   "name": "ground",
+   "x": 0,
+   "w": 3840,
+   "y": 1800
+  }
+ ],
+ "climb_zones": [],
+ "platform_note": "One-way roofs: land from above, drop through with S. A full jump (~455 px) reaches any roof from below it.",
+ "id": "mess",
+ "name": "Bhawan Mess",
+ "place": "a Bhawan mess at dinner",
+ "twist": "food",
+ "blurb": "The crowd throws food at whoever is winning.",
+ "night": false
+}

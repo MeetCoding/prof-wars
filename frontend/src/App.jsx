@@ -14,6 +14,10 @@ import { startAudio } from './game/audio.js'
 import { startMusic } from './game/music.js'
 import { loadout } from './cosmetics.js'
 import { recordFight } from './game/events.js'
+import { STAGE_ORDER } from './game/constants.js'
+
+// the lobby's stage choice ('random' picks one per fight)
+const pickStage = () => { const s = localStorage.getItem('pw.stage') || 'random'; return s === 'random' || !STAGE_ORDER.includes(s) ? STAGE_ORDER[Math.floor(Math.random() * STAGE_ORDER.length)] : s }
 
 export default function App() {
   const [screen, setScreen] = useState('login')
@@ -72,12 +76,12 @@ export default function App() {
           setInvites([]); setSent(new Set()); setHosting(null)
           // a reconnect mid-fight: the running game resyncs from the 'sync' that follows
           if (m.rejoin && screenRef.current === 'fight') break
-          setMatch({ mode: 'online', side: m.side, room: m.room, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof], look: m.opp.look } })
+          setMatch({ mode: 'online', stage: m.stage, side: m.side, room: m.room, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof], look: m.opp.look } })
           setScreen('fight')
           break
         case 'room_code': setHosting(m.code); break
         case 'spectate':
-          setMatch({ mode: 'spectate', side: 0, room: m.room, you: { name: m.a.name, prof: PROF[m.a.prof], look: m.a.look }, opp: { name: m.b.name, prof: PROF[m.b.prof], look: m.b.look } })
+          setMatch({ mode: 'spectate', stage: m.stage, side: 0, room: m.room, you: { name: m.a.name, prof: PROF[m.a.prof], look: m.a.look }, opp: { name: m.b.name, prof: PROF[m.b.prof], look: m.b.look } })
           setScreen('fight')
           break
       }
@@ -111,7 +115,7 @@ export default function App() {
     const want = import.meta.env.DEV && new URLSearchParams(location.search).get('opp') // dev: pick the bot's prof
     const opp = others.find((p) => p.id === want) || others[Math.floor(Math.random() * others.length)]
     net.current?.send({ t: 'status', status: 'practice' })
-    setMatch({ mode: 'bot', side: 0, level, you: { name: me.name, prof: PROF[prof] }, opp: { name: `Bot (${level < 0.35 ? 'easy' : level > 0.7 ? 'hard' : 'normal'})`, prof: opp } })
+    setMatch({ stage: pickStage(), mode: 'bot', side: 0, level, you: { name: me.name, prof: PROF[prof] }, opp: { name: `Bot (${level < 0.35 ? 'easy' : level > 0.7 ? 'hard' : 'normal'})`, prof: opp } })
     setScreen('fight')
   }
 
@@ -121,9 +125,9 @@ export default function App() {
     const you = { name: me.name, prof: PROF[prof] }
     const rnd = others[Math.floor(Math.random() * others.length)]
     if (kind !== 'local') net.current?.send({ t: 'status', status: 'practice' })
-    if (kind === 'local') setMatch({ mode: 'local', side: 0, you: { name: 'Player 1', prof: PROF[prof] }, opp: { name: 'Player 2', prof: PROF[opt.p2] || rnd } })
-    else if (kind === 'training') setMatch({ mode: 'bot', side: 0, level: 0.5, training: true, you, opp: { name: 'Training dummy', prof: rnd } })
-    else if (kind === 'tug') setMatch({ mode: 'bot', side: 0, level: opt.level ?? 0.5, tug: true, you, opp: { name: 'Bot', prof: rnd } })
+    if (kind === 'local') setMatch({ stage: pickStage(), mode: 'local', side: 0, you: { name: 'Player 1', prof: PROF[prof] }, opp: { name: 'Player 2', prof: PROF[opt.p2] || rnd } })
+    else if (kind === 'training') setMatch({ stage: pickStage(), mode: 'bot', side: 0, level: 0.5, training: true, you, opp: { name: 'Training dummy', prof: rnd } })
+    else if (kind === 'tug') setMatch({ stage: pickStage(), mode: 'bot', side: 0, level: opt.level ?? 0.5, tug: true, you, opp: { name: 'Bot', prof: rnd } })
     else if (kind === 'semester') {
       const order = [...others].sort(() => Math.random() - 0.5)
       setSem({ i: 0, order, state: 'next' })
@@ -137,7 +141,7 @@ export default function App() {
     const boss = sem.i === SEMESTER_LEN - 1
     const oppProf = boss ? { ...opp, power: opp.power * 1.2, speed: opp.speed * 1.05 } : opp
     setMatch({
-      mode: 'bot', side: 0, level: semesterLevel(sem.i), semester: true,
+      stage: STAGE_ORDER[sem.i % STAGE_ORDER.length], mode: 'bot', side: 0, level: semesterLevel(sem.i), semester: true,
       you: { name: me.name, prof: PROF[prof] }, opp: { name: boss ? 'The Director' : opp.name, prof: oppProf },
     })
     setScreen('fight')
@@ -147,7 +151,7 @@ export default function App() {
   const lectures = () => {
     const others = PROFS.filter((p) => p.id !== prof)
     net.current?.send({ t: 'status', status: 'practice' })
-    setMatch({ mode: 'bot', side: 0, level: 0.2, tutorial: true, you: { name: me.name, prof: PROF[prof] }, opp: { name: 'Teaching assistant', prof: others[0] } })
+    setMatch({ stage: pickStage(), mode: 'bot', side: 0, level: 0.2, tutorial: true, you: { name: me.name, prof: PROF[prof] }, opp: { name: 'Teaching assistant', prof: others[0] } })
     setScreen('fight')
   }
 
