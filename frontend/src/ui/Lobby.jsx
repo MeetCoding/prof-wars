@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { PROF } from '../profs.js'
+import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
 
-export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onChangeProf, onChat }) {
+export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, onChangeProf, onChat }) {
   const self = players.find((p) => p.name === me.name)
   const queued = self?.status === 'queue'
   const others = players.filter((p) => p.name !== me.name)
   const [msg, setMsg] = useState('')
   const [level, setLevel] = useState(0.5)
+  const [p2, setP2] = useState(() => PROFS.find((p) => p.id !== prof.id)?.id || 'biplab')
   const chatEnd = useRef(null)
   useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }) }, [chat])
 
@@ -24,7 +25,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
         </div>
         <button className="you-card" onClick={onChangeProf} style={{ '--accent': prof.css }} aria-label={`You are playing as ${prof.name}. Change professor`}>
           <img className="you-face" src={`${import.meta.env.BASE_URL}sprites/portraits/${prof.id}.png`} alt="" />
-          <span><b>{me.name}</b><br />as {prof.name}<br /><u>Change prof</u></span>
+          <span><b>{me.name}</b>{localStorage.getItem('pw.deansList') === '1' && <em className="deans" title="Cleared Semester Mode">Dean's List</em>}<br />as {prof.name}<br /><u>Change prof</u></span>
           {self && <span className="record">{self.wins}W {self.losses}L</span>}
         </button>
       </header>
@@ -89,6 +90,20 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </div>
         </div>
         <button className="btn btn-quiet lectures-btn" onClick={onLectures}>New here? Attend the lectures (tutorial)</button>
+        <h3 className="modes-h">More modes</h3>
+        <div className="modes">
+          <button className="btn" onClick={() => onMode('semester')}>Semester Mode<small>8 fights to the Director</small></button>
+          <button className="btn" onClick={() => onMode('tug', { level })}>Tug of War<small>Run to your department</small></button>
+          <button className="btn" onClick={() => onMode('training')}>Training room<small>Dummy, hitboxes, frame data</small></button>
+          <div className="local-vs">
+            <button className="btn" onClick={() => onMode('local', { p2 })}>Local versus<small>2 players, one keyboard or pads</small></button>
+            <label>Player 2 plays
+              <select value={p2} onChange={(e) => setP2(e.target.value)}>
+                {PROFS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
       </section>
 
       <section className="board" aria-label="Notice board">

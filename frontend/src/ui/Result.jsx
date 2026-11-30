@@ -19,7 +19,7 @@ export default function Result({ result, onLobby, onRematch }) {
   const grade = won ? (theirs === 0 ? 'A+' : 'A') : mine === 1 ? 'C' : 'F'
   const st = result.stats?.[side], ot = result.stats?.[1 - side]
   const tip = tipFor(st, ot, won)
-  const line = won
+  const line = result.mode === 'local' ? `${won ? 'Player 1' : 'Player 2'} passes. ${won ? 'Player 2' : 'Player 1'} sits the supplementary.` : won
     ? reason === 'forfeit' ? `${match.opp.name} walked out of the exam hall. You pass.` : `You beat ${match.opp.name}. Distinction.`
     : `${match.opp.name} wins this one. See you in the supplementary.`
   return (

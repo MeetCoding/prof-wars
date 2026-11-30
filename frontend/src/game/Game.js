@@ -11,7 +11,9 @@ import { updateEntity, drawEntity, fireSpecial } from './specials.js'
 import { Bot } from './bot.js'
 import { QUOTES } from '../profs.js'
 import { Tutor } from './tutorial.js'
-import { Input } from './input.js'
+import { Trainer } from './training.js'
+const TUG_TILE = 3840, TUG_GOAL = 2 * 3840
+import { Input, KEYMAPS } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
 import { loadSkin, SkinSprite } from './skins.js'
 import { loadWeapons, syncWeaponSprite, dropWeaponSprite } from './weapons.js'
@@ -23,7 +25,10 @@ export class Game {
   constructor(opts) {
     this.opts = opts
     this.side = opts.mode === 'online' ? opts.side : 0
-    this.input = new Input()
+    // local versus: two players on one keyboard (and gamepads 1 and 2); otherwise one player, any pad
+    this.local = opts.mode === 'local'
+    this.input = this.local ? new Input(KEYMAPS.p1, 0) : new Input(KEYMAPS.solo, 0)
+    if (this.local) this.input2 = new Input(KEYMAPS.p2, 1)
     this.entities = []
     this.fighting = false
     this.hitstop = 0
@@ -72,9 +77,12 @@ export class Game {
     profs[1 - this.side] = opp.prof
     const ctrl = [null, null]
     ctrl[this.side] = 'local'
-    ctrl[1 - this.side] = mode === 'online' ? 'remote' : 'bot'
+    ctrl[1 - this.side] = mode === 'online' ? 'remote' : mode === 'local' ? 'local' : 'bot'
     this.fighters = [new Fighter(0, profs[0], ctrl[0]), new Fighter(1, profs[1], ctrl[1])]
     // sliding arena: soft walls ~1.5 screens apart that follow the fighters (Tug of War has none)
+    // Tug of War: no walls; run through to the far end (P1 goes right, P2 left), a K.O. sends you back a tile
+    this.tug = !!this.opts.tug
+    if (this.tug) { this.opts.arena = false; this.tugMid = (SPAWN[0] + SPAWN[1]) / 2 }
     this.arena = this.opts.arena === false ? null : { c: (SPAWN[0] + SPAWN[1]) / 2, half: 1150 }
     this.fighters.forEach((f) => { f.arena = this.arena })
     startAudio()
@@ -97,10 +105,12 @@ export class Game {
     }))
 
     const emit = (m) => this.onEvent(m)
-    this.ref = mode === 'online' ? new NetReferee(this.opts.net, emit) : new LocalReferee(emit, { endless: !!this.opts.tutorial })
+    this.ref = mode === 'online' ? new NetReferee(this.opts.net, emit) : new LocalReferee(emit, { endless: !!(this.opts.tutorial || this.opts.training), tug: this.tug ? { progress: () => this.tugProgress() } : null })
     this.stats = [0, 1].map(() => ({ dmg: 0, hits: 0, blocked: 0, combo: 0, parries: 0, throws: 0, specials: 0, supers: 0, heavies: 0 }))
     if (this.opts.tutorial) this.tutor = new Tutor(this, !!this.opts.touch)
+    if (this.opts.training) { this.trainer = new Trainer(this); this.dbg = new Graphics(); this.over.addChild(this.dbg) }
     this.input.attach()
+    this.input2?.attach()
     this.layout()
     this.onResize = () => this.layout()
     window.addEventListener('resize', this.onResize)
@@ -145,7 +155,8 @@ export class Game {
     const VW = this.viewW / zoom, VH = this.viewH / zoom
     // centre between the fighters, but never lose your own fighter when they run far apart
     const me = this.me
-    let cx = Math.max(me.x - VW * 0.36, Math.min(me.x + VW * 0.36, (a.x + b.x) / 2))
+    // (local versus frames both players fairly: no bias to player 1)
+    let cx = this.local ? (a.x + b.x) / 2 : Math.max(me.x - VW * 0.36, Math.min(me.x + VW * 0.36, (a.x + b.x) / 2))
     const feet = Math.max(a.anchorY, b.anchorY)
     const top = Math.min(a.anchorY - a.H, b.anchorY - b.H)
     const t = {
@@ -253,6 +264,28 @@ export class Game {
     crowd(0.6)
   }
 
+  // Tug of War: how far each player has pushed toward their goal, 0..1
+  tugProgress() {
+    const [a, b] = this.fighters
+    return [Math.max(0, (a.x - this.tugMid) / TUG_GOAL), Math.max(0, (this.tugMid - b.x) / TUG_GOAL)]
+  }
+  // in Tug of War the bot runs for its goal (left) whenever you're not in its face
+  tugBot(inp) {
+    if (!this.tug) return inp
+    const f = this.them, o = this.me
+    if (Math.abs(o.x - f.x) > 650 || o.x > f.x + 40) return { ...inp, left: true, right: false, block: false }
+    return inp
+  }
+  tugStep() {
+    if (!this.fighting) return
+    const p = this.tugProgress()
+    const H = this.hud
+    const q = [Math.min(1, p[0]), Math.min(1, p[1])]
+    if (!H.tug || Math.abs(H.tug[0] - q[0]) > 0.005 || Math.abs(H.tug[1] - q[1]) > 0.005) { H.tug = q; this.hudVersion++ }
+    if (p[0] >= 1) this.ref.goal(0)
+    else if (p[1] >= 1) this.ref.goal(1)
+  }
+
   // report-card stats (both sides), from the referee's damage events
   track(m) {
     if (m.move === 'drain' || m.target === m.from) return
@@ -281,7 +314,7 @@ export class Game {
     switch (m.t) {
       case 'round_start': {
         this.fighting = false
-        H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = this.tutor ? '∞' : m.time
+        H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = this.tutor || this.trainer ? '∞' : m.time
         this.entities.forEach(dropWeaponSprite)
         this.entities = []
         this.fighters[0].reset(SPAWN[0], 1)
@@ -301,6 +334,7 @@ export class Game {
       case 'dmg': {
         H.hp = m.hp
         this.tutor?.hit(m)
+        this.trainer?.hit(m)
         this.track(m)
         const tf = this.fighters[m.target]
         const att = this.fighters[m.from]
@@ -347,9 +381,12 @@ export class Game {
         const w = m.winner
         this.fighters.forEach((f, i) => {
           if (w === -1) return
-          if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0; if (m.reason !== 'time') f.knockOut(this.fighters[w].x) }
+          if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0; if (m.reason === 'ko') f.knockOut(this.fighters[w].x) }
         })
-        if (m.reason !== 'time' && w !== -1) {
+        if (m.reason === 'goal') {
+          this.banner('GOAL!')
+          crowd(1)
+        } else if (m.reason !== 'time' && w !== -1) {
           // the final hit: slow motion, the camera pushes in on the loser, a red FAIL stamp, then the quote
           this.slowmo = 1.2
           crowd(1)
@@ -372,6 +409,19 @@ export class Game {
         H.score = m.score
         const won = m.winner === this.side
         setTimeout(() => this.opts.onEnd?.({ won, score: m.score, side: this.side, reason: m.reason, names: H.names, profs: H.profs, stats: this.stats }), 900)
+        break
+      }
+      case 'respawn': {
+        // Tug of War K.O.: the loser goes back one tile toward their own end, full HP, a moment of i-frames
+        H.hp = m.hp
+        const f = this.fighters[m.target]
+        const back = m.target === 0 ? -TUG_TILE : TUG_TILE
+        this.popup(f.x, f.y - f.H - 40, 'SENT BACK!', 0xff5a4e)
+        this.sfx('ko', f)
+        crowd(0.7)
+        f.reset(f.x + back, m.target === 0 ? 1 : -1)
+        f.invulnT = 1.2
+        this.shake(12)
         break
       }
       case 'opp_left':
@@ -509,9 +559,14 @@ export class Game {
   step(dt) {
     this.clock = (this.clock || 0) + dt
     const myIn = this.input.read()
-    this.me.update(dt, myIn, this)
+    const T = this.trainer
+    if (T) T.myInput(myIn, dt)
+    // training: while recording you drive the dummy
+    this.me.update(dt, T?.recording ? { pressed: {} } : myIn, this)
     if (this.tutor) this.tutor.update(dt)
-    if (this.them.ctrl === 'bot') this.them.update(dt, this.tutor ? this.tutor.botInput(dt) : this.bot.read(dt, this), this)
+    if (T) this.them.update(dt, T.recording ? myIn : T.dummyInput(dt, this.bot), this)
+    else if (this.local) this.them.update(dt, this.input2.read(), this)
+    else if (this.them.ctrl === 'bot') this.them.update(dt, this.tutor ? this.tutor.botInput(dt) : this.tugBot(this.bot.read(dt, this)), this)
     else this.them.updatePuppet(dt)
     // fighters may overlap (no body push); the sliding arena keeps them in one fight
     this.updateArena(dt)
@@ -524,6 +579,7 @@ export class Game {
     }
     this.entities = this.entities.filter((e) => { if (e.dead) dropWeaponSprite(e); return !e.dead })
     if (this.ref.update) this.ref.update(dt, this.fighters)
+    if (this.tug) this.tugStep()
   }
 
   draw(dt) {
@@ -623,6 +679,7 @@ export class Game {
       if (f.slowT > 0) g.ellipse(f.x, f.y - 6, f.H * 0.2, 10).fill({ color: 0xff8a1f, alpha: 0.6 })
     })
 
+    if (this.dbg) { this.dbg.clear(); this.trainer.drawBoxes(this.dbg) }
     // effects
     const g = this.fxG
     g.clear()
@@ -793,6 +850,7 @@ export class Game {
     stopMusic()
     this.openGate?.()
     this.input.detach()
+    this.input2?.detach()
     window.removeEventListener('resize', this.onResize)
     this.ref?.dispose?.()
     if (this.app) { this.app.destroy(true, { children: true }); this.app = null }

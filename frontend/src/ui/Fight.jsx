@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Game } from '../game/Game.js'
 import { volumes, setVolume } from '../game/audio.js'
 import { MOVES, SUPERS } from '../game/moves.js'
+import { DUMMY_MODES } from '../game/training.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -26,7 +27,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
 
   useEffect(() => {
     const g = new Game({
-      el: host.current, mode: match.mode, side: match.side, you: match.you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial,
+      el: host.current, mode: match.mode, side: match.side, you: match.you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug,
       onEnd: (r) => onEnd(r),
     })
     game.current = g
@@ -63,7 +64,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const closeManual = () => { setManual(false); begin() }
 
   // practice fights really pause; online fights can't (the other player keeps going)
-  useEffect(() => { if (match.mode === 'bot' && game.current) game.current.paused = paused || confirm }, [paused, confirm, match.mode])
+  useEffect(() => { if (match.mode !== 'online' && game.current) game.current.paused = paused || confirm }, [paused, confirm, match.mode])
 
   const quit = () => {
     game.current?.leave()
@@ -78,14 +79,14 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {(!hud || hud.loading) && <div className="loading">Setting up the stage…</div>}
       {hud && !hud.loading && (
         <div className={`hud ${isTouch ? 'hud-touch' : ''}`}>
-          <Card i={0} hud={hud} prof={profs[0]} mine={side === 0} />
-          {match.tutorial ? <div className="clock-gap" /> : (
+          <Card i={0} hud={hud} prof={profs[0]} mine={side === 0 && match.mode !== 'local'} />
+          {match.tutorial || match.training ? <div className="clock-gap" /> : (
             <div className="clock" aria-label={`${hud.time} seconds left`}>
               <span>{hud.time}</span>
               <small>Round {hud.round || 1}</small>
             </div>
           )}
-          <Card i={1} hud={hud} prof={profs[1]} mine={side === 1} />
+          <Card i={1} hud={hud} prof={profs[1]} mine={side === 1 && match.mode !== 'local'} />
         </div>
       )}
       {hud?.banner && <div key={hud.bannerKey} className={`banner ${hud.bannerStyle || ''}`}>{hud.banner}</div>}
@@ -101,6 +102,14 @@ export default function Fight({ match, net, onEnd, onQuit }) {
           <div><small>Final Exam</small><b>{hud.cutin.name}</b></div>
         </div>
       )}
+      {hud?.tug && (
+        <div className="tug" aria-label="Tug of War progress">
+          <i className="tug-l" style={{ width: `${hud.tug[1] * 50}%`, '--c': profs[1].css }} />
+          <i className="tug-r" style={{ width: `${hud.tug[0] * 50}%`, '--c': profs[0].css }} />
+          <span>◀ {profs[1].name.replace('Prof. ', '')}'s dept · {profs[0].name.replace('Prof. ', '')}'s dept ▶</span>
+        </div>
+      )}
+      {hud?.training && <TrainingPanel t={hud.training} game={game} />}
       {hud?.lesson && (
         <div className={`lesson ${hud.lesson.done ? 'passed' : ''}`} aria-live="polite">
           <small>{hud.lesson.n} / {hud.lesson.of}</small>
@@ -113,7 +122,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {hud?.toast && <div key={hud.toast.key} className="fight-toast">{hud.toast.text}</div>}
       <button className="pause-btn" onClick={() => setPaused(true)} aria-label="Pause menu"><span /><span /></button>
       {!isTouch && !paused && !manual && <p className="esc-hint"><kbd>Esc</kbd> menu</p>}
-      {manual && <Manual prof={match.you.prof} online={match.mode === 'online'} first={!started.current} onClose={closeManual} />}
+      {manual && <Manual local={match.mode === 'local'} prof={match.you.prof} online={match.mode === 'online'} first={!started.current} onClose={closeManual} />}
       {moves && <MoveList prof={match.you.prof} onClose={() => setMoves(false)} />}
       {paused && !confirm && !moves && (
         <div className="confirm" role="dialog" aria-modal="true" aria-label="Pause menu">
@@ -181,7 +190,36 @@ function MoveList({ prof, onClose }) {
   )
 }
 
-function Manual({ prof, online, first, onClose }) {
+function TrainingPanel({ t, game }) {
+  const T = game.current?.trainer
+  if (!T) return null
+  return (
+    <div className="training" aria-label="Training room">
+      <div className="tr-row">
+        <span>Dummy</span>
+        {DUMMY_MODES.map(([id, label]) => (
+          <button key={id} className={t.mode === id ? 'on' : ''} disabled={id === 'playback' && !t.tape} onClick={() => T.setMode(id)}>{label}</button>
+        ))}
+      </div>
+      <div className="tr-row">
+        <button className={t.rec ? 'rec on' : 'rec'} onClick={() => T.toggleRecord()}>{t.rec ? '■ Stop recording' : '● Record dummy (6 s)'}</button>
+        <button className={t.boxes ? 'on' : ''} onClick={() => T.toggleBoxes()}>Hitboxes</button>
+      </div>
+      {t.rec && <p className="tr-note">Recording: you are controlling the dummy.</p>}
+      {t.fdata && (
+        <p className="tr-data">
+          <b>{t.fdata.name}</b> {t.fdata.blocked ? 'blocked' : 'hit'} for {t.fdata.dmg}
+          {t.fdata.startup != null && <> · startup {t.fdata.startup}f</>}
+          {t.fdata.adv != null && <> · <em className={t.fdata.adv < 0 ? 'minus' : 'plus'}>{t.fdata.adv > 0 ? '+' : ''}{t.fdata.adv}</em> on {t.fdata.blocked ? 'block' : 'hit'}</>}
+          {t.fdata.combo > 1 && <> · combo {t.fdata.combo}</>}
+        </p>
+      )}
+      <p className="tr-inputs" aria-label="Recent inputs">{t.inputs.map((x, i) => <kbd key={i}>{x}</kbd>)}</p>
+    </div>
+  )
+}
+
+function Manual({ prof, online, first, onClose, local }) {
   const [skip, setSkip] = useState(localStorage.getItem('pw.skipManual') === '1')
   const toggle = (v) => { setSkip(v); localStorage.setItem('pw.skipManual', v ? '1' : '0') }
   const btn = useRef(null)
@@ -190,6 +228,13 @@ function Manual({ prof, online, first, onClose }) {
   return (
     <div className="manual" role="dialog" aria-modal="true" aria-labelledby="manual-title">
       <h2 id="manual-title">How to fight</h2>
+      {local && (
+        <p className="hint local-keys">
+          <b>Player 1:</b> <kbd>A</kbd><kbd>D</kbd> move, <kbd>W</kbd> jump, <kbd>S</kbd> crouch, <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>U</kbd> <kbd>I</kbd> as below.<br />
+          <b>Player 2:</b> arrows to move and jump; <kbd>Num1</kbd> punch, <kbd>Num2</kbd> kick, <kbd>Num3</kbd> block, <kbd>Num4</kbd> <kbd>Num5</kbd> specials
+          (no numpad: <kbd>,</kbd> <kbd>.</kbd> <kbd>/</kbd> <kbd>;</kbd> <kbd>'</kbd>). Gamepads work too: X punch, Y kick, B block, A jump, LB / LT specials.
+        </p>
+      )}
       <table>
         <tbody>
           <tr><td><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd></td><td>Move</td></tr>

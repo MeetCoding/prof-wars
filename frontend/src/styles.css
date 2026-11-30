@@ -454,3 +454,52 @@ kbd {
 .vols { display: grid; gap: 6px; width: 100%; margin-top: 6px; }
 .vol { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 9px; font-family: var(--display); font-size: 15px; }
 .vol input { accent-color: var(--gold); }
+
+/* ---------- more modes (lobby) */
+.modes-h { font-family: var(--display); font-weight: 700; font-size: 18px; margin: 18px 0 8px; color: var(--brick); }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.modes .btn { display: grid; justify-items: start; text-align: left; gap: 2px; padding-top: 8px; padding-bottom: 8px; }
+.modes .btn small { font-family: var(--body, inherit); font-weight: 400; font-size: 12px; opacity: 0.75; }
+.local-vs { grid-column: 1 / -1; display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.local-vs label { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.local-vs select { font: inherit; padding: 6px; background: var(--sand-light); border: 0; box-shadow: inset 0 0 0 3px var(--ink); }
+.deans { margin-left: 6px; padding: 1px 6px; font-style: normal; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink); background: var(--gold); }
+
+/* ---------- Tug of War progress strip */
+.tug { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 40px)); height: 18px; background: var(--ink); box-shadow: var(--px-drop); pointer-events: none; }
+.tug i { position: absolute; top: 3px; bottom: 3px; background: var(--c); }
+.tug-l { right: 50%; } .tug-r { left: 50%; }
+.tug::after { content: ''; position: absolute; left: calc(50% - 2px); top: -4px; bottom: -4px; width: 4px; background: var(--gold); }
+.tug span { position: absolute; top: 20px; left: 0; right: 0; text-align: center; font-family: var(--display); font-size: 13px; color: var(--sand-light); text-shadow: 0 2px 0 var(--ink); }
+
+/* ---------- training room panel */
+.training { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; display: grid; gap: 6px; width: min(680px, calc(100% - 24px)); padding: 9px 12px; background: rgba(46, 38, 32, 0.92); color: var(--sand-light); box-shadow: var(--px-drop); font-size: 14px; }
+.tr-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.tr-row span { font-family: var(--display); font-weight: 700; color: var(--gold); margin-right: 4px; }
+.training button { font: inherit; font-size: 13px; padding: 4px 9px; background: var(--sand-light); color: var(--ink); border: 0; cursor: pointer; }
+.training button.on { background: var(--gold); }
+.training button:disabled { opacity: 0.4; cursor: default; }
+.training button.rec.on { background: #e8312a; color: #fff; }
+.tr-note, .tr-data, .tr-inputs { margin: 0; }
+.tr-data em { font-style: normal; font-weight: 700; } .tr-data .plus { color: #7dff8a; } .tr-data .minus { color: #ff7a6e; }
+.tr-inputs { display: flex; gap: 4px; flex-wrap: wrap; min-height: 22px; }
+.tr-inputs kbd { font-size: 12px; padding: 1px 5px; color: var(--sand-light); background: var(--ink); box-shadow: inset 0 0 0 2px var(--sand-shade); }
+
+/* ---------- Semester Mode chalkboard */
+.semester { display: grid; place-content: center; min-height: 100vh; padding: 24px; }
+.chalkboard { position: relative; display: grid; gap: 12px; justify-items: center; text-align: center; width: min(640px, calc(100vw - 32px)); padding: 24px 28px 27px; background: #24382d; color: #eef2e6; box-shadow: 0 0 0 9px #7a5230, 0 0 0 12px var(--ink), 0 18px 0 6px rgba(0, 0, 0, 0.35); }
+.chalkboard.boss { background: #3a1f24; }
+.chalkboard small { font-family: var(--display); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+.chalkboard h1 { margin: 0; font-family: var(--display); font-size: 48px; color: var(--gold); }
+.chalkboard-vs { display: flex; gap: 24px; align-items: center; }
+.chalkboard-vs figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.chalkboard-vs img { width: 108px; height: 108px; object-fit: cover; image-rendering: pixelated; box-shadow: 0 0 0 4px #eef2e6; }
+.chalkboard-vs figcaption { font-family: var(--display); font-weight: 700; }
+.chalkboard-vs b { font-family: var(--display); font-size: 34px; color: var(--gold); }
+.chalk { margin: 0; font-family: var(--display); font-size: 21px; max-width: 32ch; line-height: 1.3; }
+.chalkboard .pips { display: flex; gap: 6px; }
+.chalkboard .pips i { width: 15px; height: 15px; box-shadow: inset 0 0 0 3px #eef2e6; }
+.chalkboard .pips i.won { background: #7dff8a; } .chalkboard .pips i.now { background: var(--gold); }
+.chalkboard-faces { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.chalkboard-faces img { width: 48px; height: 48px; object-fit: cover; image-rendering: pixelated; }
+.chalkboard .btn-quiet { color: #eef2e6; }

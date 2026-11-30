@@ -1,11 +1,13 @@
 // Referees own HP, rounds and the timer. LocalReferee mirrors the server's rules for practice
 // fights; NetReferee forwards everything to the FastAPI server.
-const ROUND_TIME = 60, TO_WIN = 2, MAX_HIT = 40
+const TO_WIN = 2, MAX_HIT = 40
+let ROUND_TIME = 60
 
 export class LocalReferee {
   constructor(emit, opts = {}) {
     this.emit = emit
     this.endless = !!opts.endless // tutorial: no clock, HP refills, no K.O.
+    this.tug = opts.tug || null // Tug of War: { progress() -> [p0, p1] }; a K.O. respawns instead of ending the round
     this.hp = [100, 100]
     this.score = [0, 0]
     this.round = 0
@@ -18,7 +20,7 @@ export class LocalReferee {
     this.clock = 0
   }
   later(sec, fn) { this.timers.push({ at: this.clock + sec, fn }) }
-  start() { this.later(0.3, () => this.nextRound()) }
+  start() { if (this.tug) ROUND_TIME = 99; else ROUND_TIME = 60; this.later(0.3, () => this.nextRound()) }
   nextRound() {
     if (this.over) return
     this.round++
@@ -37,7 +39,10 @@ export class LocalReferee {
       this.tickAt += 1
       this.time--
       this.emit({ t: 'tick', time: this.time })
-      if (this.time <= 0) this.endRound(this.hp[0] === this.hp[1] ? -1 : this.hp[0] > this.hp[1] ? 0 : 1, 'time')
+      if (this.time <= 0) {
+        const v = this.tug ? this.tug.progress() : this.hp
+        this.endRound(Math.abs(v[0] - v[1]) < 1e-6 ? -1 : v[0] > v[1] ? 0 : 1, 'time')
+      }
     }
   }
   hit({ from, target, dmg, move, special, fx, proj }) {
@@ -64,8 +69,14 @@ export class LocalReferee {
     this.hp[target] = Math.max(0, Math.round((this.hp[target] - dmg) * 10) / 10)
     if (this.endless && this.hp[target] < 30) this.hp[target] = 100
     this.emit({ t: 'dmg', target, from, hp: [...this.hp], amount: dmg, blocked, parried, move, fx, proj })
-    if (this.hp[target] <= 0) this.endRound(1 - target, 'ko')
+    if (this.hp[target] <= 0) {
+      if (this.tug) {
+        this.hp[target] = 100
+        this.emit({ t: 'respawn', target, hp: [...this.hp] })
+      } else this.endRound(1 - target, 'ko')
+    }
   }
+  goal(winner) { this.endRound(winner, 'goal') }
   endRound(winner, reason) {
     if (!this.active) return
     this.active = false

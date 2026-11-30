@@ -9,6 +9,7 @@ import Lobby from './ui/Lobby.jsx'
 import Fight from './ui/Fight.jsx'
 import Result from './ui/Result.jsx'
 import Backdrop from './ui/Backdrop.jsx'
+import Semester, { SEMESTER_LEN, semesterLevel } from './ui/Semester.jsx'
 import { startAudio } from './game/audio.js'
 import { startMusic } from './game/music.js'
 
@@ -24,6 +25,7 @@ export default function App() {
   const [conn, setConn] = useState('connecting')
   const [match, setMatch] = useState(null)
   const [result, setResult] = useState(null)
+  const [sem, setSem] = useState(null) // Semester Mode: { i, order, state }
   const net = useRef(null)
   const screenRef = useRef(screen)
   screenRef.current = screen
@@ -86,6 +88,34 @@ export default function App() {
     setScreen('fight')
   }
 
+  // other modes from the lobby: local versus, training, Tug of War, Semester
+  const startMode = (kind, opt = {}) => {
+    const others = PROFS.filter((p) => p.id !== prof)
+    const you = { name: me.name, prof: PROF[prof] }
+    const rnd = others[Math.floor(Math.random() * others.length)]
+    if (kind !== 'local') net.current?.send({ t: 'status', status: 'practice' })
+    if (kind === 'local') setMatch({ mode: 'local', side: 0, you: { name: 'Player 1', prof: PROF[prof] }, opp: { name: 'Player 2', prof: PROF[opt.p2] || rnd } })
+    else if (kind === 'training') setMatch({ mode: 'bot', side: 0, level: 0.5, training: true, you, opp: { name: 'Training dummy', prof: rnd } })
+    else if (kind === 'tug') setMatch({ mode: 'bot', side: 0, level: opt.level ?? 0.5, tug: true, you, opp: { name: 'Bot', prof: rnd } })
+    else if (kind === 'semester') {
+      const order = [...others].sort(() => Math.random() - 0.5)
+      setSem({ i: 0, order, state: 'next' })
+      setScreen('semester')
+      return
+    }
+    setScreen('fight')
+  }
+  const semesterFight = () => {
+    const opp = sem.order[sem.i]
+    const boss = sem.i === SEMESTER_LEN - 1
+    const oppProf = boss ? { ...opp, power: opp.power * 1.2, speed: opp.speed * 1.05 } : opp
+    setMatch({
+      mode: 'bot', side: 0, level: semesterLevel(sem.i), semester: true,
+      you: { name: me.name, prof: PROF[prof] }, opp: { name: boss ? 'The Director' : opp.name, prof: oppProf },
+    })
+    setScreen('fight')
+  }
+
   // Lectures: the guided tutorial against a scripted bot
   const lectures = () => {
     const others = PROFS.filter((p) => p.id !== prof)
@@ -108,6 +138,13 @@ export default function App() {
   }
 
   const endFight = (r) => {
+    if (match.semester) {
+      const i = r.won ? sem.i + 1 : sem.i
+      if (i >= SEMESTER_LEN) { localStorage.setItem('pw.deansList', '1'); setSem({ ...sem, i, state: 'cleared' }) }
+      else setSem({ ...sem, i, state: r.won ? 'next' : 'failed' })
+      setScreen('semester')
+      return
+    }
     setResult({ ...r, mode: match.mode, match })
     if (match.mode === 'bot') net.current?.send({ t: 'status', status: 'idle' })
     setScreen('result')
@@ -123,13 +160,14 @@ export default function App() {
     <div className={`app screen-${screen}`}>
       {screen !== 'fight' && <Backdrop />}
       {screen === 'login' && <Login onLogin={onLogin} notice={notice} />}
+      {screen === 'semester' && sem && <Semester sem={sem} you={{ name: me?.name, prof: PROF[prof] }} onFight={semesterFight} onQuit={() => { setSem(null); toLobby() }} />}
       {screen === 'select' && <Select prof={prof} onPick={pickProf} onDone={() => setScreen('lobby')} />}
       {screen === 'lobby' && (
         <Lobby
           me={me} prof={PROF[prof]} players={players} invites={invites} sent={sent} chat={chat} conn={conn}
           onChallenge={challenge} onCancel={cancelChallenge} onAnswer={answer}
           onQueue={(on) => net.current.send({ t: on ? 'queue' : 'unqueue' })}
-          onPractice={practice} onLectures={lectures} onChangeProf={() => setScreen('select')}
+          onPractice={practice} onLectures={lectures} onMode={startMode} onChangeProf={() => setScreen('select')}
           onChat={(text) => net.current.send({ t: 'chat', text })}
         />
       )}
