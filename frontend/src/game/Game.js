@@ -14,6 +14,7 @@ import { Tutor } from './tutorial.js'
 import { Trainer } from './training.js'
 import { ClipRecorder } from './clip.js'
 import { settings } from '../settings.js'
+import { setMods, todayEvent } from './events.js'
 const TUG_TILE = 3840, TUG_GOAL = 2 * 3840
 import { Input, KEYMAPS } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
@@ -28,6 +29,9 @@ export class Game {
     this.opts = opts
     this.side = opts.mode === 'online' ? opts.side : 0
     this.spectate = opts.mode === 'spectate' // watching someone else's online fight: both fighters are puppets
+    // today's event changes the rules offline only (not ranked online, tutorial or training)
+    this.event = ['bot', 'local'].includes(opts.mode) && !opts.tutorial && !opts.training && opts.event !== false ? todayEvent() : null
+    setMods(this.event?.mods)
     // local versus: two players on one keyboard (and gamepads 1 and 2); otherwise one player, any pad
     this.local = opts.mode === 'local'
     this.input = this.local ? new Input(KEYMAPS.p1, 0) : new Input(KEYMAPS.solo, 0)
@@ -40,6 +44,7 @@ export class Game {
       hp: [100, 100], energy: [0, 0], time: 60, round: 0, score: [0, 0], banner: null, bannerKey: 0,
       names: ['', ''], profs: ['', ''], toast: null, loading: true,
     }
+    if (this.event) this.hud.event = { name: this.event.name, desc: this.event.desc }
     this.cam = null
     // the controls card can hold the first round until the player has read it
     this.gate = new Promise((r) => { this.openGate = r })
@@ -107,7 +112,7 @@ export class Game {
     this.skins = await Promise.all(this.fighters.map(async (f, i) => {
       const s = await loadSkin(f.prof.id)
       if (!s) return null
-      const sk = new SkinSprite(s, f.prof)
+      const sk = new SkinSprite(s, f.prof, (i === this.side ? this.opts.you : this.opts.opp)?.look?.palette)
       this.world.addChildAt(sk.sprite, this.world.getChildIndex(this.fg[i]))
       return sk
     }))
@@ -402,7 +407,9 @@ export class Game {
           this.banner('FAIL', 'stamp')
           this.flashScreen = 0.12
           const winner = this.fighters[w]
-          const lines = QUOTES[winner.prof.id] || []
+          const look = (w === this.side ? this.opts.you : this.opts.opp)?.look
+          const all = QUOTES[winner.prof.id] || []
+          const lines = look?.quote != null && all[look.quote] ? [all[look.quote]] : all
           setTimeout(() => {
             if (this.destroyed || !lines.length) return
             H.quote = { name: winner.prof.name, css: winner.prof.css, text: lines[Math.floor(Math.random() * lines.length)] }
@@ -897,6 +904,7 @@ export class Game {
 
   destroy() {
     this.destroyed = true
+    setMods(null)
     this.clipper?.stop()
     stopMusic()
     this.openGate?.()

@@ -1,9 +1,10 @@
-import { Assets, Sprite, ColorMatrixFilter } from 'pixi.js'
+import { Assets, Sprite, ColorMatrixFilter, Filter, GlProgram, defaultFilterVert } from 'pixi.js'
 
 // one-frame white flash on the victim
 const WHITE = new ColorMatrixFilter()
 WHITE.matrix = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
 import { Presence } from './present.js'
+import { paletteFilter } from '../cosmetics.js'
 import { MOVES } from './moves.js'
 
 // Fighter sprite atlases (<id>.json, made by tools/sprites/polish_sprites.py). meta.scale = 0.6667, so PixiJS
@@ -37,9 +38,12 @@ export function loadSkin(id) {
 }
 
 export class SkinSprite {
-  constructor(skin, prof) {
+  constructor(skin, prof, palette = null) {
     this.skin = skin
     this.sprite = new Sprite()
+    // cosmetic palette swap (a colour matrix), kept under the hit flash
+    this.palette = paletteFilter({ Filter, GlProgram, defaultFilterVert }, palette)
+    if (this.palette) this.sprite.filters = [this.palette]
     const anims = skin.sheet.animations
     this.sp = [Object.keys(anims).find((k) => k.startsWith('special1')), Object.keys(anims).find((k) => k.startsWith('special2'))]
     this.prof = prof
@@ -96,7 +100,7 @@ export class SkinSprite {
     this.sprite.scale.set(f.face * pres.sx, pres.sy)
     this.sprite.rotation = pres.rot
     const white = f.flash > 0.045
-    if (white !== this.white) { this.white = white; this.sprite.filters = white ? [WHITE] : null }
+    if (white !== this.white) { this.white = white; this.sprite.filters = white ? [WHITE] : this.palette ? [this.palette] : null }
     // defender-state read at a glance: hurt red, dazed yellow, EX armour gold, guarding cool blue, i-frames ghosted
     this.sprite.tint = f.flash > 0 && !white ? 0xffb0a0
       : f.stunT > 0 ? 0xfff2a0

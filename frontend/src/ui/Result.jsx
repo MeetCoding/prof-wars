@@ -78,6 +78,9 @@ export default function Result({ result, onLobby, onRematch }) {
             <div><dt>Supers</dt><dd>{st.supers}</dd></div>
           </dl>
         )}
+        {result.fresh?.length > 0 && (
+          <p className="tip fresh"><b>Challenge complete:</b> {result.fresh.map((c) => c.text).join(', ')} (+{result.fresh.length * 10} merit points)</p>
+        )}
         {tip && <p className="tip"><b>Remark:</b> {tip}</p>}
         {result.clip && <ClipButton clip={result.clip} />}
         <div className="result-actions">

@@ -12,6 +12,8 @@ import Backdrop from './ui/Backdrop.jsx'
 import Semester, { SEMESTER_LEN, semesterLevel } from './ui/Semester.jsx'
 import { startAudio } from './game/audio.js'
 import { startMusic } from './game/music.js'
+import { loadout } from './cosmetics.js'
+import { recordFight } from './game/events.js'
 
 export default function App() {
   const [screen, setScreen] = useState('login')
@@ -41,7 +43,13 @@ export default function App() {
     n.on((m) => {
       switch (m.t) {
         case '_status': setConn(m.status); break
-        case 'welcome': setConn('open'); setChat(m.chat || []); n.send({ t: 'prof', prof: localStorage.getItem('pw.prof') || 'akhilesh' }); break
+        case 'welcome': {
+          setConn('open'); setChat(m.chat || [])
+          const p = localStorage.getItem('pw.prof') || 'akhilesh'
+          n.send({ t: 'prof', prof: p })
+          n.send({ t: 'look', ...loadout(p) })
+          break
+        }
         case 'lobby': setPlayers(m.players); break
         case 'rating': {
           // a ranked online result: CGPA moves by about 0.16 per even match
@@ -62,12 +70,12 @@ export default function App() {
           setInvites([]); setSent(new Set()); setHosting(null)
           // a reconnect mid-fight: the running game resyncs from the 'sync' that follows
           if (m.rejoin && screenRef.current === 'fight') break
-          setMatch({ mode: 'online', side: m.side, room: m.room, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof] } })
+          setMatch({ mode: 'online', side: m.side, room: m.room, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof], look: m.opp.look } })
           setScreen('fight')
           break
         case 'room_code': setHosting(m.code); break
         case 'spectate':
-          setMatch({ mode: 'spectate', side: 0, room: m.room, you: { name: m.a.name, prof: PROF[m.a.prof] }, opp: { name: m.b.name, prof: PROF[m.b.prof] } })
+          setMatch({ mode: 'spectate', side: 0, room: m.room, you: { name: m.a.name, prof: PROF[m.a.prof], look: m.a.look }, opp: { name: m.b.name, prof: PROF[m.b.prof], look: m.b.look } })
           setScreen('fight')
           break
       }
@@ -92,7 +100,9 @@ export default function App() {
     setProf(id)
     localStorage.setItem('pw.prof', id)
     net.current?.send({ t: 'prof', prof: id })
+    net.current?.send({ t: 'look', ...loadout(id) })
   }
+  const sendLook = () => net.current?.send({ t: 'look', ...loadout(prof) })
 
   const practice = (level) => {
     const others = PROFS.filter((p) => p.id !== prof)
@@ -153,6 +163,8 @@ export default function App() {
   }
 
   const endFight = (r) => {
+    // daily challenges count every real fight (not lectures, training or watching)
+    if (match.mode !== 'spectate' && !match.tutorial && !match.training) r = { ...r, fresh: recordFight(r) }
     if (match.mode === 'spectate') {
       flash(`${r.names?.[r.won ? 0 : 1] || 'Someone'} won ${r.score?.join('–') || ''}.`)
       toLobby()
@@ -190,6 +202,7 @@ export default function App() {
           hosting={hosting}
           onRoom={(kind, code) => net.current.send(kind === 'create' ? { t: 'room_create' } : kind === 'cancel' ? { t: 'room_cancel' } : { t: 'room_join', code })}
           onWatch={(room) => net.current.send({ t: 'spectate', room })}
+          onLook={sendLook}
           onPractice={practice} onLectures={lectures} onMode={startMode} onChangeProf={() => setScreen('select')}
           onChat={(text) => net.current.send({ t: 'chat', text })}
         />

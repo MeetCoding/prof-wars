@@ -6,6 +6,7 @@ import {
   BACKDASH, FORWARD_DASH, ROLL, DOUBLE_TAP, comboScale, JUGGLE_LIMIT, BAR, METER_MAX, METER, SPECIAL_COOLDOWN, SUPER,
   CHAIN_SKIP,
 } from './moves.js'
+import { activeMods } from './events.js'
 
 export { MOVES, MELEE }
 
@@ -234,7 +235,7 @@ export class Fighter {
     if (this.onGround && this.act !== 'hit') this.juggle = 0
   }
 
-  gain(n) { this.energy = Math.min(METER_MAX, this.energy + n) }
+  gain(n) { this.energy = Math.min(METER_MAX, this.energy + n * (n > 0 ? activeMods.meter : 1)) }
 
   // spend the buffered press: super, EX, special, throw, normals
   useBuffer(game) {
@@ -347,7 +348,7 @@ export class Fighter {
     this.crouch = false
     this.setAct('special')
     const anim = ANIMS[SPECIAL_ANIM[def.type]] || ANIMS.throw
-    this.spCool[i] = SPECIAL_COOLDOWN + Math.max(def.dur ?? anim.dur, anim.dur)
+    this.spCool[i] = (SPECIAL_COOLDOWN + Math.max(def.dur ?? anim.dur, anim.dur)) * activeMods.cool
     this.hopBack(def, game)
     game.onSpecialStart?.(this, i, ex)
   }

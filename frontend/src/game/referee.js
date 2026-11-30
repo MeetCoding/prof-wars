@@ -1,3 +1,4 @@
+import { activeMods } from './events.js'
 // Referees own HP, rounds and the timer. LocalReferee mirrors the server's rules for practice
 // fights; NetReferee forwards everything to the FastAPI server.
 const TO_WIN = 2, MAX_HIT = 40
@@ -47,7 +48,9 @@ export class LocalReferee {
   }
   hit({ from, target, dmg, move, special, fx, proj }) {
     if (!this.active) return
-    dmg = Math.max(0, Math.min(dmg, MAX_HIT))
+    // today's offline event (Exam Week double damage, Viva Voce throws, ...)
+    dmg *= activeMods.dmg * (move === 'throw' ? activeMods.throwDmg : 1)
+    dmg = Math.max(0, Math.min(dmg, MAX_HIT * activeMods.dmg))
     let blocked = false, parried = false
     const unblockable = !!fx.unblockable
     if (this.shield[target] && !unblockable) { dmg = 0; blocked = true }

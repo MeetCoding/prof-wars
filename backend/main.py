@@ -58,7 +58,8 @@ class Player:
     watching: Optional["Room"] = None  # spectating this room
     hosting: Optional[str] = None  # private room code waiting for a guest
     last_seen: float = field(default_factory=time.time)
-    profile: dict = field(default_factory=dict)  # from Supabase: cgpa, wins, losses, streaks
+    profile: dict = field(default_factory=dict)
+    look: dict = field(default_factory=dict)  # cosmetics: palette, title, quote index  # from Supabase: cgpa, wins, losses, streaks
 
     @property
     def key(self) -> str:
@@ -89,7 +90,7 @@ def public(p: Player) -> dict:
     pr = p.profile
     room = p.room.id if p.room and not p.room.over else None
     return {"name": p.name, "prof": p.prof, "status": p.status, "wins": pr.get("wins", s.wins), "losses": pr.get("losses", s.losses),
-            "cgpa": pr.get("cgpa"), "room": room}
+            "cgpa": pr.get("cgpa"), "room": room, "look": p.look}
 
 
 def online() -> list[Player]:
@@ -529,6 +530,11 @@ async def handle(pl: Player, msg: dict) -> None:
         return
 
     # ---- lobby
+    if t == "look":
+        q = msg.get("quote")
+        pl.look = {"palette": str(msg.get("palette") or "default")[:16], "title": str(msg.get("title") or "")[:16],
+                   "quote": q if isinstance(q, int) and 0 <= q < 8 else None}
+        return
     if t == "prof" and msg.get("prof") in PROFS:
         pl.prof = msg["prof"]
         if db.ENABLED:

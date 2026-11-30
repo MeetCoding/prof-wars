@@ -5,6 +5,7 @@ import { MOVES, SUPERS } from '../game/moves.js'
 import { DUMMY_MODES } from '../game/training.js'
 import Options, { useSettings } from './Options.jsx'
 import { CB_COLOURS } from '../settings.js'
+import { loadout, titleName } from '../cosmetics.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -18,6 +19,12 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const [confirm, setConfirm] = useState(false)
   const [moves, setMoves] = useState(false)
   const [opts, setOpts] = useState(false)
+  // the title badge on each player card
+  const titleOf = (i) => {
+    const who = i === match.side ? match.you : match.opp
+    const look = who.look ?? (match.mode !== 'spectate' && who === match.you && match.mode !== 'local' ? loadout(who.prof.id) : null)
+    return titleName(look?.title)
+  }
   // PC players get the controls card before the first round
   const [manual, setManual] = useState(() => !isTouch && match.mode !== 'spectate' && localStorage.getItem('pw.skipManual') !== '1')
   const started = useRef(false)
@@ -29,8 +36,10 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   }
 
   useEffect(() => {
+    // your equipped outfit, title and quote (online opponents bring theirs from the server)
+    const you = match.mode === 'spectate' || match.you.look ? match.you : { ...match.you, look: loadout(match.you.prof.id) }
     const g = new Game({
-      el: host.current, mode: match.mode, side: match.side, you: match.you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug,
+      el: host.current, mode: match.mode, side: match.side, you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug,
       onEnd: (r) => onEnd(r),
     })
     game.current = g
@@ -82,14 +91,14 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {(!hud || hud.loading) && <div className="loading">Setting up the stage…</div>}
       {hud && !hud.loading && (
         <div className={`hud ${isTouch ? 'hud-touch' : ''}`}>
-          <Card i={0} hud={hud} prof={profs[0]} mine={side === 0 && match.mode !== 'local'} />
+          <Card i={0} hud={hud} prof={profs[0]} mine={side === 0 && match.mode !== 'local'} title={titleOf(0)} />
           {match.tutorial || match.training ? <div className="clock-gap" /> : (
             <div className="clock" aria-label={`${hud.time} seconds left`}>
               <span>{hud.time}</span>
               <small>Round {hud.round || 1}</small>
             </div>
           )}
-          <Card i={1} hud={hud} prof={profs[1]} mine={side === 1 && match.mode !== 'local'} />
+          <Card i={1} hud={hud} prof={profs[1]} mine={side === 1 && match.mode !== 'local'} title={titleOf(1)} />
         </div>
       )}
       {hud?.banner && <div key={hud.bannerKey} className={`banner ${hud.bannerStyle || ''}`}>{hud.banner}</div>}
@@ -152,6 +161,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
         </div>
       )}
       {match.mode === 'spectate' && <p className="watching-tag">Watching</p>}
+      {hud?.event && !hud.lesson && !hud.training && <p className="event-tag" title={hud.event.desc}><b>{hud.event.name}</b> {hud.event.desc}</p>}
       {hud?.spectators > 0 && match.mode === 'online' && <p className="watching-tag">{hud.spectators} watching</p>}
       {isTouch && match.mode !== 'spectate' && <TouchPad game={game} prof={match.you.prof} energy={hud?.energy?.[side] ?? 0} />}
       <div className="rotate">Turn your phone sideways to fight.</div>
@@ -278,7 +288,7 @@ function Manual({ prof, online, first, onClose, local }) {
 
 // player card along the bottom: framed portrait, name, chunky HP bar with a damage trail,
 // energy in two segments of 50 (one special each) and round pips
-function Card({ i, hud, prof, mine }) {
+function Card({ i, hud, prof, mine, title }) {
   const { cb } = useSettings()
   const hp = Math.max(0, Math.round(hud.hp[i]))
   const en = hud.energy[i]
@@ -289,7 +299,7 @@ function Card({ i, hud, prof, mine }) {
       <div className="card-face"><img src={face(prof.id)} alt="" /></div>
       <div className="card-body">
         <div className="card-name">
-          <b>{hud.names[i]}</b>{mine && <em>you</em>}
+          <b>{hud.names[i]}</b>{mine && <em>you</em>}{title && <em className="title-badge">{title}</em>}
           <span className="pips" aria-label={`${hud.score[i]} rounds won`}>{[0, 1].map((k) => <i key={k} className={k < hud.score[i] ? 'won' : ''} />)}</span>
         </div>
         <div className="card-prof">{prof.name}</div>
