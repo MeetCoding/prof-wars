@@ -1,9 +1,24 @@
 import ProfSprite from './ProfSprite.jsx'
 
+// one coaching tip from the fight's numbers: the first rule that matches
+function tipFor(me, them, won) {
+  if (!me) return null
+  if (me.hits === 0) return 'Walk in and tap J: the light punch comes out in 4 frames, faster than anything they have.'
+  if (them.combo >= 3 && me.parries === 0) return 'They strung combos on you. Tap block just before a heavy lands to parry it and punish.'
+  if (them.blocked >= 6 && me.throws === 0) return 'They blocked a lot. J + K throws straight through a block.'
+  if (me.combo < 3) return 'Chain light, light, heavy (tap J, tap J, hold K) to turn one hit into three.'
+  if (me.specials === 0) return 'Your specials never landed. Fire them from mid-range, or right after a blocked light.'
+  if (me.supers === 0) return 'Your 3-bar meter fills as you fight. U + I unleashes the Final Exam.'
+  if (!won) return 'Heavies are slow and punishable on block. Mix in lights and throws.'
+  return 'Clean work. Try the next difficulty up.'
+}
+
 export default function Result({ result, onLobby, onRematch }) {
   const { won, score, side, reason, match } = result
   const mine = score[side], theirs = score[1 - side]
   const grade = won ? (theirs === 0 ? 'A+' : 'A') : mine === 1 ? 'C' : 'F'
+  const st = result.stats?.[side], ot = result.stats?.[1 - side]
+  const tip = tipFor(st, ot, won)
   const line = won
     ? reason === 'forfeit' ? `${match.opp.name} walked out of the exam hall. You pass.` : `You beat ${match.opp.name}. Distinction.`
     : `${match.opp.name} wins this one. See you in the supplementary.`
@@ -19,6 +34,19 @@ export default function Result({ result, onLobby, onRematch }) {
             <tr><th scope="row">{match.opp.name}</th><td>{match.opp.prof.name}</td><td className="num">{theirs}</td></tr>
           </tbody>
         </table>
+        {st && (
+          <dl className="stats">
+            <div><dt>Damage</dt><dd>{Math.round(st.dmg)}</dd></div>
+            <div><dt>Hits</dt><dd>{st.hits}</dd></div>
+            <div><dt>Best combo</dt><dd>{st.combo}</dd></div>
+            <div><dt>Blocked</dt><dd>{st.blocked}</dd></div>
+            <div><dt>Parries</dt><dd>{st.parries}</dd></div>
+            <div><dt>Throws</dt><dd>{st.throws}</dd></div>
+            <div><dt>Specials</dt><dd>{st.specials}</dd></div>
+            <div><dt>Supers</dt><dd>{st.supers}</dd></div>
+          </dl>
+        )}
+        {tip && <p className="tip"><b>Remark:</b> {tip}</p>}
         <div className="result-actions">
           {onRematch && <button className="btn btn-primary" onClick={onRematch}>Fight another bot</button>}
           <button className={`btn ${onRematch ? '' : 'btn-primary'}`} onClick={onLobby}>Back to the lobby</button>

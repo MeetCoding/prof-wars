@@ -9,6 +9,8 @@ import Lobby from './ui/Lobby.jsx'
 import Fight from './ui/Fight.jsx'
 import Result from './ui/Result.jsx'
 import Backdrop from './ui/Backdrop.jsx'
+import { startAudio } from './game/audio.js'
+import { startMusic } from './game/music.js'
 
 export default function App() {
   const [screen, setScreen] = useState('login')
@@ -57,6 +59,17 @@ export default function App() {
   }
 
   useEffect(() => () => net.current?.close(), [])
+  // menu music on every screen but the fight (it has its own theme); waits for the first click or key
+  useEffect(() => {
+    if (screen === 'fight') return
+    startAudio()
+    let done = false
+    const go = () => { if (!done) { done = true; startMusic('menu') } }
+    window.addEventListener('pointerdown', go, { once: true })
+    window.addEventListener('keydown', go, { once: true })
+    if (screen !== 'login') go()
+    return () => { window.removeEventListener('pointerdown', go); window.removeEventListener('keydown', go) }
+  }, [screen])
 
   const pickProf = (id) => {
     setProf(id)
@@ -70,6 +83,14 @@ export default function App() {
     const opp = others.find((p) => p.id === want) || others[Math.floor(Math.random() * others.length)]
     net.current?.send({ t: 'status', status: 'practice' })
     setMatch({ mode: 'bot', side: 0, level, you: { name: me.name, prof: PROF[prof] }, opp: { name: `Bot (${level < 0.35 ? 'easy' : level > 0.7 ? 'hard' : 'normal'})`, prof: opp } })
+    setScreen('fight')
+  }
+
+  // Lectures: the guided tutorial against a scripted bot
+  const lectures = () => {
+    const others = PROFS.filter((p) => p.id !== prof)
+    net.current?.send({ t: 'status', status: 'practice' })
+    setMatch({ mode: 'bot', side: 0, level: 0.2, tutorial: true, you: { name: me.name, prof: PROF[prof] }, opp: { name: 'Teaching assistant', prof: others[0] } })
     setScreen('fight')
   }
 
@@ -108,7 +129,7 @@ export default function App() {
           me={me} prof={PROF[prof]} players={players} invites={invites} sent={sent} chat={chat} conn={conn}
           onChallenge={challenge} onCancel={cancelChallenge} onAnswer={answer}
           onQueue={(on) => net.current.send({ t: on ? 'queue' : 'unqueue' })}
-          onPractice={practice} onChangeProf={() => setScreen('select')}
+          onPractice={practice} onLectures={lectures} onChangeProf={() => setScreen('select')}
           onChat={(text) => net.current.send({ t: 'chat', text })}
         />
       )}

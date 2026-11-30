@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Game } from '../game/Game.js'
 import { volumes, setVolume } from '../game/audio.js'
+import { MOVES, SUPERS } from '../game/moves.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -12,6 +13,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const [hud, setHud] = useState(null)
   const [paused, setPaused] = useState(false) // the pause menu (Esc); online fights keep running
   const [confirm, setConfirm] = useState(false)
+  const [moves, setMoves] = useState(false)
   // PC players get the controls card before the first round
   const [manual, setManual] = useState(() => !isTouch && localStorage.getItem('pw.skipManual') !== '1')
   const started = useRef(false)
@@ -24,7 +26,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
 
   useEffect(() => {
     const g = new Game({
-      el: host.current, mode: match.mode, side: match.side, you: match.you, opp: match.opp, net, botLevel: match.level, touch: isTouch,
+      el: host.current, mode: match.mode, side: match.side, you: match.you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial,
       onEnd: (r) => onEnd(r),
     })
     game.current = g
@@ -77,31 +79,50 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {hud && !hud.loading && (
         <div className={`hud ${isTouch ? 'hud-touch' : ''}`}>
           <Card i={0} hud={hud} prof={profs[0]} mine={side === 0} />
-          <div className="clock" aria-label={`${hud.time} seconds left`}>
-            <span>{hud.time}</span>
-            <small>Round {hud.round || 1}</small>
-          </div>
+          {match.tutorial ? <div className="clock-gap" /> : (
+            <div className="clock" aria-label={`${hud.time} seconds left`}>
+              <span>{hud.time}</span>
+              <small>Round {hud.round || 1}</small>
+            </div>
+          )}
           <Card i={1} hud={hud} prof={profs[1]} mine={side === 1} />
         </div>
       )}
-      {hud?.banner && <div key={hud.bannerKey} className="banner">{hud.banner}</div>}
+      {hud?.banner && <div key={hud.bannerKey} className={`banner ${hud.bannerStyle || ''}`}>{hud.banner}</div>}
+      {hud?.quote && (
+        <div className="quote" style={{ '--c': hud.quote.css }}>
+          <b>{hud.quote.name}</b>
+          <span>“{hud.quote.text}”</span>
+        </div>
+      )}
       {hud?.cutin && (
         <div key={hud.cutin.key} className={`cutin cutin-${hud.cutin.side}`} aria-live="polite">
           <img src={face(hud.cutin.prof)} alt="" />
           <div><small>Final Exam</small><b>{hud.cutin.name}</b></div>
         </div>
       )}
+      {hud?.lesson && (
+        <div className={`lesson ${hud.lesson.done ? 'passed' : ''}`} aria-live="polite">
+          <small>{hud.lesson.n} / {hud.lesson.of}</small>
+          <b>{hud.lesson.title}</b>
+          <span className="goal">{hud.lesson.goal}{hud.lesson.need > 1 && ` (${hud.lesson.have}/${hud.lesson.need})`}</span>
+          {hud.lesson.how && <span className="how">{hud.lesson.how}</span>}
+          {hud.lesson.finished && <button className="btn btn-primary" onClick={quit}>Back to the lobby</button>}
+        </div>
+      )}
       {hud?.toast && <div key={hud.toast.key} className="fight-toast">{hud.toast.text}</div>}
       <button className="pause-btn" onClick={() => setPaused(true)} aria-label="Pause menu"><span /><span /></button>
       {!isTouch && !paused && !manual && <p className="esc-hint"><kbd>Esc</kbd> menu</p>}
       {manual && <Manual prof={match.you.prof} online={match.mode === 'online'} first={!started.current} onClose={closeManual} />}
-      {paused && !confirm && (
+      {moves && <MoveList prof={match.you.prof} onClose={() => setMoves(false)} />}
+      {paused && !confirm && !moves && (
         <div className="confirm" role="dialog" aria-modal="true" aria-label="Pause menu">
           <div className="confirm-box">
             <h2>Paused</h2>
             {match.mode === 'online' && <p className="hint">The fight keeps going while this menu is open.</p>}
             <button className="btn btn-primary" autoFocus onClick={() => setPaused(false)}>Resume</button>
             <button className="btn" onClick={() => { setPaused(false); setManual(true) }}>Controls</button>
+            <button className="btn" onClick={() => setMoves(true)}>Move list</button>
             <Volumes />
             <button className="btn" onClick={() => setConfirm(true)}>Leave the fight</button>
           </div>
@@ -119,6 +140,44 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {isTouch && <TouchPad game={game} prof={match.you.prof} energy={hud?.energy?.[side] ?? 0} />}
       <div className="rotate">Turn your phone sideways to fight.</div>
     </main>
+  )
+}
+
+// pause-menu move list with frame data: startup / on block (+ is safe, - is punishable)
+const INPUTS = { punch: 'Tap J', kick: 'Tap K', hpunch: 'Hold J', hkick: 'Hold K', airkick: 'K in the air', throw: 'J + K' }
+function MoveList({ prof, onClose }) {
+  const btn = useRef(null)
+  useEffect(() => { btn.current?.focus() }, [])
+  useEffect(() => {
+    const k = (e) => { if (e.code === 'Escape') { e.stopPropagation(); onClose() } }
+    window.addEventListener('keydown', k, true)
+    return () => window.removeEventListener('keydown', k, true)
+  }, [onClose])
+  const sign = (n) => (n > 0 ? `+${n}` : `${n}`)
+  return (
+    <div className="manual movelist" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+      <h2 id="ml-title">Move list · {prof.name}</h2>
+      <table>
+        <thead><tr><th>Move</th><th>Input</th><th className="num">Dmg</th><th className="num">Startup</th><th className="num">On block</th></tr></thead>
+        <tbody>
+          {Object.entries(MOVES).map(([id, m]) => (
+            <tr key={id}>
+              <td>{m.name}</td><td><kbd>{INPUTS[id]}</kbd></td>
+              <td className="num">{Math.round(m.dmg * prof.power)}</td><td className="num">{m.startup}f</td>
+              <td className={`num ${m.unblockable ? '' : m.onBlock < 0 ? 'minus' : 'plus'}`}>{m.unblockable ? '—' : sign(m.onBlock)}</td>
+            </tr>
+          ))}
+          {prof.specials.map((sp, i) => (
+            <tr key={sp.key}>
+              <td>{sp.name}</td><td><kbd>{i ? 'I' : 'U'}</kbd> <small>hold: EX</small></td>
+              <td className="num">{sp.dmg ?? '—'}</td><td className="num">{Math.round((sp.fireT || 0) * 60)}f</td><td className="num">—</td>
+            </tr>
+          ))}
+          <tr><td>{SUPERS[prof.id] || 'Final Exam'}</td><td><kbd>U + I</kbd> <small>3 bars</small></td><td className="num">30</td><td className="num">—</td><td className="num">—</td></tr>
+        </tbody>
+      </table>
+      <div className="manual-foot"><button ref={btn} className="btn btn-primary" onClick={onClose}>Back</button></div>
+    </div>
   )
 }
 

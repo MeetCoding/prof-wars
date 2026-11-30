@@ -14,6 +14,7 @@ This script finishes the sheets so the fighters sit in the same lit, pixel-art w
 Output atlases are 2/3 of the 1x sheets: every 3x3 art pixel becomes an exact 2x2 block (shown at 3 world px,
 the stage's pixel size) while the photo faces keep twice that detail. meta.scale = 0.6667.
 Run: python3 tools/sprites/polish_sprites.py [id,id,...]"""
+import math
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -108,7 +109,7 @@ def run(ids):
         sheet = np.array(Image.open(f'{SRC}/{pid}.png').convert('RGBA'))
         mask = np.array(Image.open(f'{SRC}/{pid}_headmask.png').convert('L'))
         names = [n for a in js['animations'].values() for n in a]
-        cols = 8
+        cols = max(8, math.ceil(math.sqrt(len(names))))  # keep atlases square and <= 4096 px
         rows = (len(names) + cols - 1) // cols
         out = Image.new('RGBA', (cols * F2, rows * F2), (0, 0, 0, 0))
         frames = {}

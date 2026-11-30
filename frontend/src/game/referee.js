@@ -3,8 +3,9 @@
 const ROUND_TIME = 60, TO_WIN = 2, MAX_HIT = 40
 
 export class LocalReferee {
-  constructor(emit) {
+  constructor(emit, opts = {}) {
     this.emit = emit
+    this.endless = !!opts.endless // tutorial: no clock, HP refills, no K.O.
     this.hp = [100, 100]
     this.score = [0, 0]
     this.round = 0
@@ -32,7 +33,7 @@ export class LocalReferee {
     const due = this.timers.filter((t) => t.at <= this.clock)
     this.timers = this.timers.filter((t) => t.at > this.clock)
     due.forEach((t) => t.fn())
-    if (this.active && this.clock >= this.tickAt) {
+    if (this.active && !this.endless && this.clock >= this.tickAt) {
       this.tickAt += 1
       this.time--
       this.emit({ t: 'tick', time: this.time })
@@ -61,6 +62,7 @@ export class LocalReferee {
   applyDmg(target, dmg, from, move, fx, proj, blocked, parried = false) {
     if (!this.active) return
     this.hp[target] = Math.max(0, Math.round((this.hp[target] - dmg) * 10) / 10)
+    if (this.endless && this.hp[target] < 30) this.hp[target] = 100
     this.emit({ t: 'dmg', target, from, hp: [...this.hp], amount: dmg, blocked, parried, move, fx, proj })
     if (this.hp[target] <= 0) this.endRound(1 - target, 'ko')
   }

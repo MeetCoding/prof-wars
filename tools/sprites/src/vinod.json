@@ -600,9 +600,81 @@
     "y": 0.9668
    }
   },
-  "vinod_kick_00": {
+  "vinod_punch_05": {
    "frame": {
     "x": 512,
+    "y": 1536,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_punch_06": {
+   "frame": {
+    "x": 1024,
+    "y": 1536,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_punch_07": {
+   "frame": {
+    "x": 1536,
+    "y": 1536,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_kick_00": {
+   "frame": {
+    "x": 2048,
     "y": 1536,
     "w": 512,
     "h": 512
@@ -626,7 +698,7 @@
   },
   "vinod_kick_01": {
    "frame": {
-    "x": 1024,
+    "x": 2560,
     "y": 1536,
     "w": 512,
     "h": 512
@@ -650,7 +722,7 @@
   },
   "vinod_kick_02": {
    "frame": {
-    "x": 1536,
+    "x": 3072,
     "y": 1536,
     "w": 512,
     "h": 512
@@ -674,7 +746,7 @@
   },
   "vinod_kick_03": {
    "frame": {
-    "x": 2048,
+    "x": 3584,
     "y": 1536,
     "w": 512,
     "h": 512
@@ -698,8 +770,8 @@
   },
   "vinod_kick_04": {
    "frame": {
-    "x": 2560,
-    "y": 1536,
+    "x": 0,
+    "y": 2048,
     "w": 512,
     "h": 512
    },
@@ -722,8 +794,56 @@
   },
   "vinod_kick_05": {
    "frame": {
-    "x": 3072,
-    "y": 1536,
+    "x": 512,
+    "y": 2048,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_kick_06": {
+   "frame": {
+    "x": 1024,
+    "y": 2048,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_kick_07": {
+   "frame": {
+    "x": 1536,
+    "y": 2048,
     "w": 512,
     "h": 512
    },
@@ -746,8 +866,8 @@
   },
   "vinod_crouch_00": {
    "frame": {
-    "x": 3584,
-    "y": 1536,
+    "x": 2048,
+    "y": 2048,
     "w": 512,
     "h": 512
    },
@@ -770,7 +890,7 @@
   },
   "vinod_crouch_01": {
    "frame": {
-    "x": 0,
+    "x": 2560,
     "y": 2048,
     "w": 512,
     "h": 512
@@ -794,7 +914,7 @@
   },
   "vinod_crouch_02": {
    "frame": {
-    "x": 512,
+    "x": 3072,
     "y": 2048,
     "w": 512,
     "h": 512
@@ -818,7 +938,7 @@
   },
   "vinod_hit_00": {
    "frame": {
-    "x": 1024,
+    "x": 3584,
     "y": 2048,
     "w": 512,
     "h": 512
@@ -842,8 +962,8 @@
   },
   "vinod_hit_01": {
    "frame": {
-    "x": 1536,
-    "y": 2048,
+    "x": 0,
+    "y": 2560,
     "w": 512,
     "h": 512
    },
@@ -866,8 +986,8 @@
   },
   "vinod_hit_02": {
    "frame": {
-    "x": 2048,
-    "y": 2048,
+    "x": 512,
+    "y": 2560,
     "w": 512,
     "h": 512
    },
@@ -890,8 +1010,8 @@
   },
   "vinod_block_00": {
    "frame": {
-    "x": 2560,
-    "y": 2048,
+    "x": 1024,
+    "y": 2560,
     "w": 512,
     "h": 512
    },
@@ -914,8 +1034,8 @@
   },
   "vinod_block_01": {
    "frame": {
-    "x": 3072,
-    "y": 2048,
+    "x": 1536,
+    "y": 2560,
     "w": 512,
     "h": 512
    },
@@ -938,8 +1058,8 @@
   },
   "vinod_block_02": {
    "frame": {
-    "x": 3584,
-    "y": 2048,
+    "x": 2048,
+    "y": 2560,
     "w": 512,
     "h": 512
    },
@@ -962,7 +1082,7 @@
   },
   "vinod_ko_00": {
    "frame": {
-    "x": 0,
+    "x": 2560,
     "y": 2560,
     "w": 512,
     "h": 512
@@ -986,7 +1106,7 @@
   },
   "vinod_ko_01": {
    "frame": {
-    "x": 512,
+    "x": 3072,
     "y": 2560,
     "w": 512,
     "h": 512
@@ -1010,7 +1130,7 @@
   },
   "vinod_ko_02": {
    "frame": {
-    "x": 1024,
+    "x": 3584,
     "y": 2560,
     "w": 512,
     "h": 512
@@ -1034,8 +1154,8 @@
   },
   "vinod_ko_03": {
    "frame": {
-    "x": 1536,
-    "y": 2560,
+    "x": 0,
+    "y": 3072,
     "w": 512,
     "h": 512
    },
@@ -1058,8 +1178,8 @@
   },
   "vinod_ko_04": {
    "frame": {
-    "x": 2048,
-    "y": 2560,
+    "x": 512,
+    "y": 3072,
     "w": 512,
     "h": 512
    },
@@ -1082,8 +1202,8 @@
   },
   "vinod_ko_05": {
    "frame": {
-    "x": 2560,
-    "y": 2560,
+    "x": 1024,
+    "y": 3072,
     "w": 512,
     "h": 512
    },
@@ -1106,8 +1226,8 @@
   },
   "vinod_victory_00": {
    "frame": {
-    "x": 3072,
-    "y": 2560,
+    "x": 1536,
+    "y": 3072,
     "w": 512,
     "h": 512
    },
@@ -1130,8 +1250,8 @@
   },
   "vinod_victory_01": {
    "frame": {
-    "x": 3584,
-    "y": 2560,
+    "x": 2048,
+    "y": 3072,
     "w": 512,
     "h": 512
    },
@@ -1154,7 +1274,7 @@
   },
   "vinod_victory_02": {
    "frame": {
-    "x": 0,
+    "x": 2560,
     "y": 3072,
     "w": 512,
     "h": 512
@@ -1178,8 +1298,1136 @@
   },
   "vinod_victory_03": {
    "frame": {
-    "x": 512,
+    "x": 3072,
     "y": 3072,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_00": {
+   "frame": {
+    "x": 3584,
+    "y": 3072,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_01": {
+   "frame": {
+    "x": 0,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_02": {
+   "frame": {
+    "x": 512,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_03": {
+   "frame": {
+    "x": 1024,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_04": {
+   "frame": {
+    "x": 1536,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_05": {
+   "frame": {
+    "x": 2048,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_06": {
+   "frame": {
+    "x": 2560,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_07": {
+   "frame": {
+    "x": 3072,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_08": {
+   "frame": {
+    "x": 3584,
+    "y": 3584,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hpunch_09": {
+   "frame": {
+    "x": 0,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_00": {
+   "frame": {
+    "x": 512,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_01": {
+   "frame": {
+    "x": 1024,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_02": {
+   "frame": {
+    "x": 1536,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_03": {
+   "frame": {
+    "x": 2048,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_04": {
+   "frame": {
+    "x": 2560,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_05": {
+   "frame": {
+    "x": 3072,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_06": {
+   "frame": {
+    "x": 3584,
+    "y": 4096,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_07": {
+   "frame": {
+    "x": 0,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_08": {
+   "frame": {
+    "x": 512,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_hkick_09": {
+   "frame": {
+    "x": 1024,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_00": {
+   "frame": {
+    "x": 1536,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_01": {
+   "frame": {
+    "x": 2048,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_02": {
+   "frame": {
+    "x": 2560,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_03": {
+   "frame": {
+    "x": 3072,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_04": {
+   "frame": {
+    "x": 3584,
+    "y": 4608,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_throw_05": {
+   "frame": {
+    "x": 0,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_parry_00": {
+   "frame": {
+    "x": 512,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_parry_01": {
+   "frame": {
+    "x": 1024,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_parry_02": {
+   "frame": {
+    "x": 1536,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_backdash_00": {
+   "frame": {
+    "x": 2048,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_backdash_01": {
+   "frame": {
+    "x": 2560,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_backdash_02": {
+   "frame": {
+    "x": 3072,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_roll_00": {
+   "frame": {
+    "x": 3584,
+    "y": 5120,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_roll_01": {
+   "frame": {
+    "x": 0,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_roll_02": {
+   "frame": {
+    "x": 512,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_roll_03": {
+   "frame": {
+    "x": 1024,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_roll_04": {
+   "frame": {
+    "x": 1536,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_crumple_00": {
+   "frame": {
+    "x": 2048,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_crumple_01": {
+   "frame": {
+    "x": 2560,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_crumple_02": {
+   "frame": {
+    "x": 3072,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_crumple_03": {
+   "frame": {
+    "x": 3584,
+    "y": 5632,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_crumple_04": {
+   "frame": {
+    "x": 0,
+    "y": 6144,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_getup_00": {
+   "frame": {
+    "x": 512,
+    "y": 6144,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_getup_01": {
+   "frame": {
+    "x": 1024,
+    "y": 6144,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_getup_02": {
+   "frame": {
+    "x": 1536,
+    "y": 6144,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_getup_03": {
+   "frame": {
+    "x": 2048,
+    "y": 6144,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.4395,
+    "y": 0.9668
+   }
+  },
+  "vinod_getup_04": {
+   "frame": {
+    "x": 2560,
+    "y": 6144,
     "w": 512,
     "h": 512
    },
@@ -1202,8 +2450,8 @@
   },
   "vinod_special1_disco_00": {
    "frame": {
-    "x": 1024,
-    "y": 3072,
+    "x": 3072,
+    "y": 6144,
     "w": 512,
     "h": 512
    },
@@ -1226,8 +2474,8 @@
   },
   "vinod_special1_disco_01": {
    "frame": {
-    "x": 1536,
-    "y": 3072,
+    "x": 3584,
+    "y": 6144,
     "w": 512,
     "h": 512
    },
@@ -1250,8 +2498,8 @@
   },
   "vinod_special1_disco_02": {
    "frame": {
-    "x": 2048,
-    "y": 3072,
+    "x": 0,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1274,8 +2522,8 @@
   },
   "vinod_special1_disco_03": {
    "frame": {
-    "x": 2560,
-    "y": 3072,
+    "x": 512,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1298,8 +2546,8 @@
   },
   "vinod_special1_disco_04": {
    "frame": {
-    "x": 3072,
-    "y": 3072,
+    "x": 1024,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1322,8 +2570,8 @@
   },
   "vinod_special1_disco_05": {
    "frame": {
-    "x": 3584,
-    "y": 3072,
+    "x": 1536,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1346,8 +2594,8 @@
   },
   "vinod_special1_disco_06": {
    "frame": {
-    "x": 0,
-    "y": 3584,
+    "x": 2048,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1370,8 +2618,8 @@
   },
   "vinod_special2_convolution_00": {
    "frame": {
-    "x": 512,
-    "y": 3584,
+    "x": 2560,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1394,8 +2642,8 @@
   },
   "vinod_special2_convolution_01": {
    "frame": {
-    "x": 1024,
-    "y": 3584,
+    "x": 3072,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1418,8 +2666,8 @@
   },
   "vinod_special2_convolution_02": {
    "frame": {
-    "x": 1536,
-    "y": 3584,
+    "x": 3584,
+    "y": 6656,
     "w": 512,
     "h": 512
    },
@@ -1442,8 +2690,8 @@
   },
   "vinod_special2_convolution_03": {
    "frame": {
-    "x": 2048,
-    "y": 3584,
+    "x": 0,
+    "y": 7168,
     "w": 512,
     "h": 512
    },
@@ -1466,8 +2714,8 @@
   },
   "vinod_special2_convolution_04": {
    "frame": {
-    "x": 2560,
-    "y": 3584,
+    "x": 512,
+    "y": 7168,
     "w": 512,
     "h": 512
    },
@@ -1490,8 +2738,8 @@
   },
   "vinod_special2_convolution_05": {
    "frame": {
-    "x": 3072,
-    "y": 3584,
+    "x": 1024,
+    "y": 7168,
     "w": 512,
     "h": 512
    },
@@ -1514,8 +2762,8 @@
   },
   "vinod_special2_convolution_06": {
    "frame": {
-    "x": 3584,
-    "y": 3584,
+    "x": 1536,
+    "y": 7168,
     "w": 512,
     "h": 512
    },
@@ -1569,7 +2817,10 @@
    "vinod_punch_01",
    "vinod_punch_02",
    "vinod_punch_03",
-   "vinod_punch_04"
+   "vinod_punch_04",
+   "vinod_punch_05",
+   "vinod_punch_06",
+   "vinod_punch_07"
   ],
   "kick": [
    "vinod_kick_00",
@@ -1577,7 +2828,9 @@
    "vinod_kick_02",
    "vinod_kick_03",
    "vinod_kick_04",
-   "vinod_kick_05"
+   "vinod_kick_05",
+   "vinod_kick_06",
+   "vinod_kick_07"
   ],
   "crouch": [
    "vinod_crouch_00",
@@ -1608,6 +2861,69 @@
    "vinod_victory_02",
    "vinod_victory_03"
   ],
+  "hpunch": [
+   "vinod_hpunch_00",
+   "vinod_hpunch_01",
+   "vinod_hpunch_02",
+   "vinod_hpunch_03",
+   "vinod_hpunch_04",
+   "vinod_hpunch_05",
+   "vinod_hpunch_06",
+   "vinod_hpunch_07",
+   "vinod_hpunch_08",
+   "vinod_hpunch_09"
+  ],
+  "hkick": [
+   "vinod_hkick_00",
+   "vinod_hkick_01",
+   "vinod_hkick_02",
+   "vinod_hkick_03",
+   "vinod_hkick_04",
+   "vinod_hkick_05",
+   "vinod_hkick_06",
+   "vinod_hkick_07",
+   "vinod_hkick_08",
+   "vinod_hkick_09"
+  ],
+  "throw": [
+   "vinod_throw_00",
+   "vinod_throw_01",
+   "vinod_throw_02",
+   "vinod_throw_03",
+   "vinod_throw_04",
+   "vinod_throw_05"
+  ],
+  "parry": [
+   "vinod_parry_00",
+   "vinod_parry_01",
+   "vinod_parry_02"
+  ],
+  "backdash": [
+   "vinod_backdash_00",
+   "vinod_backdash_01",
+   "vinod_backdash_02"
+  ],
+  "roll": [
+   "vinod_roll_00",
+   "vinod_roll_01",
+   "vinod_roll_02",
+   "vinod_roll_03",
+   "vinod_roll_04"
+  ],
+  "crumple": [
+   "vinod_crumple_00",
+   "vinod_crumple_01",
+   "vinod_crumple_02",
+   "vinod_crumple_03",
+   "vinod_crumple_04"
+  ],
+  "getup": [
+   "vinod_getup_00",
+   "vinod_getup_01",
+   "vinod_getup_02",
+   "vinod_getup_03",
+   "vinod_getup_04"
+  ],
   "special1_disco": [
    "vinod_special1_disco_00",
    "vinod_special1_disco_01",
@@ -1634,7 +2950,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 4096,
-   "h": 4096
+   "h": 7680
   },
   "scale": "1",
   "profwars": {
@@ -1654,6 +2970,14 @@
     "block": 12,
     "ko": 10,
     "victory": 8,
+    "hpunch": 12,
+    "hkick": 12,
+    "throw": 12,
+    "parry": 12,
+    "backdash": 12,
+    "roll": 12,
+    "crumple": 12,
+    "getup": 12,
     "special1_disco": 12,
     "special2_convolution": 12
    },
@@ -1668,6 +2992,14 @@
     "block": false,
     "ko": false,
     "victory": true,
+    "hpunch": false,
+    "hkick": false,
+    "throw": false,
+    "parry": false,
+    "backdash": false,
+    "roll": false,
+    "crumple": false,
+    "getup": false,
     "special1_disco": false,
     "special2_convolution": false
    },
@@ -1972,6 +3304,20 @@
     },
     "vinod_punch_00": {
      "hand_lead": [
+      281.0,
+      217.0
+     ],
+     "hand_rear": [
+      272.3,
+      218.8
+     ],
+     "head": [
+      235.1,
+      170.4
+     ]
+    },
+    "vinod_punch_01": {
+     "hand_lead": [
       266.2,
       218.6
      ],
@@ -1984,7 +3330,7 @@
       170.7
      ]
     },
-    "vinod_punch_01": {
+    "vinod_punch_02": {
      "hand_lead": [
       331.8,
       221.7
@@ -1998,7 +3344,7 @@
       173.9
      ]
     },
-    "vinod_punch_02": {
+    "vinod_punch_03": {
      "hand_lead": [
       360.7,
       218.2
@@ -2012,10 +3358,10 @@
       179.4
      ]
     },
-    "vinod_punch_03": {
+    "vinod_punch_04": {
      "hand_lead": [
-      360.2,
-      216.6
+      360.5,
+      218.3
      ],
      "hand_rear": [
       288.6,
@@ -2026,18 +3372,46 @@
       179.4
      ]
     },
-    "vinod_punch_04": {
+    "vinod_punch_05": {
      "hand_lead": [
-      333.8,
-      214.8
+      359.9,
+      214.9
      ],
      "hand_rear": [
-      281.8,
-      221.6
+      288.6,
+      226.8
      ],
      "head": [
-      254.9,
-      173.2
+      271.1,
+      179.4
+     ]
+    },
+    "vinod_punch_06": {
+     "hand_lead": [
+      340.2,
+      215.3
+     ],
+     "hand_rear": [
+      283.0,
+      222.4
+     ],
+     "head": [
+      257.6,
+      174.1
+     ]
+    },
+    "vinod_punch_07": {
+     "hand_lead": [
+      319.1,
+      213.7
+     ],
+     "hand_rear": [
+      279.5,
+      220.2
+     ],
+     "head": [
+      249.4,
+      171.7
      ]
     },
     "vinod_kick_00": {
@@ -2070,16 +3444,16 @@
     },
     "vinod_kick_02": {
      "hand_lead": [
-      267.4,
-      218.1
+      274.2,
+      207.8
      ],
      "hand_rear": [
-      202.0,
-      301.9
+      243.2,
+      258.2
      ],
      "head": [
-      179.8,
-      179.0
+      199.3,
+      171.6
      ]
     },
     "vinod_kick_03": {
@@ -2098,6 +3472,34 @@
     },
     "vinod_kick_04": {
      "hand_lead": [
+      267.4,
+      218.1
+     ],
+     "hand_rear": [
+      202.0,
+      301.9
+     ],
+     "head": [
+      179.8,
+      179.0
+     ]
+    },
+    "vinod_kick_05": {
+     "hand_lead": [
+      267.4,
+      218.1
+     ],
+     "hand_rear": [
+      202.0,
+      301.9
+     ],
+     "head": [
+      179.8,
+      179.0
+     ]
+    },
+    "vinod_kick_06": {
+     "hand_lead": [
       278.1,
       203.1
      ],
@@ -2110,7 +3512,7 @@
       168.5
      ]
     },
-    "vinod_kick_05": {
+    "vinod_kick_07": {
      "hand_lead": [
       292.6,
       212.8
@@ -2388,6 +3790,664 @@
      "head": [
       223.7,
       168.6
+     ]
+    },
+    "vinod_hpunch_00": {
+     "hand_lead": [
+      281.6,
+      228.0
+     ],
+     "hand_rear": [
+      272.3,
+      217.5
+     ],
+     "head": [
+      227.8,
+      170.9
+     ]
+    },
+    "vinod_hpunch_01": {
+     "hand_lead": [
+      257.8,
+      241.4
+     ],
+     "hand_rear": [
+      266.9,
+      216.2
+     ],
+     "head": [
+      211.7,
+      173.1
+     ]
+    },
+    "vinod_hpunch_02": {
+     "hand_lead": [
+      245.1,
+      247.1
+     ],
+     "hand_rear": [
+      264.0,
+      215.6
+     ],
+     "head": [
+      203.7,
+      175.0
+     ]
+    },
+    "vinod_hpunch_03": {
+     "hand_lead": [
+      241.0,
+      247.9
+     ],
+     "hand_rear": [
+      260.0,
+      216.8
+     ],
+     "head": [
+      198.8,
+      175.9
+     ]
+    },
+    "vinod_hpunch_04": {
+     "hand_lead": [
+      326.1,
+      248.2
+     ],
+     "hand_rear": [
+      287.8,
+      232.3
+     ],
+     "head": [
+      250.4,
+      180.1
+     ]
+    },
+    "vinod_hpunch_05": {
+     "hand_lead": [
+      379.4,
+      235.7
+     ],
+     "hand_rear": [
+      307.4,
+      258.0
+     ],
+     "head": [
+      294.8,
+      203.8
+     ]
+    },
+    "vinod_hpunch_06": {
+     "hand_lead": [
+      382.9,
+      237.5
+     ],
+     "hand_rear": [
+      311.1,
+      259.6
+     ],
+     "head": [
+      299.1,
+      206.0
+     ]
+    },
+    "vinod_hpunch_07": {
+     "hand_lead": [
+      385.9,
+      246.6
+     ],
+     "hand_rear": [
+      314.7,
+      261.3
+     ],
+     "head": [
+      304.4,
+      208.8
+     ]
+    },
+    "vinod_hpunch_08": {
+     "hand_lead": [
+      351.8,
+      224.8
+     ],
+     "hand_rear": [
+      297.1,
+      235.4
+     ],
+     "head": [
+      275.2,
+      183.7
+     ]
+    },
+    "vinod_hpunch_09": {
+     "hand_lead": [
+      323.5,
+      216.3
+     ],
+     "hand_rear": [
+      285.3,
+      224.4
+     ],
+     "head": [
+      256.6,
+      174.3
+     ]
+    },
+    "vinod_hkick_00": {
+     "hand_lead": [
+      293.7,
+      214.0
+     ],
+     "hand_rear": [
+      270.5,
+      229.6
+     ],
+     "head": [
+      232.2,
+      175.1
+     ]
+    },
+    "vinod_hkick_01": {
+     "hand_lead": [
+      285.2,
+      207.6
+     ],
+     "hand_rear": [
+      263.2,
+      233.0
+     ],
+     "head": [
+      220.4,
+      172.0
+     ]
+    },
+    "vinod_hkick_02": {
+     "hand_lead": [
+      280.8,
+      204.9
+     ],
+     "hand_rear": [
+      259.3,
+      235.4
+     ],
+     "head": [
+      214.6,
+      171.0
+     ]
+    },
+    "vinod_hkick_03": {
+     "hand_lead": [
+      274.3,
+      210.6
+     ],
+     "hand_rear": [
+      220.1,
+      286.2
+     ],
+     "head": [
+      190.9,
+      174.9
+     ]
+    },
+    "vinod_hkick_04": {
+     "hand_lead": [
+      263.6,
+      223.2
+     ],
+     "hand_rear": [
+      145.9,
+      318.9
+     ],
+     "head": [
+      168.7,
+      184.6
+     ]
+    },
+    "vinod_hkick_05": {
+     "hand_lead": [
+      263.6,
+      223.2
+     ],
+     "hand_rear": [
+      145.9,
+      318.9
+     ],
+     "head": [
+      168.7,
+      184.6
+     ]
+    },
+    "vinod_hkick_06": {
+     "hand_lead": [
+      263.6,
+      223.2
+     ],
+     "hand_rear": [
+      145.9,
+      318.9
+     ],
+     "head": [
+      168.7,
+      184.6
+     ]
+    },
+    "vinod_hkick_07": {
+     "hand_lead": [
+      281.0,
+      217.2
+     ],
+     "hand_rear": [
+      221.8,
+      289.5
+     ],
+     "head": [
+      197.7,
+      176.6
+     ]
+    },
+    "vinod_hkick_08": {
+     "hand_lead": [
+      292.4,
+      217.4
+     ],
+     "hand_rear": [
+      259.9,
+      255.9
+     ],
+     "head": [
+      220.7,
+      175.8
+     ]
+    },
+    "vinod_hkick_09": {
+     "hand_lead": [
+      299.0,
+      219.7
+     ],
+     "hand_rear": [
+      273.5,
+      235.8
+     ],
+     "head": [
+      236.1,
+      177.8
+     ]
+    },
+    "vinod_throw_00": {
+     "hand_lead": [
+      338.4,
+      215.5
+     ],
+     "hand_rear": [
+      321.2,
+      223.7
+     ],
+     "head": [
+      258.2,
+      175.0
+     ]
+    },
+    "vinod_throw_01": {
+     "hand_lead": [
+      363.0,
+      219.4
+     ],
+     "hand_rear": [
+      352.2,
+      225.1
+     ],
+     "head": [
+      272.3,
+      181.6
+     ]
+    },
+    "vinod_throw_02": {
+     "hand_lead": [
+      330.7,
+      206.2
+     ],
+     "hand_rear": [
+      316.8,
+      211.8
+     ],
+     "head": [
+      253.5,
+      174.3
+     ]
+    },
+    "vinod_throw_03": {
+     "hand_lead": [
+      296.9,
+      160.9
+     ],
+     "hand_rear": [
+      291.9,
+      177.4
+     ],
+     "head": [
+      215.2,
+      171.6
+     ]
+    },
+    "vinod_throw_04": {
+     "hand_lead": [
+      238.3,
+      130.9
+     ],
+     "hand_rear": [
+      248.8,
+      151.0
+     ],
+     "head": [
+      177.5,
+      178.9
+     ]
+    },
+    "vinod_throw_05": {
+     "hand_lead": [
+      295.4,
+      178.3
+     ],
+     "hand_rear": [
+      282.5,
+      197.0
+     ],
+     "head": [
+      217.1,
+      170.3
+     ]
+    },
+    "vinod_parry_00": {
+     "hand_lead": [
+      296.1,
+      171.8
+     ],
+     "hand_rear": [
+      262.8,
+      225.7
+     ],
+     "head": [
+      203.7,
+      174.0
+     ]
+    },
+    "vinod_parry_01": {
+     "hand_lead": [
+      293.1,
+      171.6
+     ],
+     "hand_rear": [
+      262.8,
+      225.7
+     ],
+     "head": [
+      203.7,
+      174.0
+     ]
+    },
+    "vinod_parry_02": {
+     "hand_lead": [
+      306.4,
+      193.8
+     ],
+     "hand_rear": [
+      270.2,
+      221.4
+     ],
+     "head": [
+      223.7,
+      170.8
+     ]
+    },
+    "vinod_backdash_00": {
+     "hand_lead": [
+      264.8,
+      221.8
+     ],
+     "hand_rear": [
+      240.9,
+      232.7
+     ],
+     "head": [
+      192.9,
+      183.1
+     ]
+    },
+    "vinod_backdash_01": {
+     "hand_lead": [
+      264.8,
+      233.0
+     ],
+     "hand_rear": [
+      240.9,
+      243.9
+     ],
+     "head": [
+      192.9,
+      194.3
+     ]
+    },
+    "vinod_backdash_02": {
+     "hand_lead": [
+      283.4,
+      210.5
+     ],
+     "hand_rear": [
+      258.9,
+      219.2
+     ],
+     "head": [
+      218.3,
+      169.8
+     ]
+    },
+    "vinod_roll_00": {
+     "hand_lead": [
+      352.0,
+      282.0
+     ],
+     "hand_rear": [
+      341.6,
+      284.7
+     ],
+     "head": [
+      333.5,
+      268.2
+     ]
+    },
+    "vinod_roll_01": {
+     "hand_lead": [
+      363.3,
+      388.0
+     ],
+     "hand_rear": [
+      363.4,
+      384.5
+     ],
+     "head": [
+      369.7,
+      390.3
+     ]
+    },
+    "vinod_roll_02": {
+     "hand_lead": [
+      368.3,
+      412.2
+     ],
+     "hand_rear": [
+      370.2,
+      408.3
+     ],
+     "head": [
+      376.6,
+      418.9
+     ]
+    },
+    "vinod_roll_03": {
+     "hand_lead": [
+      357.3,
+      372.8
+     ],
+     "hand_rear": [
+      356.2,
+      369.8
+     ],
+     "head": [
+      362.1,
+      372.3
+     ]
+    },
+    "vinod_roll_04": {
+     "hand_lead": [
+      339.1,
+      242.0
+     ],
+     "hand_rear": [
+      323.5,
+      246.8
+     ],
+     "head": [
+      307.1,
+      219.1
+     ]
+    },
+    "vinod_crumple_00": {
+     "hand_lead": [
+      116.7,
+      312.5
+     ],
+     "hand_rear": [
+      87.0,
+      306.6
+     ],
+     "head": [
+      129.9,
+      203.2
+     ]
+    },
+    "vinod_crumple_01": {
+     "hand_lead": [
+      217.6,
+      307.9
+     ],
+     "hand_rear": [
+      193.4,
+      305.7
+     ],
+     "head": [
+      223.4,
+      181.8
+     ]
+    },
+    "vinod_crumple_02": {
+     "hand_lead": [
+      316.0,
+      322.1
+     ],
+     "hand_rear": [
+      299.7,
+      315.3
+     ],
+     "head": [
+      314.9,
+      214.4
+     ]
+    },
+    "vinod_crumple_03": {
+     "hand_lead": [
+      322.7,
+      326.4
+     ],
+     "hand_rear": [
+      306.8,
+      319.1
+     ],
+     "head": [
+      322.8,
+      219.9
+     ]
+    },
+    "vinod_crumple_04": {
+     "hand_lead": [
+      324.9,
+      263.9
+     ],
+     "hand_rear": [
+      303.2,
+      262.2
+     ],
+     "head": [
+      281.3,
+      184.1
+     ]
+    },
+    "vinod_getup_00": {
+     "hand_lead": [
+      62.4,
+      445.1
+     ],
+     "hand_rear": [
+      64.2,
+      442.0
+     ],
+     "head": [
+      122.5,
+      452.9
+     ]
+    },
+    "vinod_getup_01": {
+     "hand_lead": [
+      157.8,
+      330.9
+     ],
+     "hand_rear": [
+      134.6,
+      326.3
+     ],
+     "head": [
+      165.2,
+      208.4
+     ]
+    },
+    "vinod_getup_02": {
+     "hand_lead": [
+      343.2,
+      353.6
+     ],
+     "hand_rear": [
+      317.5,
+      365.0
+     ],
+     "head": [
+      278.0,
+      272.9
+     ]
+    },
+    "vinod_getup_03": {
+     "hand_lead": [
+      327.0,
+      267.1
+     ],
+     "hand_rear": [
+      303.7,
+      275.7
+     ],
+     "head": [
+      261.2,
+      207.5
+     ]
+    },
+    "vinod_getup_04": {
+     "hand_lead": [
+      301.9,
+      212.5
+     ],
+     "hand_rear": [
+      277.1,
+      219.0
+     ],
+     "head": [
+      243.8,
+      170.5
      ]
     },
     "vinod_special1_disco_00": {

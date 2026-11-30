@@ -4,10 +4,22 @@ import { Assets, Sprite, ColorMatrixFilter } from 'pixi.js'
 const WHITE = new ColorMatrixFilter()
 WHITE.matrix = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
 import { Presence } from './present.js'
+import { MOVES } from './moves.js'
 
 // Fighter sprite atlases (<id>.json, made by tools/sprites/polish_sprites.py). meta.scale = 0.6667, so PixiJS
 // shows them at full stage size: one art pixel = 3 world px, like the stage. Falls back to the silhouette if missing.
-const FPS = { idle: 8, walk: 12, jump: 10, punch: 15, kick: 14, crouch: 12, hit: 12, block: 12, ko: 10, victory: 8 }
+const FPS = { idle: 8, walk: 12, jump: 10, punch: 15, kick: 14, crouch: 12, hit: 12, block: 12, ko: 10, victory: 8, backdash: 10, roll: 13, getup: 16 }
+// Attack frames are timed to the move data, not a flat fps: [startup frames, active frames, recovery frames]
+// of each sheet, so the extended pose is on screen exactly while the hitbox is out.
+const PHASES = { punch: [3, 3, 2], hpunch: [5, 2, 3], kick: [3, 3, 2], hkick: [4, 3, 3], throw: [2, 2, 2] }
+function phaseFrame(sheetName, move, t) {
+  const [a, b, c] = PHASES[sheetName]
+  const m = MOVES[move]
+  if (!m) return 0
+  if (t < m.on) return Math.floor((t / m.on) * a)
+  if (t < m.off) return a + Math.floor(((t - m.on) / (m.off - m.on)) * b)
+  return Math.min(a + b + c - 1, a + b + Math.floor(((t - m.off) / Math.max(0.01, m.dur - m.off)) * c))
+}
 const LOOP = new Set(['idle', 'walk', 'victory'])
 const cache = {}
 
@@ -36,12 +48,27 @@ export class SkinSprite {
   update(f, anim, time, dt = 0, shudder = 0) {
     const anims = this.skin.sheet.animations
     const pres = this.pres.update(f, dt)
-    let name = { airkick: 'kick', stun: 'hit', dash: 'walk', climb: 'jump', hpunch: 'punch', hkick: 'kick', throw: 'punch', backdash: 'jump', fdash: 'walk', roll: 'crouch', parried: 'hit' }[anim] ?? anim
-    // heavies play the light frames slower, with the wind-up held (until the 12-frame sets land)
-    if (anim === 'hpunch' || anim === 'hkick') time *= 0.55
+    let name = { airkick: 'kick', stun: 'hit', dash: 'walk', climb: 'jump', fdash: 'walk', parried: 'hit' }[anim] ?? anim
     let fps = FPS[name] || 12
     let loop = LOOP.has(name)
     let fixed = null
+    // hit reactions: big hits and launches crumple; a launched fighter who lands gets up (visual only)
+    if (anim === 'hit' && anims.crumple && (f.launched || f.hitT >= 0.45)) {
+      name = 'crumple'
+      fixed = f.onGround ? Math.min(4, 2 + Math.floor(Math.max(0, time - 0.15) * 10)) : Math.min(1, Math.floor(time * 12))
+    }
+    if (f.act === 'hit' && f.launched) this.wasLaunched = true
+    else if (f.act !== 'hit') {
+      if (this.wasLaunched && f.onGround && f.act !== 'ko') this.getupT = 0
+      this.wasLaunched = false
+    }
+    if (this.getupT != null) {
+      this.getupT += dt
+      if (this.getupT > 0.2 || !(f.act === 'idle' || f.act === 'walk') || !anims.getup) this.getupT = null
+      else { name = 'getup'; fixed = 2 + Math.min(2, Math.floor(this.getupT * 15)) }
+    }
+    if (anim === 'block' && f.parryT > 0 && anims.parry) { name = 'parry'; fixed = 0 }
+    if (PHASES[name] && anims[name] && f.act === anim) fixed = phaseFrame(name, anim, f.actT)
     if (f.act !== 'special') {
       const o = pres.frameFor(f, name, anims)
       if (o) { name = o[0]; fixed = o[1] }
@@ -70,7 +97,12 @@ export class SkinSprite {
     this.sprite.rotation = pres.rot
     const white = f.flash > 0.045
     if (white !== this.white) { this.white = white; this.sprite.filters = white ? [WHITE] : null }
-    this.sprite.tint = f.flash > 0 && !white ? 0xffb0a0 : f.stunT > 0 ? 0xfff2a0 : 0xffffff
-    this.sprite.alpha = f.act === 'ko' && time > 2 ? 0.9 : 1
+    // defender-state read at a glance: hurt red, dazed yellow, EX armour gold, guarding cool blue, i-frames ghosted
+    this.sprite.tint = f.flash > 0 && !white ? 0xffb0a0
+      : f.stunT > 0 ? 0xfff2a0
+      : f.armorT > 0 ? 0xffd870
+      : f.blockStunT > 0 || (f.block && f.act !== 'hit') ? 0xc4d8ff
+      : 0xffffff
+    this.sprite.alpha = f.invulnT > 0 && f.act !== 'ko' ? (Math.floor(performance.now() / 50) % 2 ? 0.55 : 0.8) : f.act === 'ko' && time > 2 ? 0.9 : 1
   }
 }

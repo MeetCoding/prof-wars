@@ -220,6 +220,32 @@ kbd {
 .marks th, .marks td { text-align: left; height: 45px; box-shadow: inset 0 calc(-1 * var(--p)) 0 0 var(--sand-shade); }
 .marks .num { font-family: var(--display); font-weight: 700; font-size: 30px; text-align: right; color: var(--brick); }
 .result-actions { display: flex; gap: 15px; flex-wrap: wrap; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: -6px 0 15px; }
+.stats div { background: var(--sand-shade); padding: 6px 9px 4px; }
+.stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.stats dd { margin: 0; font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--brick); }
+.tip { margin: 0 0 18px; max-width: 46ch; font-size: 16px; }
+.tip b { color: var(--brick); }
+
+/* tutorial lecture panel */
+.lesson {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; display: grid; gap: 3px; justify-items: center; text-align: center;
+  width: min(560px, calc(100% - 24px)); padding: 9px 18px 12px; background: var(--ink); color: var(--sand-light); box-shadow: 0 0 0 4px var(--gold), var(--px-drop);
+}
+.lesson small { font-family: var(--display); font-size: 13px; opacity: 0.7; letter-spacing: 0.1em; }
+.lesson b { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--gold); }
+.lesson .goal { font-family: var(--display); font-weight: 600; font-size: 18px; }
+.lesson .how { font-size: 15px; opacity: 0.85; }
+.lesson.passed { box-shadow: 0 0 0 4px #7dff8a, var(--px-drop); }
+.lesson .btn { margin-top: 6px; }
+.lectures-btn { margin-top: 12px; width: 100%; }
+/* move list */
+.movelist table { width: 100%; border-collapse: collapse; }
+.movelist th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; }
+.movelist td { padding: 4px 6px 4px 0; }
+.movelist .num { text-align: right; font-family: var(--display); font-weight: 700; }
+.movelist .plus { color: #2f8a3a; }
+.movelist .minus { color: var(--brick); }
 .result-art { padding: 0 21px; align-self: end; margin-bottom: max(0px, calc(16.7vh - 60px)); filter: drop-shadow(0 6px 0 rgba(46, 38, 32, 0.35)); }
 
 /* ---------- fight */
@@ -243,6 +269,30 @@ kbd {
   85% { opacity: 1; }
   100% { opacity: 0; }
 }
+/* K.O. stamp: a red rubber "FAIL" grade stamp, tilted, thumped onto the screen */
+.banner.stamp {
+  top: 38%; color: #e8312a; font-size: clamp(72px, 15vw, 190px); letter-spacing: 0.08em; padding: 0.04em 0.28em 0.08em;
+  border: 0.07em solid #e8312a; background: rgba(255, 240, 220, 0.08); text-shadow: 0 6px 0 var(--ink);
+  box-shadow: 0 6px 0 var(--ink), inset 0 0 0 4px rgba(46, 38, 32, 0.35);
+  animation: stamp 2.6s steps(1, end) forwards;
+}
+@keyframes stamp {
+  0% { transform: translate(-50%, -50%) rotate(-9deg) scale(2.2); opacity: 0; }
+  5% { transform: translate(-50%, -50%) rotate(-9deg) scale(1.15); opacity: 1; }
+  9% { transform: translate(-50%, -50%) rotate(-9deg) scale(0.96); }
+  13% { transform: translate(-50%, -50%) rotate(-9deg) scale(1); }
+  88% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-9deg) scale(1); opacity: 0; }
+}
+/* victory quote: a speech panel under the winner's name */
+.quote {
+  position: absolute; left: 50%; top: 17%; transform: translateX(-50%); display: grid; gap: 4px; justify-items: center;
+  max-width: min(640px, calc(100% - 40px)); padding: 10px 20px 13px; background: var(--ink); box-shadow: 0 0 0 4px var(--c, var(--gold)), var(--px-drop);
+  pointer-events: none; text-align: center; animation: quotepop 0.25s steps(3);
+}
+@keyframes quotepop { from { transform: translate(-50%, 12px); opacity: 0; } }
+.quote b { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c, var(--gold)); }
+.quote span { font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.6vw, 26px); color: var(--sand-light); line-height: 1.2; }
 .fight-toast { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--gold); padding: 6px 15px; font-family: var(--display); font-weight: 600; font-size: 16px; box-shadow: var(--px-drop); animation: fade 1.4s forwards; pointer-events: none; }
 @keyframes fade { 70% { opacity: 1; } 100% { opacity: 0; } }
 

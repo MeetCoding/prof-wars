@@ -88,3 +88,16 @@ export const PROFS = [
 ]
 
 export const PROF = Object.fromEntries(PROFS.map((p) => [p.id, p]))
+
+// victory quotes (TASKS.md 7.2): one is picked at random on a K.O.
+export const QUOTES = {
+  akhilesh: ['Your impedance was never matched.', 'Gain: high. Your grade: low.', 'Reflection coefficient of that defence? One.'],
+  biplab: ['Second helping? I insist.', 'That was a light snack. Class resumes after lunch.', 'Too much masala for you?'],
+  brijesh: ['Pedal harder next semester.', 'Game over. Insert another attendance.', 'Ride to the dean’s office. Now.'],
+  meenakshi: ['Decomposed into its frequencies.', 'Every signal fades. Yours faster.', 'Phase shifted. Permanently.'],
+  pyari: ['That was the gentle version.', 'Hulk tired. Hulk still wins.', 'Eye patch stays on next time. Maybe.'],
+  sarvana: ['Gain of a million. Your output: zero.', 'Wig’s back. Your marks aren’t.', 'Virtual short, real knockout.'],
+  sparsh: ['Overclocked. You under-performed.', 'Blue screen. Reboot next semester.', 'Not enough RAM for this fight.'],
+  tharun: ['Breathe in. You lost. Breathe out.', 'Loss converged. Yours.', 'Ommm… and you’re out.'],
+  vinod: ['Disciplinary committee has ruled.', 'Notice served. Attendance: absent.', 'Convolved and dismissed.'],
+}

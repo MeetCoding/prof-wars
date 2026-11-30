@@ -4,10 +4,13 @@ import { Fighter, MOVES, MELEE } from './fighter.js'
 import { METER, METER_MAX, SUPERS, SUPER, BAR } from './moves.js'
 import { exDef } from './specials.js'
 import { sfx, startAudio } from './audio.js'
+import { startMusic, stopMusic, setIntensity, crowd } from './music.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
 import { updateEntity, drawEntity, fireSpecial } from './specials.js'
 import { Bot } from './bot.js'
+import { QUOTES } from '../profs.js'
+import { Tutor } from './tutorial.js'
 import { Input } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
 import { loadSkin, SkinSprite } from './skins.js'
@@ -75,6 +78,7 @@ export class Game {
     this.arena = this.opts.arena === false ? null : { c: (SPAWN[0] + SPAWN[1]) / 2, half: 1150 }
     this.fighters.forEach((f) => { f.arena = this.arena })
     startAudio()
+    startMusic(this.opts.stage || 'campus')
     this.me = this.fighters[this.side]
     this.them = this.fighters[1 - this.side]
     if (mode === 'bot') this.bot = new Bot(this.them, this.opts.botLevel ?? 0.5)
@@ -93,7 +97,9 @@ export class Game {
     }))
 
     const emit = (m) => this.onEvent(m)
-    this.ref = mode === 'online' ? new NetReferee(this.opts.net, emit) : new LocalReferee(emit)
+    this.ref = mode === 'online' ? new NetReferee(this.opts.net, emit) : new LocalReferee(emit, { endless: !!this.opts.tutorial })
+    this.stats = [0, 1].map(() => ({ dmg: 0, hits: 0, blocked: 0, combo: 0, parries: 0, throws: 0, specials: 0, supers: 0, heavies: 0 }))
+    if (this.opts.tutorial) this.tutor = new Tutor(this, !!this.opts.touch)
     this.input.attach()
     this.layout()
     this.onResize = () => this.layout()
@@ -139,13 +145,21 @@ export class Game {
     const VW = this.viewW / zoom, VH = this.viewH / zoom
     // centre between the fighters, but never lose your own fighter when they run far apart
     const me = this.me
-    const cx = Math.max(me.x - VW * 0.36, Math.min(me.x + VW * 0.36, (a.x + b.x) / 2))
+    let cx = Math.max(me.x - VW * 0.36, Math.min(me.x + VW * 0.36, (a.x + b.x) / 2))
     const feet = Math.max(a.anchorY, b.anchorY)
     const top = Math.min(a.anchorY - a.H, b.anchorY - b.H)
     const t = {
       x: cx - VW / 2,
       y: Math.max(0, Math.min(WORLD_H - VH, Math.min(feet - VH * 0.78, top - VH * 0.12))),
       zoom,
+    }
+    // K.O.: push in on the loser
+    if (this.koFocus) {
+      const L = this.koFocus
+      t.zoom = Math.min(1.7, Math.max(zoom, close * 1.3))
+      const VW3 = this.viewW / t.zoom, VH3 = this.viewH / t.zoom
+      t.x = L.x - VW3 / 2
+      t.y = Math.max(0, Math.min(WORLD_H - VH3, L.y - VH3 * 0.7))
     }
     if (!this.cam || snap) this.cam = t
     else {
@@ -224,6 +238,7 @@ export class Game {
     this.camKick = 0.1
     this.flashScreen = 0.25
     this.sfx('superHit', f)
+    crowd(0.9)
   }
 
   // the comeback: once a round, under 25% HP, +10% damage and half a bar
@@ -235,6 +250,24 @@ export class Game {
     f.gain(BAR / 2)
     this.popup(f.x, f.y - f.H - 60, 'SUPPLEMENTARY!', 0xa84b30)
     this.sfx('comeback', f)
+    crowd(0.6)
+  }
+
+  // report-card stats (both sides), from the referee's damage events
+  track(m) {
+    if (m.move === 'drain' || m.target === m.from) return
+    const a = this.stats[m.from], d = this.stats[m.target]
+    if (!a || !d) return
+    if (m.parried) { d.parries++; return }
+    if (m.blocked) { d.blocked++; return }
+    a.dmg += m.amount || 0
+    a.hits++
+    if (m.move === 'throw') a.throws++
+    else if (m.move === 'super') a.supers++
+    else if (m.move === 'hpunch' || m.move === 'hkick') a.heavies++
+    else if (!(m.move in MOVES)) a.specials++
+    const att = this.fighters[m.from]
+    a.combo = Math.max(a.combo, att?.ctrl !== 'remote' ? att?.combo || 1 : 1)
   }
 
   toast(text) {
@@ -248,7 +281,7 @@ export class Game {
     switch (m.t) {
       case 'round_start': {
         this.fighting = false
-        H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = m.time
+        H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = this.tutor ? '∞' : m.time
         this.entities.forEach(dropWeaponSprite)
         this.entities = []
         this.fighters[0].reset(SPAWN[0], 1)
@@ -258,6 +291,8 @@ export class Game {
         this.cam = null
         this.fighters.forEach((f) => { f.tx = undefined })
         this.countdown = m.countdown
+        this.koFocus = null; this.slowmo = 0
+        if (H.quote) H.quote = null
         this.banner(`Round ${m.round}`)
         setTimeout(() => { if (!this.destroyed) { this.fighting = true; this.banner('Fight!') } }, m.countdown * 1000)
         break
@@ -265,6 +300,8 @@ export class Game {
       case 'tick': H.time = m.time; break
       case 'dmg': {
         H.hp = m.hp
+        this.tutor?.hit(m)
+        this.track(m)
         const tf = this.fighters[m.target]
         const att = this.fighters[m.from]
         if (m.proj) this.entities = this.entities.filter((e) => { if (e.id !== m.proj) return true; dropWeaponSprite(e); return false })
@@ -300,6 +337,7 @@ export class Game {
           this.sfx(m.blocked ? 'block' : m.move === 'throw' ? 'throw' : heavy > 0.55 || m.move === 'hpunch' || m.move === 'hkick' ? 'hitH' : 'hitL', tf)
           if (m.fx?.stun && !m.blocked && m.move === 'DISCO Notice') this.attachFx(tf, 'disco', m.fx.stun)
           this.checkComeback(tf)
+          if (!m.blocked && (heavy > 0.6 || m.move === 'throw')) crowd(0.35)
         } else if (Math.random() < 0.5) this.popup(tf.x, tf.y - tf.H - 10, '~', 0xc77dff)
         break
       }
@@ -311,7 +349,21 @@ export class Game {
           if (w === -1) return
           if (i === w) { f.setAct('victory'); f.special = null; f.dashT = 0 } else { f.setAct('ko'); f.special = null; f.dashT = 0; if (m.reason !== 'time') f.knockOut(this.fighters[w].x) }
         })
-        this.banner(m.reason === 'time' ? (w === -1 ? 'Draw' : 'Time') : 'K.O.')
+        if (m.reason !== 'time' && w !== -1) {
+          // the final hit: slow motion, the camera pushes in on the loser, a red FAIL stamp, then the quote
+          this.slowmo = 1.2
+          crowd(1)
+          this.koFocus = this.fighters[1 - w]
+          this.banner('FAIL', 'stamp')
+          this.flashScreen = 0.12
+          const winner = this.fighters[w]
+          const lines = QUOTES[winner.prof.id] || []
+          setTimeout(() => {
+            if (this.destroyed || !lines.length) return
+            H.quote = { name: winner.prof.name, css: winner.prof.css, text: lines[Math.floor(Math.random() * lines.length)] }
+            this.hudVersion++
+          }, 1300)
+        } else this.banner(w === -1 ? 'Draw' : 'Time')
         this.sfx(m.reason === 'time' ? 'round' : 'ko')
         this.shake(14)
         break
@@ -319,7 +371,7 @@ export class Game {
       case 'match_end': {
         H.score = m.score
         const won = m.winner === this.side
-        setTimeout(() => this.opts.onEnd?.({ won, score: m.score, side: this.side, reason: m.reason, names: H.names, profs: H.profs }), 900)
+        setTimeout(() => this.opts.onEnd?.({ won, score: m.score, side: this.side, reason: m.reason, names: H.names, profs: H.profs, stats: this.stats }), 900)
         break
       }
       case 'opp_left':
@@ -378,8 +430,9 @@ export class Game {
     if (canMove(b) && Math.sign(b.vx) === -s) b.vx *= 0.3
   }
 
-  banner(text) {
+  banner(text, style = null) {
     this.hud.banner = text
+    this.hud.bannerStyle = style
     this.hud.bannerKey++
     this.hudVersion++
   }
@@ -428,6 +481,11 @@ export class Game {
     if (this.paused) { this.draw(0); return }
     if (this.cinematic > 0) { this.cinematic -= dt; this.draw(0); return }
     if (this.hitstop > 0) { this.hitstop -= dt; this.draw(0); return }
+    // K.O. slow motion: quarter speed, easing back to normal over its last third
+    if (this.slowmo > 0) {
+      this.slowmo -= dt
+      dt *= this.slowmo > 0.4 ? 0.25 : 0.25 + 0.75 * (1 - Math.max(0, this.slowmo) / 0.4)
+    }
     this.acc += dt
     while (this.acc >= STEP) {
       this.acc -= STEP
@@ -439,6 +497,9 @@ export class Game {
       this.sendAcc += dt
       if (this.sendAcc >= 1 / 30) { this.sendAcc = 0; this.ref.sendState(this.me.snapshot()) }
     }
+    // music intensity climbs as HP drops and the clock runs down
+    const low = Math.min(...this.hud.hp) / 100
+    setIntensity(this.fighting ? 0.25 + 0.6 * (1 - low) + (this.hud.time < 15 ? 0.3 : 0) : 0.1)
     const e = this.hud.energy
     const ne = [Math.floor(this.fighters[0].energy), Math.floor(this.fighters[1].energy)]
     void METER_MAX
@@ -449,7 +510,8 @@ export class Game {
     this.clock = (this.clock || 0) + dt
     const myIn = this.input.read()
     this.me.update(dt, myIn, this)
-    if (this.them.ctrl === 'bot') this.them.update(dt, this.bot.read(dt, this), this)
+    if (this.tutor) this.tutor.update(dt)
+    if (this.them.ctrl === 'bot') this.them.update(dt, this.tutor ? this.tutor.botInput(dt) : this.bot.read(dt, this), this)
     else this.them.updatePuppet(dt)
     // fighters may overlap (no body push); the sliding arena keeps them in one fight
     this.updateArena(dt)
@@ -501,6 +563,31 @@ export class Game {
       const ground = groundBelow(f)
       const k = Math.max(0.3, 1 - (ground - f.y) / 400)
       sh.ellipse(f.x, ground + 2, f.H * 0.22 * k, 9 * k).fill({ color: 0x000000, alpha: 0.5 })
+      // telegraph: a special's wind-up glows in the prof's colour (gold for EX and the super)
+      const sp = f.act === 'special' ? f.special : null
+      const winding = (sp && f.actT < (sp.fireT ?? 0.25)) || (f.act === 'super' && f.actT < SUPER.fireT)
+      if (winding) {
+        const col = f.act === 'super' || f.ex ? 0xffd24a : f.prof.accent
+        const t = performance.now() / 1000
+        const pulse = 0.55 + 0.45 * Math.sin(t * 30)
+        sh.ellipse(f.x, f.y + 2, f.H * 0.34, 15).stroke({ width: 6, color: col, alpha: 0.8 * pulse })
+        for (let j = 0; j < 7; j++) {
+          const ph = (t * 1.8 + j / 7) % 1
+          const px = Math.round((f.x + Math.sin(j * 2.3) * f.H * 0.22) / 3) * 3
+          const py = Math.round((f.y - ph * f.H * 0.9) / 3) * 3
+          sh.rect(px, py, 9, 9).fill({ color: col, alpha: (1 - ph) * 0.9 })
+        }
+      }
+    }
+    // cross-up warning: the opponent is about to land on your other side, so the block direction flips
+    const me = this.me, op = this.them
+    if (me && op && !op.onGround && op.act !== 'hit' && op.act !== 'ko' && Math.abs(op.x - me.x) < 260) {
+      const land = op.x + op.vx * 0.28
+      if (Math.sign(land - me.x) !== Math.sign(op.x - me.x) && Math.abs(land - me.x) > 20) {
+        const d = Math.sign(land - me.x), x0 = me.x, y0 = me.y - me.H - 34
+        const blink = Math.floor(performance.now() / 90) % 2
+        sh.poly([x0 - d * 18, y0 - 15, x0 + d * 15, y0, x0 - d * 18, y0 + 15, x0 - d * 6, y0]).fill({ color: blink ? 0xff4136 : 0xffffff, alpha: 0.95 })
+      }
     }
 
     this.sortFighters()
@@ -703,6 +790,7 @@ export class Game {
 
   destroy() {
     this.destroyed = true
+    stopMusic()
     this.openGate?.()
     this.input.detach()
     window.removeEventListener('resize', this.onResize)

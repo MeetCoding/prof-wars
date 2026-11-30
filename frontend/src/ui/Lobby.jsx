@@ -4,7 +4,7 @@ import ProfSprite from './ProfSprite.jsx'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
 
-export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onChangeProf, onChat }) {
+export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onChangeProf, onChat }) {
   const self = players.find((p) => p.name === me.name)
   const queued = self?.status === 'queue'
   const others = players.filter((p) => p.name !== me.name)
@@ -88,6 +88,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
             ))}
           </div>
         </div>
+        <button className="btn btn-quiet lectures-btn" onClick={onLectures}>New here? Attend the lectures (tutorial)</button>
       </section>
 
       <section className="board" aria-label="Notice board">

@@ -4,6 +4,7 @@ import { fireSpecial, exDef, SPECIAL_ANIM, SPECIAL_FIRE_T } from './specials.js'
 import {
   MOVES, MELEE, ATTACKS, SPECIAL_HITSTUN, SPECIAL_BLOCKSTUN, PARRY_WINDOW, PARRY_LOCK, PARRIED_STAGGER,
   BACKDASH, FORWARD_DASH, ROLL, DOUBLE_TAP, comboScale, JUGGLE_LIMIT, BAR, METER_MAX, METER, SPECIAL_COOLDOWN, SUPER,
+  CHAIN_SKIP,
 } from './moves.js'
 
 export { MOVES, MELEE }
@@ -81,6 +82,9 @@ export class Fighter {
 
   startAttack(name, game) {
     this.setAct(name)
+    // target combo: a heavy chained within 0.3 s of a light that hit skips most of its wind-up,
+    // so light, light, heavy connects even with the hold-to-heavy input
+    if ((name === 'hpunch' || name === 'hkick') && this.clock - (this.chainT ?? -9) < 0.3) { this.actT = CHAIN_SKIP; this.chainT = -9 }
     this.hitDone = false
     this.crouch = false
     this.block = false
@@ -304,6 +308,7 @@ export class Fighter {
       const dmg = m.dmg * this.prof.power * comboScale(this.combo) * (this.supp ? 1.1 : 1)
       game.reportHit(this, opp, dmg, name, false, { kb: m.push * this.face, hitstun: m.hitstun, launch: m.launch || 0 })
       if (this.combo >= 2) game.comboPopup?.(this, this.combo)
+      if (m.light) this.chainT = this.clock
     }
   }
 
@@ -454,6 +459,7 @@ export class Fighter {
     if (ev.move === 'drain') return
     if (this.act !== 'special' || this.special?.type !== 'dash') {
       this.setAct('hit')
+      this.actT = 0 // a fresh hit restarts the stun, even mid-combo
       this.hitT = (fx.hitstun ?? data?.hitstun ?? SPECIAL_HITSTUN) / 60
       this.special = null
       this.dashT = 0
