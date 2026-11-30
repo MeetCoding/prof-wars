@@ -520,3 +520,14 @@ kbd {
 .merit li span:nth-child(3) { font-size: 12px; opacity: 0.75; }
 .merit .num { text-align: right; font-family: var(--display); font-weight: 700; }
 .login label small { font-weight: 400; opacity: 0.7; }
+
+/* private rooms */
+.private { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin: 6px 0 15px; }
+.private .join { display: flex; gap: 6px; }
+.private input { width: 92px; font-family: var(--display); font-size: 20px; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 9px; border: 0; background: var(--sand-light); box-shadow: inset 0 0 0 3px var(--ink); }
+.code-wait { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; align-items: center; width: 100%; padding: 9px 12px; background: var(--ink); color: var(--sand-light); }
+.code-wait span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+.code-wait b { font-family: var(--display); font-size: 34px; letter-spacing: 0.2em; color: var(--gold); grid-row: span 2; text-align: right; }
+.code-wait small { font-size: 13px; }
+.code-wait .btn { grid-column: 1 / -1; justify-self: start; color: var(--sand-light); }
+.watching-tag { position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: #e8312a; color: #fff; font-family: var(--display); font-weight: 700; letter-spacing: 0.08em; }

@@ -16,7 +16,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const [confirm, setConfirm] = useState(false)
   const [moves, setMoves] = useState(false)
   // PC players get the controls card before the first round
-  const [manual, setManual] = useState(() => !isTouch && localStorage.getItem('pw.skipManual') !== '1')
+  const [manual, setManual] = useState(() => !isTouch && match.mode !== 'spectate' && localStorage.getItem('pw.skipManual') !== '1')
   const started = useRef(false)
 
   const begin = () => {
@@ -146,7 +146,9 @@ export default function Fight({ match, net, onEnd, onQuit }) {
           </div>
         </div>
       )}
-      {isTouch && <TouchPad game={game} prof={match.you.prof} energy={hud?.energy?.[side] ?? 0} />}
+      {match.mode === 'spectate' && <p className="watching-tag">Watching</p>}
+      {hud?.spectators > 0 && match.mode === 'online' && <p className="watching-tag">{hud.spectators} watching</p>}
+      {isTouch && match.mode !== 'spectate' && <TouchPad game={game} prof={match.you.prof} energy={hud?.energy?.[side] ?? 0} />}
       <div className="rotate">Turn your phone sideways to fight.</div>
     </main>
   )

@@ -3,7 +3,7 @@ import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
 import { rankTitle, fetchLeaderboard } from '../net.js'
 
-const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
+const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising', hosting: 'Waiting in a private room', watching: 'Watching a fight' }
 
 // the Dean's merit list: top CGPAs from ranked online matches
 function MeritList() {
@@ -28,12 +28,13 @@ function MeritList() {
   )
 }
 
-export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, onChangeProf, onChat }) {
+export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, hosting, onRoom, onWatch, onChangeProf, onChat }) {
   const self = players.find((p) => p.name === me.name)
   const queued = self?.status === 'queue'
   const others = players.filter((p) => p.name !== me.name)
   const [msg, setMsg] = useState('')
   const [level, setLevel] = useState(0.5)
+  const [code, setCode] = useState('')
   const [p2, setP2] = useState(() => PROFS.find((p) => p.id !== prof.id)?.id || 'biplab')
   const chatEnd = useRef(null)
   useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }) }, [chat])
@@ -93,7 +94,8 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
                     <td className="num" title={rankTitle(p.cgpa)}>{p.cgpa != null ? Number(p.cgpa).toFixed(2) : '–'}</td>
                     <td className="num">{p.wins}–{p.losses}</td>
                     <td className="act">
-                      {busy ? <span className="muted">Busy</span>
+                      {p.status === 'fighting' && p.room ? <button className="btn btn-quiet" onClick={() => onWatch(p.room)}>Watch</button>
+                        : busy ? <span className="muted">Busy</span>
                         : pending ? <button className="btn btn-quiet" onClick={() => onCancel(p.name)}>Cancel challenge</button>
                         : <button className="btn" onClick={() => onChallenge(p.name)}>Challenge</button>}
                     </td>
@@ -112,6 +114,24 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           {queued ? 'Waiting for an opponent… tap to stop' : 'Quick match'}
         </button>
         <p className="hint">Matches you with the next student who taps it.</p>
+        <div className="private">
+          {hosting ? (
+            <div className="code-wait" role="status">
+              <span>Room code</span><b>{hosting}</b>
+              <small>Tell your friend to enter this code. Waiting…</small>
+              <button className="btn btn-quiet" onClick={() => onRoom('cancel')}>Close room</button>
+            </div>
+          ) : (
+            <>
+              <button className="btn" onClick={() => onRoom('create')}>Private room</button>
+              <form className="join" onSubmit={(e) => { e.preventDefault(); if (code.length === 4) onRoom('join', code) }}>
+                <label htmlFor="code" className="sr">Room code</label>
+                <input id="code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))} placeholder="CODE" autoComplete="off" spellCheck={false} />
+                <button className="btn" disabled={code.length !== 4}>Join</button>
+              </form>
+            </>
+          )}
+        </div>
         <div className="practice">
           <button className="btn" onClick={() => onPractice(level)}>Practise against a bot</button>
           <div className="seg" role="radiogroup" aria-label="Bot difficulty">

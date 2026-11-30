@@ -26,6 +26,7 @@ export default function App() {
   const [match, setMatch] = useState(null)
   const [result, setResult] = useState(null)
   const [sem, setSem] = useState(null) // Semester Mode: { i, order, state }
+  const [hosting, setHosting] = useState(null) // private room code while waiting for a friend
   const net = useRef(null)
   const screenRef = useRef(screen)
   screenRef.current = screen
@@ -58,8 +59,15 @@ export default function App() {
           else flash(m.msg)
           break
         case 'match':
-          setInvites([]); setSent(new Set())
-          setMatch({ mode: 'online', side: m.side, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof] } })
+          setInvites([]); setSent(new Set()); setHosting(null)
+          // a reconnect mid-fight: the running game resyncs from the 'sync' that follows
+          if (m.rejoin && screenRef.current === 'fight') break
+          setMatch({ mode: 'online', side: m.side, room: m.room, you: { name: m.you.name, prof: PROF[m.you.prof] }, opp: { name: m.opp.name, prof: PROF[m.opp.prof] } })
+          setScreen('fight')
+          break
+        case 'room_code': setHosting(m.code); break
+        case 'spectate':
+          setMatch({ mode: 'spectate', side: 0, room: m.room, you: { name: m.a.name, prof: PROF[m.a.prof] }, opp: { name: m.b.name, prof: PROF[m.b.prof] } })
           setScreen('fight')
           break
       }
@@ -145,6 +153,11 @@ export default function App() {
   }
 
   const endFight = (r) => {
+    if (match.mode === 'spectate') {
+      flash(`${r.names?.[r.won ? 0 : 1] || 'Someone'} won ${r.score?.join('–') || ''}.`)
+      toLobby()
+      return
+    }
     if (match.semester) {
       const i = r.won ? sem.i + 1 : sem.i
       if (i >= SEMESTER_LEN) { localStorage.setItem('pw.deansList', '1'); setSem({ ...sem, i, state: 'cleared' }) }
@@ -174,6 +187,9 @@ export default function App() {
           me={me} prof={PROF[prof]} players={players} invites={invites} sent={sent} chat={chat} conn={conn}
           onChallenge={challenge} onCancel={cancelChallenge} onAnswer={answer}
           onQueue={(on) => net.current.send({ t: on ? 'queue' : 'unqueue' })}
+          hosting={hosting}
+          onRoom={(kind, code) => net.current.send(kind === 'create' ? { t: 'room_create' } : kind === 'cancel' ? { t: 'room_cancel' } : { t: 'room_join', code })}
+          onWatch={(room) => net.current.send({ t: 'spectate', room })}
           onPractice={practice} onLectures={lectures} onMode={startMode} onChangeProf={() => setScreen('select')}
           onChat={(text) => net.current.send({ t: 'chat', text })}
         />

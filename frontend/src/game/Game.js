@@ -26,6 +26,7 @@ export class Game {
   constructor(opts) {
     this.opts = opts
     this.side = opts.mode === 'online' ? opts.side : 0
+    this.spectate = opts.mode === 'spectate' // watching someone else's online fight: both fighters are puppets
     // local versus: two players on one keyboard (and gamepads 1 and 2); otherwise one player, any pad
     this.local = opts.mode === 'local'
     this.input = this.local ? new Input(KEYMAPS.p1, 0) : new Input(KEYMAPS.solo, 0)
@@ -83,6 +84,7 @@ export class Game {
     const ctrl = [null, null]
     ctrl[this.side] = 'local'
     ctrl[1 - this.side] = mode === 'online' ? 'remote' : mode === 'local' ? 'local' : 'bot'
+    if (this.spectate) { ctrl[0] = 'remote'; ctrl[1] = 'remote' }
     this.fighters = [new Fighter(0, profs[0], ctrl[0]), new Fighter(1, profs[1], ctrl[1])]
     // sliding arena: soft walls ~1.5 screens apart that follow the fighters (Tug of War has none)
     // Tug of War: no walls; run through to the far end (P1 goes right, P2 left), a K.O. sends you back a tile
@@ -110,7 +112,7 @@ export class Game {
     }))
 
     const emit = (m) => this.onEvent(m)
-    this.ref = mode === 'online' ? new NetReferee(this.opts.net, emit) : new LocalReferee(emit, { endless: !!(this.opts.tutorial || this.opts.training), tug: this.tug ? { progress: () => this.tugProgress() } : null })
+    this.ref = mode === 'online' || this.spectate ? new NetReferee(this.opts.net, emit, this.spectate) : new LocalReferee(emit, { endless: !!(this.opts.tutorial || this.opts.training), tug: this.tug ? { progress: () => this.tugProgress() } : null })
     this.stats = [0, 1].map(() => ({ dmg: 0, hits: 0, blocked: 0, combo: 0, parries: 0, throws: 0, specials: 0, supers: 0, heavies: 0 }))
     if (this.opts.tutorial) this.tutor = new Tutor(this, !!this.opts.touch)
     if (this.opts.training) { this.trainer = new Trainer(this); this.dbg = new Graphics(); this.over.addChild(this.dbg) }
@@ -435,21 +437,51 @@ export class Game {
       case 'opp_left':
         this.banner('They left')
         break
+      case 'opp_drop':
+        // the opponent's connection dropped: the server holds the clock for them
+        H.dropT = m.secs
+        this.toast?.(`Opponent disconnected. Waiting ${m.secs} s for them to reconnect…`)
+        break
+      case 'opp_back':
+        H.dropT = 0
+        this.toast?.('They’re back. Fight on!')
+        break
+      case 'spectators':
+        H.spectators = m.n
+        break
+      case 'sync': {
+        // full state after a reconnect or when you start spectating mid-fight
+        H.hp = m.hp; H.score = m.score; H.round = m.round; H.time = m.time
+        this.fighting = !!m.active
+        this.round = m.round
+        break
+      }
+      case 'spec_st':
+        this.fighters[m.side]?.applySnapshot(m, this)
+        break
+      case 'spec_fx':
+        this.remoteFx(this.fighters[m.side], m)
+        break
       case 'opp_st':
         if (this.them.ctrl === 'remote') this.them.applySnapshot(m, this)
         break
       case 'opp_fx':
-        if (m.k === 'sp') {
-          const f = this.them
-          const ox = f.x, oy = f.y, of = f.face
-          f.x = m.x; f.y = m.y; f.face = m.f
-          fireSpecial(this, f, m.ex ? exDef(f.prof.specials[m.i]) : f.prof.specials[m.i], m.i, { ids: m.ids })
-          if (f.prof.specials[m.i].type === 'shield') f.shieldT = f.prof.specials[m.i].dur
-          f.x = ox; f.y = oy; f.face = of
-        } else if (m.k === 'super') this.superStart(this.them)
+        this.remoteFx(this.them, m)
         break
     }
     this.hudVersion++
+  }
+
+  // a special or super fired on another client: replay it here from where they stood
+  remoteFx(f, m) {
+    if (!f) return
+    if (m.k === 'sp') {
+      const ox = f.x, oy = f.y, of = f.face
+      f.x = m.x; f.y = m.y; f.face = m.f
+      fireSpecial(this, f, m.ex ? exDef(f.prof.specials[m.i]) : f.prof.specials[m.i], m.i, { ids: m.ids })
+      if (f.prof.specials[m.i].type === 'shield') f.shieldT = f.prof.specials[m.i].dur
+      f.x = ox; f.y = oy; f.face = of
+    } else if (m.k === 'super') this.superStart(f)
   }
 
   // Street Fighter rules: a blocked hit pushes the attacker back too, and if the victim is
@@ -566,6 +598,13 @@ export class Game {
 
   step(dt) {
     this.clock = (this.clock || 0) + dt
+    if (this.spectate) {
+      for (const f of this.fighters) f.updatePuppet(dt)
+      this.updateArena(dt)
+      for (const e of this.entities) { if (e.kind && e.kind[0] === '_') { e.t += dt; if (e.t > e.life) e.dead = true } else updateEntity(e, dt, this) }
+      this.entities = this.entities.filter((e) => { if (e.dead) dropWeaponSprite(e); return !e.dead })
+      return
+    }
     const myIn = this.input.read()
     const T = this.trainer
     if (T) T.myInput(myIn, dt)

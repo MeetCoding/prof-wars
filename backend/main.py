@@ -45,7 +45,7 @@ class Stats:
     losses: int = 0
 
 
-@dataclass
+@dataclass(eq=False)  # identity equality, so players can sit in sets (spectators)
 class Player:
     name: str
     token: str
@@ -55,6 +55,8 @@ class Player:
     room: Optional["Room"] = None
     side: int = 0
     invites_sent: set = field(default_factory=set)
+    watching: Optional["Room"] = None  # spectating this room
+    hosting: Optional[str] = None  # private room code waiting for a guest
     last_seen: float = field(default_factory=time.time)
     profile: dict = field(default_factory=dict)  # from Supabase: cgpa, wins, losses, streaks
 
@@ -75,14 +77,19 @@ players_by_token: dict[str, Player] = {}
 players_by_name: dict[str, Player] = {}
 stats: dict[str, Stats] = {}
 queue: list[Player] = []
+rooms: dict[str, "Room"] = {}
+codes: dict[str, Player] = {}  # private room code -> host
+RECONNECT_S = 15
+CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ"  # no I or O
 chat_log: list[dict] = []
 
 
 def public(p: Player) -> dict:
     s = stats.setdefault(p.key, Stats())
     pr = p.profile
+    room = p.room.id if p.room and not p.room.over else None
     return {"name": p.name, "prof": p.prof, "status": p.status, "wins": pr.get("wins", s.wins), "losses": pr.get("losses", s.losses),
-            "cgpa": pr.get("cgpa")}
+            "cgpa": pr.get("cgpa"), "room": room}
 
 
 def online() -> list[Player]:
@@ -111,11 +118,57 @@ class Room:
         self.over = False
         self.task: Optional[asyncio.Task] = None
         self.dots: list[asyncio.Task] = []
+        self.spectators: set[Player] = set()
+        self.paused = False  # a player dropped: the clock waits up to RECONNECT_S for them
+        self.drop_tasks: dict[int, asyncio.Task] = {}
+        rooms[self.id] = self
         for i, pl in enumerate(self.p):
             pl.room, pl.side, pl.status = self, i, "fighting"
 
     async def send_all(self, msg: dict) -> None:
-        await asyncio.gather(*(pl.send(msg) for pl in self.p))
+        await asyncio.gather(*(pl.send(msg) for pl in [*self.p, *self.spectators]))
+
+    def state(self) -> dict:
+        return {"t": "sync", "room": self.id, "hp": self.hp, "score": self.score, "round": self.round,
+                "time": self.time_left, "active": self.active, "paused": self.paused,
+                "names": [pl.name for pl in self.p], "profs": [pl.prof for pl in self.p]}
+
+    async def spectate(self, sp: Player) -> None:
+        self.spectators.add(sp)
+        sp.watching, sp.status = self, "watching"
+        await sp.send({"t": "spectate", "room": self.id, "a": public(self.p[0]), "b": public(self.p[1])})
+        await sp.send(self.state())
+        await self.send_all({"t": "spectators", "n": len(self.spectators)})
+
+    async def unspectate(self, sp: Player) -> None:
+        self.spectators.discard(sp)
+        sp.watching = None
+        if sp.status == "watching":
+            sp.status = "idle"
+        await self.send_all({"t": "spectators", "n": len(self.spectators)})
+
+    async def dropped(self, pl: Player) -> None:
+        # give a dropped player RECONNECT_S to come back before it counts as a forfeit
+        if self.over:
+            return
+        self.paused = True
+        await self.p[1 - pl.side].send({"t": "opp_drop", "secs": RECONNECT_S})
+        async def expire():
+            await asyncio.sleep(RECONNECT_S)
+            if pl.ws is None and not self.over:
+                await self.leave(pl)
+        self.drop_tasks[pl.side] = asyncio.create_task(expire())
+
+    async def rejoined(self, pl: Player) -> None:
+        t = self.drop_tasks.pop(pl.side, None)
+        if t:
+            t.cancel()
+        opp = self.p[1 - pl.side]
+        await pl.send({"t": "match", "room": self.id, "side": pl.side, "you": public(pl), "opp": public(opp), "rejoin": True})
+        await pl.send(self.state())
+        if not self.drop_tasks:
+            self.paused = False
+        await opp.send({"t": "opp_back"})
 
     async def start(self) -> None:
         for i, pl in enumerate(self.p):
@@ -144,6 +197,8 @@ class Room:
                 await asyncio.sleep(1)
                 if not self.active:
                     break
+                if self.paused:
+                    continue
                 self.time_left -= 1
                 await self.send_all({"t": "tick", "time": self.time_left})
                 if self.time_left <= 0:
@@ -225,6 +280,13 @@ class Room:
         for pl in self.p:
             pl.room = None
             pl.status = "idle"
+        for t in self.drop_tasks.values():
+            t.cancel()
+        for sp in list(self.spectators):
+            sp.watching = None
+            sp.status = "idle"
+        self.spectators.clear()
+        rooms.pop(self.id, None)
         if db.ENABLED:
             asyncio.create_task(self.record(winner, reason))
         await broadcast_lobby()
@@ -349,6 +411,8 @@ async def ws_endpoint(ws: WebSocket, token: str):
     if pl.room is None:
         pl.status = "idle"
     await pl.send({"t": "welcome", "you": public(pl), "chat": chat_log[-30:]})
+    if pl.room is not None and not pl.room.over:
+        await pl.room.rejoined(pl)
     await broadcast_lobby()
     try:
         while True:
@@ -358,14 +422,20 @@ async def ws_endpoint(ws: WebSocket, token: str):
     except (WebSocketDisconnect, RuntimeError):
         pass
     except Exception:
-        pass
+        import traceback
+        traceback.print_exc()
     finally:
         if pl.ws is ws:
             pl.ws = None
             if pl in queue:
                 queue.remove(pl)
             if pl.room:
-                await pl.room.leave(pl)
+                await pl.room.dropped(pl)
+            if pl.watching:
+                await pl.watching.unspectate(pl)
+            if pl.hosting:
+                codes.pop(pl.hosting, None)
+                pl.hosting = None
             for other_name in list(pl.invites_sent):
                 other = players_by_name.get(other_name)
                 if other:
@@ -385,10 +455,16 @@ async def handle(pl: Player, msg: dict) -> None:
         room.parry[pl.side] = bool(msg.get("pa"))
         msg["t"] = "opp_st"
         await room.p[1 - pl.side].send(msg)
+        if room.spectators:
+            sm = {**msg, "t": "spec_st", "side": pl.side}
+            await asyncio.gather(*(sp.send(sm) for sp in room.spectators))
         return
     if t == "fx" and room:
         msg["t"] = "opp_fx"
         await room.p[1 - pl.side].send(msg)
+        if room.spectators:
+            sm = {**msg, "t": "spec_fx", "side": pl.side}
+            await asyncio.gather(*(sp.send(sm) for sp in room.spectators))
         return
     if t == "hit" and room:
         target = pl.side if msg.get("self") else 1 - pl.side
@@ -404,6 +480,52 @@ async def handle(pl: Player, msg: dict) -> None:
         return
     if t == "ping":
         await pl.send({"t": "pong", "ts": msg.get("ts")})
+        return
+
+    # ---- private rooms and spectating
+    if t == "room_create" and not room:
+        if pl.hosting:
+            codes.pop(pl.hosting, None)
+        code = "".join(secrets.choice(CODE_ABC) for _ in range(4))
+        while code in codes:
+            code = "".join(secrets.choice(CODE_ABC) for _ in range(4))
+        codes[code] = pl
+        pl.hosting, pl.status = code, "hosting"
+        if pl in queue:
+            queue.remove(pl)
+        await pl.send({"t": "room_code", "code": code})
+        await broadcast_lobby()
+        return
+    if t == "room_cancel":
+        if pl.hosting:
+            codes.pop(pl.hosting, None)
+            pl.hosting, pl.status = None, "idle"
+            await broadcast_lobby()
+        return
+    if t == "room_join" and not room:
+        code = str(msg.get("code", "")).upper().strip()[:4]
+        host = codes.get(code)
+        if not host or host.ws is None or host is pl or host.room:
+            await pl.send({"t": "error", "msg": f"No open room with code {code}. Check the code with your friend."})
+            return
+        codes.pop(code, None)
+        host.hosting = None
+        await make_match(host, pl)
+        return
+    if t == "spectate" and not room:
+        target = rooms.get(str(msg.get("room", "")))
+        if not target or target.over:
+            await pl.send({"t": "error", "msg": "That fight has already ended."})
+            return
+        if pl.watching:
+            await pl.watching.unspectate(pl)
+        await target.spectate(pl)
+        await broadcast_lobby()
+        return
+    if t == "unspectate":
+        if pl.watching:
+            await pl.watching.unspectate(pl)
+            await broadcast_lobby()
         return
 
     # ---- lobby

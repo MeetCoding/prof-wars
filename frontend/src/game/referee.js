@@ -95,20 +95,22 @@ export class LocalReferee {
 }
 
 export class NetReferee {
-  constructor(net, emit) {
+  constructor(net, emit, spectating = false) {
     this.net = net
     this.emit = emit
+    this.spectating = spectating
     this.off = net.on((m) => {
-      if (['round_start', 'tick', 'dmg', 'round_end', 'match_end', 'opp_st', 'opp_fx', 'opp_left'].includes(m.t)) emit(m)
+      if (['round_start', 'tick', 'dmg', 'round_end', 'match_end', 'opp_st', 'opp_fx', 'opp_left', 'opp_drop', 'opp_back',
+        'sync', 'spec_st', 'spec_fx', 'spectators'].includes(m.t)) emit(m)
     })
   }
-  start() { this.net.send({ t: 'ready' }) }
+  start() { if (!this.spectating) this.net.send({ t: 'ready' }) }
   update() {}
   hit({ target, dmg, move, special, fx, proj, mySide }) {
     this.net.send({ t: 'hit', self: target === mySide, dmg: Math.round(dmg * 10) / 10, move, special, fx, proj })
   }
   sendState(snap) { this.net.send(snap) }
   relay(msg) { this.net.send({ t: 'fx', ...msg }) }
-  leave() { this.net.send({ t: 'leave' }); this.off() }
+  leave() { this.net.send({ t: this.spectating ? 'unspectate' : 'leave' }); this.off() }
   dispose() { this.off() }
 }
