@@ -53,7 +53,7 @@ export default function App() {
           n.send({ t: 'prof', prof: p })
           n.send({ t: 'look', ...loadout(p) })
           const d = JSON.parse(localStorage.getItem('pw.dept') || '{}')
-          if (d.dept) n.send({ t: 'dept', dept: d.dept, batch: d.batch ? +d.batch : null })
+          if (d.batch) n.send({ t: 'dept', dept: 'ECE', batch: +d.batch })
           break
         }
         case 'lobby': setPlayers(m.players); break

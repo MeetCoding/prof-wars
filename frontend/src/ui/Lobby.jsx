@@ -4,43 +4,35 @@ import ProfSprite from './ProfSprite.jsx'
 import Options from './Options.jsx'
 import Today from './Today.jsx'
 import { STAGES, STAGE_ORDER } from '../game/constants.js'
-import { rankTitle, fetchLeaderboard, fetchDepartments } from '../net.js'
+import { rankTitle, fetchLeaderboard, fetchBatches } from '../net.js'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising', hosting: 'Waiting in a private room', watching: 'Watching a fight' }
 
-// IIT Roorkee departments: your team for the weekly ladder (inter-department wins count double)
-const DEPTS = ['CSE', 'ECE', 'EE', 'ME', 'CE', 'CHE', 'MME', 'PH', 'BT', 'ARCH', 'MATH', 'PIE', 'HSS', 'MGMT', 'OTHER']
+// Prof Wars is for ECE students: your batch is your team on the weekly ladder (beating another batch counts double)
 const YEAR = new Date().getFullYear()
-function Departments({ onDept }) {
+function Batches({ onDept }) {
   const saved = JSON.parse(localStorage.getItem('pw.dept') || '{}')
-  const [dept, setDept] = useState(saved.dept || '')
   const [batch, setBatch] = useState(saved.batch || '')
   const [rows, setRows] = useState([])
   useEffect(() => {
     let live = true
-    const load = () => fetchDepartments().then((r) => live && setRows(r))
+    const load = () => fetchBatches().then((r) => live && setRows(r))
     load()
     const t = setInterval(load, 60000)
     return () => { live = false; clearInterval(t) }
   }, [])
-  const save = (d, b) => {
-    setDept(d); setBatch(b)
-    localStorage.setItem('pw.dept', JSON.stringify({ dept: d, batch: b }))
-    onDept?.(d, b ? +b : null)
+  const save = (b) => {
+    setBatch(b)
+    localStorage.setItem('pw.dept', JSON.stringify({ dept: 'ECE', batch: b }))
+    onDept?.('ECE', b ? +b : null)
   }
   return (
-    <div className="merit depts" aria-label="Department ladder">
-      <h2 className="h2">Department ladder <small>this week</small></h2>
+    <div className="merit depts" aria-label="Batch ladder">
+      <h2 className="h2">ECE batch ladder <small>this week</small></h2>
       <div className="dept-pick">
-        <label>Your department
-          <select value={dept} onChange={(e) => save(e.target.value, batch)}>
+        <label>Your ECE batch
+          <select value={batch} onChange={(e) => save(e.target.value)}>
             <option value="">Pick one</option>
-            {DEPTS.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
-        </label>
-        <label>Batch
-          <select value={batch} onChange={(e) => save(dept, e.target.value)}>
-            <option value="">—</option>
             {Array.from({ length: 8 }, (_, i) => YEAR + 3 - i).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
         </label>
@@ -48,10 +40,10 @@ function Departments({ onDept }) {
       {rows.length ? (
         <ol>
           {rows.slice(0, 8).map((r, i) => (
-            <li key={r.dept} className={r.dept === dept ? 'mine' : ''}><span className="n">{i + 1}</span><b>{r.dept}</b><span>{r.players} players · {r.wins} wins</span><span className="num">{r.points}</span></li>
+            <li key={r.batch} className={String(r.batch) === String(batch) ? 'mine' : ''}><span className="n">{i + 1}</span><b>ECE {r.batch}</b><span>{r.players} players · {r.wins} wins</span><span className="num">{r.points}</span></li>
           ))}
         </ol>
-      ) : <p className="hint">No ranked fights this week yet. Win online for your department: beating another department counts double.</p>}
+      ) : <p className="hint">No ranked fights this week yet. Win online for your batch: beating another batch counts double.</p>}
     </div>
   )
 }
@@ -160,7 +152,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </table>
         )}
         <MeritList />
-        <Departments onDept={onDept} />
+        <Batches onDept={onDept} />
       </section>
 
       <section className="play-now">
@@ -209,7 +201,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
         <h3 className="modes-h">More modes</h3>
         <div className="modes">
           <button className="btn" onClick={() => onMode('semester')}>Semester Mode<small>8 fights to the Director</small></button>
-          <button className="btn" onClick={() => onMode('tug', { level })}>Tug of War<small>Run to your department</small></button>
+          <button className="btn" onClick={() => onMode('tug', { level })}>Tug of War<small>Run to your end of campus</small></button>
           <button className="btn" onClick={() => onMode('training')}>Training room<small>Dummy, hitboxes, frame data</small></button>
           <div className="local-vs">
             <button className="btn" onClick={() => onMode('local', { p2, players: ffaCount })}>{ffaCount > 2 ? `Free-for-all (${ffaCount})` : 'Local versus'}<small>{ffaCount > 2 ? 'Last one standing; pads 3–4 or bots' : '2 players, one keyboard or pads'}</small></button>

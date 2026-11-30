@@ -7,6 +7,7 @@ import Options, { useSettings } from './Options.jsx'
 import { CB_COLOURS } from '../settings.js'
 import { loadout, titleName } from '../cosmetics.js'
 import ProfSprite from './ProfSprite.jsx'
+import { fullscreenForFight } from '../fullscreen.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -26,6 +27,8 @@ export default function Fight({ match, net, onEnd, onQuit }) {
     const look = who.look ?? (match.mode !== 'spectate' && who === match.you && match.mode !== 'local' ? loadout(who.prof.id) : null)
     return titleName(look?.title)
   }
+  // fights run fullscreen (and back to a window when the fight ends)
+  useEffect(() => fullscreenForFight(), [])
   // PC players get the controls card before the first round
   const [manual, setManual] = useState(() => !isTouch && match.mode !== 'spectate' && localStorage.getItem('pw.skipManual') !== '1')
   const started = useRef(false)
@@ -130,7 +133,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
         <div className="tug" aria-label="Tug of War progress">
           <i className="tug-l" style={{ width: `${hud.tug[1] * 50}%`, '--c': profs[1].css }} />
           <i className="tug-r" style={{ width: `${hud.tug[0] * 50}%`, '--c': profs[0].css }} />
-          <span>◀ {profs[1].name.replace('Prof. ', '')}'s dept · {profs[0].name.replace('Prof. ', '')}'s dept ▶</span>
+          <span>◀ {profs[1].name.replace('Prof. ', '')}'s end · {profs[0].name.replace('Prof. ', '')}'s end ▶</span>
         </div>
       )}
       {hud?.training && <TrainingPanel t={hud.training} game={game} />}

@@ -41,10 +41,11 @@ The camera frames fights tight and low (about 1.25x, feet ~78% down the screen) 
 
 ## Modes and features
 
-- **Online:** Quick match, private rooms by 4-letter code, spectating any fight from the lobby, and a 15 s reconnect window. Ranked online fights move your **CGPA** (an Elo rating shown on a 0–10 scale) and score for your department on the weekly **department ladder**. The server validates every reported hit.
+- **Online:** Quick match, private rooms by 4-letter code, spectating any fight from the lobby, and a 15 s reconnect window. Ranked online fights move your **CGPA** (an Elo rating shown on a 0–10 scale) and score for your batch on the weekly **ECE batch ladder**. Prof Wars is made for ECE students. The server validates every reported hit.
 - **Offline:** practice against a bot, **Semester Mode** (8 fights to the Director), **Tug of War**, the **Training room** (dummy settings, record and playback, hitboxes, frame data), **local versus** for 2 players on one keyboard or gamepads, and a 3–4 player **free-for-all**.
 - **Stages:** Main Building, Central Library, Bhawan Mess, ECE Lab, Cricket Ground, Convocation Hall and Thomso Night (`tools/stage/build_stageset.py`). Offline fights on four of them have hazards: falling books and a silence meter, food throws, a Tesla coil, stray cricket balls. Online fights get a random stage with hazards off.
 - **Daily:** an event of the day for offline fights (Exam Week double damage, and others), plus three daily challenges that earn merit points for the **Locker**: outfit recolours, titles and your victory quote.
+- **Fullscreen:** fights open fullscreen (on your first key press if the fight was started by the server) and return to a window afterwards; phones lock to landscape where allowed.
 - **Options:** key remapping, colour-blind-safe player colours, and screen shake and effects sliders.
 - **Accounts:** an optional pass phrase protects your name. Records live in Supabase behind the game server: `backend/db.py` needs `SUPABASE_URL`, `SUPABASE_KEY` and `PW_SERVER_SECRET`, and without them the server keeps stats in memory.
 - **K.O. clips:** the report card offers the last few seconds of the fight as an MP4 (or WebM) to share.

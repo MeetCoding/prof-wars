@@ -69,5 +69,5 @@ async def set_dept(name: str, dept: str, batch: int | None) -> None:
     await rpc("pw_set_dept", p_name=name, p_dept=dept, p_batch=batch)
 
 
-async def dept_ladder() -> list:
-    return await rpc("pw_dept_ladder") or []
+async def batch_ladder() -> list:
+    return await rpc("pw_batch_ladder") or []

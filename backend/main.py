@@ -132,7 +132,7 @@ def public(p: Player) -> dict:
     pr = p.profile
     room = p.room.id if p.room and not p.room.over else None
     return {"name": p.name, "prof": p.prof, "status": p.status, "wins": pr.get("wins", s.wins), "losses": pr.get("losses", s.losses),
-            "cgpa": pr.get("cgpa"), "room": room, "look": p.look, "dept": pr.get("dept")}
+            "cgpa": pr.get("cgpa"), "room": room, "look": p.look, "batch": pr.get("batch")}
 
 
 def online() -> list[Player]:
@@ -427,14 +427,14 @@ async def login(body: LoginIn):
     return {"token": token, "name": name, "prof": pl.prof, "profile": profile}
 
 
-@app.get("/api/departments")
-async def departments():
+@app.get("/api/batches")
+async def batches():
     if not db.ENABLED:
         return []
     try:
-        return await db.dept_ladder()
+        return await db.batch_ladder()
     except db.DBError as e:
-        print("dept ladder failed:", e)
+        print("batch ladder failed:", e)
         return []
 
 
@@ -605,11 +605,11 @@ async def handle(pl: Player, msg: dict) -> None:
 
     # ---- lobby
     if t == "dept":
-        dept = re.sub(r"[^A-Za-z]", "", str(msg.get("dept") or ""))[:8].upper()
+        # Prof Wars is for ECE students only: the branch is always ECE, the batch is the team
         batch = msg.get("batch") if isinstance(msg.get("batch"), int) else None
-        pl.profile = {**pl.profile, "dept": dept or None, "batch": batch}
+        pl.profile = {**pl.profile, "dept": "ECE", "batch": batch}
         if db.ENABLED:
-            asyncio.create_task(_quiet(db.set_dept(pl.name, dept, batch)))
+            asyncio.create_task(_quiet(db.set_dept(pl.name, "ECE", batch)))
         await broadcast_lobby()
         return
     if t == "look":

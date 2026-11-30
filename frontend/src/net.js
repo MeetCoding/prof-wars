@@ -104,9 +104,9 @@ export async function fetchLeaderboard() {
   } catch { return [] }
 }
 
-export async function fetchDepartments() {
+export async function fetchBatches() {
   try {
-    const r = await fetch(`${API}/api/departments`)
+    const r = await fetch(`${API}/api/batches`)
     return r.ok ? await r.json() : []
   } catch { return [] }
 }
