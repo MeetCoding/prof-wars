@@ -928,6 +928,8 @@ export class Game {
     f.lastWall = t
     this.dust(f, 'land')
     this.wallFlash = { x: f.x + side * f.width, y: f.y - f.H * 0.5, t: 0.25 }
+    // wall splat: a fighter knocked into the wall while reeling sticks for a moment
+    if (f.act === 'hit') { f.splatT = 0.3; f.splatSide = side; this.shake(6) }
     this.sfx('wall', f)
   }
 

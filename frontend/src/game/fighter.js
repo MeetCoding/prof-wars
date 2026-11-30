@@ -272,6 +272,12 @@ export class Fighter {
       this.y = FLOOR
       // a KO'd body bounces once
       if (this.act === 'ko' && this.koBounce > 0 && this.vy > 300) { this.vy = -this.vy * 0.35; this.koBounce = 0; return }
+      // ground bounce: a launched body coming down hard pops up once (another juggle chance)
+      if (this.act === "hit" && this.launched && this.vy > 900 && !this.bounced) {
+        this.vy = -520; this.bounced = true; this.groundBounce = 0.3
+        return
+      }
+      this.bounced = false
       this.vy = 0; this.onGround = true; this.launched = false; return
     }
     for (const p of PLATFORMS) {

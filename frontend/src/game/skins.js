@@ -72,6 +72,9 @@ export class SkinSprite {
       else { name = 'getup'; fixed = 2 + Math.min(2, Math.floor(this.getupT * 15)) }
     }
     if (anim === 'block' && f.parryT > 0 && anims.parry) { name = 'parry'; fixed = 0 }
+    // wall splat and ground bounce hold the crumple's first frame
+    if (f.splatT > 0) { f.splatT -= dt; if (anims.crumple) { name = 'crumple'; fixed = 0 } }
+    if (f.groundBounce > 0) { f.groundBounce -= dt; if (anims.crumple) { name = 'crumple'; fixed = 1 } }
     if (PHASES[name] && anims[name] && f.act === anim) fixed = phaseFrame(name, anim, f.actT)
     if (f.act !== 'special') {
       const o = pres.frameFor(f, name, anims)
@@ -98,7 +101,11 @@ export class SkinSprite {
     this.sprite.x = f.x + shudder
     this.sprite.y = f.y
     this.sprite.scale.set(f.face * pres.sx, pres.sy)
-    this.sprite.rotation = pres.rot
+    // spin-out: a launched fighter from a big hit tumbles while airborne
+    const spin = f.act === 'hit' && f.launched && !f.onGround && f.hitT >= 0.45
+    this.spinA = spin ? (this.spinA || 0) - f.face * dt * 11 : 0
+    this.sprite.rotation = pres.rot + this.spinA
+    if (f.splatT > 0) this.sprite.scale.x *= 0.82 // flattened against the wall
     const white = f.flash > 0.045
     if (white !== this.white) { this.white = white; this.sprite.filters = white ? [WHITE] : this.palette ? [this.palette] : null }
     // defender-state read at a glance: hurt red, dazed yellow, EX armour gold, guarding cool blue, i-frames ghosted

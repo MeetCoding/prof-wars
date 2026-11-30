@@ -14,10 +14,10 @@ function loadAtlas(id) {
   return atlases[id]
 }
 
-const FPS = { idle: 8, walk: 12, victory: 8, ko: 10, hit: 12, punch: 15, kick: 14 }
+const FPS = { idle: 8, walk: 12, victory: 8, ko: 10, hit: 12, punch: 15, kick: 14, hpunch: 14, hkick: 14, throw: 12, parry: 10, roll: 13, backdash: 10 }
 const LOOP = new Set(['idle', 'walk', 'victory'])
 
-export default function ProfSprite({ prof, anim = 'idle', animate = true, size = 150, face = 1 }) {
+export default function ProfSprite({ prof, anim = 'idle', animate = true, size = 150, face = 1, loop = false }) {
   const ref = useRef(null)
   const [atlas, setAtlas] = useState(undefined)
   useEffect(() => {
@@ -42,7 +42,9 @@ export default function ProfSprite({ prof, anim = 'idle', animate = true, size =
     const draw = () => {
       const t = (performance.now() - t0) / 1000
       let i = Math.floor(t * fps)
-      i = LOOP.has(anim) ? i % frames.length : Math.min(i, frames.length - 1)
+      // loop: replay the move with a short rest on its last frame (move-list previews)
+      if (loop) i = Math.min(i % (frames.length + 6), frames.length - 1)
+      else i = LOOP.has(anim) ? i % frames.length : Math.min(i, frames.length - 1)
       if (!animate) i = 0
       const fr = atlas.json.frames[frames[i]]
       const { x, y, w, h } = fr.frame
@@ -54,11 +56,11 @@ export default function ProfSprite({ prof, anim = 'idle', animate = true, size =
       ctx.translate(cv.width / 2, cv.height * 0.97)
       ctx.scale(face * s, s)
       ctx.drawImage(atlas.img, x, y, w, h, -a.x * w, -a.y * h, w, h)
-      if (animate && (LOOP.has(anim) || i < frames.length - 1)) raf = requestAnimationFrame(draw)
+      if (animate && (loop || LOOP.has(anim) || i < frames.length - 1)) raf = requestAnimationFrame(draw)
     }
     draw()
     return () => cancelAnimationFrame(raf)
-  }, [atlas, anim, animate, size, face])
+  }, [atlas, anim, animate, size, face, loop])
 
   if (atlas === null) return <Silhouette prof={prof} animate={animate} anim={anim === 'ko' ? 'stun' : anim} size={size} face={face} />
   return <canvas ref={ref} className="silhouette" style={{ width: size, height: size * 1.3 }} aria-hidden="true" />

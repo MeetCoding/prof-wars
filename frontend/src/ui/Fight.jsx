@@ -6,6 +6,7 @@ import { DUMMY_MODES } from '../game/training.js'
 import Options, { useSettings } from './Options.jsx'
 import { CB_COLOURS } from '../settings.js'
 import { loadout, titleName } from '../cosmetics.js'
+import ProfSprite from './ProfSprite.jsx'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -195,10 +196,11 @@ function MoveList({ prof, onClose }) {
     <div className="manual movelist" role="dialog" aria-modal="true" aria-labelledby="ml-title">
       <h2 id="ml-title">Move list · {prof.name}</h2>
       <table>
-        <thead><tr><th>Move</th><th>Input</th><th className="num">Dmg</th><th className="num">Startup</th><th className="num">On block</th></tr></thead>
+        <thead><tr><th><span className="sr">Preview</span></th><th>Move</th><th>Input</th><th className="num">Dmg</th><th className="num">Startup</th><th className="num">On block</th></tr></thead>
         <tbody>
           {Object.entries(MOVES).map(([id, m]) => (
             <tr key={id}>
+              <td className="pv"><ProfSprite prof={prof} anim={id === "airkick" ? "kick" : id} size={56} loop /></td>
               <td>{m.name}</td><td><kbd>{INPUTS[id]}</kbd></td>
               <td className="num">{Math.round(m.dmg * prof.power)}</td><td className="num">{m.startup}f</td>
               <td className={`num ${m.unblockable ? '' : m.onBlock < 0 ? 'minus' : 'plus'}`}>{m.unblockable ? '—' : sign(m.onBlock)}</td>
@@ -206,11 +208,12 @@ function MoveList({ prof, onClose }) {
           ))}
           {prof.specials.map((sp, i) => (
             <tr key={sp.key}>
+              <td className="pv" />
               <td>{sp.name}</td><td><kbd>{i ? 'I' : 'U'}</kbd> <small>hold: EX</small></td>
               <td className="num">{sp.dmg ?? '—'}</td><td className="num">{Math.round((sp.fireT || 0) * 60)}f</td><td className="num">—</td>
             </tr>
           ))}
-          <tr><td>{SUPERS[prof.id] || 'Final Exam'}</td><td><kbd>U + I</kbd> <small>3 bars</small></td><td className="num">30</td><td className="num">—</td><td className="num">—</td></tr>
+          <tr><td className="pv" /><td>{SUPERS[prof.id] || 'Final Exam'}</td><td><kbd>U + I</kbd> <small>3 bars</small></td><td className="num">30</td><td className="num">—</td><td className="num">—</td></tr>
         </tbody>
       </table>
       <div className="manual-foot"><button ref={btn} className="btn btn-primary" onClick={onClose}>Back</button></div>
