@@ -582,3 +582,8 @@ kbd {
 .silence i { height: 10px; background: linear-gradient(90deg, #ffd24a var(--p), rgba(46, 38, 32, 0.7) var(--p)); box-shadow: 0 0 0 2px var(--ink); }
 .silence i.full { animation: low 0.4s steps(2) infinite; }
 .silence span { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--sand-light); text-shadow: 0 2px 0 var(--ink); }
+
+/* free-for-all: players 3 and 4 above the main cards */
+.hud-extra { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; gap: 12px; pointer-events: none; }
+.hud-extra .card { position: relative; inset: auto; width: 280px; transform: scale(0.8); transform-origin: top center; }
+.card-2 { --pad: 0; } .card-3 { --pad: 0; }

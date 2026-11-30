@@ -39,7 +39,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
     // your equipped outfit, title and quote (online opponents bring theirs from the server)
     const you = match.mode === 'spectate' || match.you.look ? match.you : { ...match.you, look: loadout(match.you.prof.id) }
     const g = new Game({
-      el: host.current, mode: match.mode, side: match.side, you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug, stage: match.stage,
+      el: host.current, mode: match.mode, side: match.side, you, opp: match.opp, net, botLevel: match.level, touch: isTouch, tutorial: !!match.tutorial, training: !!match.training, tug: !!match.tug, stage: match.stage, extra: match.extra,
       onEnd: (r) => onEnd(r),
     })
     game.current = g
@@ -99,6 +99,11 @@ export default function Fight({ match, net, onEnd, onQuit }) {
             </div>
           )}
           <Card i={1} hud={hud} prof={profs[1]} mine={side === 1 && match.mode !== 'local'} title={titleOf(1)} />
+        </div>
+      )}
+      {hud && match.extra?.length > 0 && (
+        <div className="hud-extra">
+          {match.extra.map((e, k) => <Card key={k} i={2 + k} hud={hud} prof={e.prof} />)}
         </div>
       )}
       {hud?.banner && <div key={hud.bannerKey} className={`banner ${hud.bannerStyle || ''}`}>{hud.banner}</div>}

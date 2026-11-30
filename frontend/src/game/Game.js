@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Text, RenderTexture, Sprite } from 'pixi.js'
-import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform, setStage, STAGES } from './constants.js'
+import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform, setStage, STAGES, spawnAt } from './constants.js'
 import { Hazards } from './hazards.js'
 import { Fighter, MOVES, MELEE } from './fighter.js'
 import { METER, METER_MAX, SUPERS, SUPER, BAR } from './moves.js'
@@ -80,11 +80,14 @@ export class Game {
     this.edgeG = new Graphics() // arrow pointing at an opponent who ran off screen
     app.stage.addChild(this.stage.back, this.world, this.fxSprite, this.over, this.stage.fore, this.edgeG)
     this.shadows = new Graphics()
-    this.fg = [new Graphics(), new Graphics()]
+    // free-for-all: players 3 and 4 (gamepads 3 and 4 if connected, bots otherwise)
+    this.extra = mode === 'local' ? (this.opts.extra || []) : []
+    this.n = 2 + this.extra.length
+    this.fg = Array.from({ length: this.n }, () => new Graphics())
     this.fxG = new Graphics()
     this.wpLayer = new Container()
     this.popLayer = new Container()
-    this.world.addChild(this.stage.play, this.shadows, this.fg[0], this.fg[1], this.stage.front, this.stage.air)
+    this.world.addChild(this.stage.play, this.shadows, ...this.fg, this.stage.front, this.stage.air)
     this.fxRoot.addChild(this.fxG, this.wpLayer)
     this.over.addChild(this.popLayer)
 
@@ -96,6 +99,16 @@ export class Game {
     ctrl[1 - this.side] = mode === 'online' ? 'remote' : mode === 'local' ? 'local' : 'bot'
     if (this.spectate) { ctrl[0] = 'remote'; ctrl[1] = 'remote' }
     this.fighters = [new Fighter(0, profs[0], ctrl[0]), new Fighter(1, profs[1], ctrl[1])]
+    this.extra.forEach((e, k) => {
+      const i = 2 + k
+      const pad = navigator.getGamepads?.()[i]
+      const f = new Fighter(i, e.prof, pad?.connected ? 'local' : 'bot')
+      f.reset(spawnAt(i, this.n), i % 2 === 0 ? 1 : -1)
+      f.input = f.ctrl === 'local' ? new Input({}, i) : null
+      f.bot = f.ctrl === 'bot' ? new Bot(f, e.level ?? 0.5) : null
+      this.fighters.push(f)
+    })
+    if (this.n > 2) { this.fighters[0].reset(spawnAt(0, this.n), 1); this.fighters[1].reset(spawnAt(1, this.n), -1) }
     // sliding arena: soft walls ~1.5 screens apart that follow the fighters (Tug of War has none)
     // Tug of War: no walls; run through to the far end (P1 goes right, P2 left), a K.O. sends you back a tile
     this.tug = !!this.opts.tug
@@ -110,9 +123,11 @@ export class Game {
     this.hud.names[this.side] = you.name
     this.hud.names[1 - this.side] = opp.name
     this.hud.profs = [profs[0].id, profs[1].id]
+    this.extra.forEach((e, k) => { this.hud.names[2 + k] = this.fighters[2 + k].ctrl === 'bot' ? `${e.name} (bot)` : e.name; this.hud.profs[2 + k] = e.prof.id })
+    if (this.n > 2) { this.hud.hp = Array(this.n).fill(100); this.hud.energy = Array(this.n).fill(0); this.hud.score = Array(this.n).fill(0) }
 
     // sprite atlases (fighters) and ability sheets
-    await loadWeapons([...new Set([profs[0].id, profs[1].id])])
+    await loadWeapons([...new Set(this.fighters.map((f) => f.prof.id))])
     this.skins = await Promise.all(this.fighters.map(async (f, i) => {
       const s = await loadSkin(f.prof.id)
       if (!s) return null
@@ -122,8 +137,8 @@ export class Game {
     }))
 
     const emit = (m) => this.onEvent(m)
-    this.ref = mode === 'online' || this.spectate ? new NetReferee(this.opts.net, emit, this.spectate) : new LocalReferee(emit, { endless: !!(this.opts.tutorial || this.opts.training), tug: this.tug ? { progress: () => this.tugProgress() } : null })
-    this.stats = [0, 1].map(() => ({ dmg: 0, hits: 0, blocked: 0, combo: 0, parries: 0, throws: 0, specials: 0, supers: 0, heavies: 0 }))
+    this.ref = mode === 'online' || this.spectate ? new NetReferee(this.opts.net, emit, this.spectate) : new LocalReferee(emit, { endless: !!(this.opts.tutorial || this.opts.training), tug: this.tug ? { progress: () => this.tugProgress() } : null, players: this.n })
+    this.stats = this.fighters.map(() => ({ dmg: 0, hits: 0, blocked: 0, combo: 0, parries: 0, throws: 0, specials: 0, supers: 0, heavies: 0 }))
     if (this.opts.tutorial) this.tutor = new Tutor(this, !!this.opts.touch)
     if (this.opts.training) { this.trainer = new Trainer(this); this.dbg = new Graphics(); this.over.addChild(this.dbg) }
     this.input.attach()
@@ -160,7 +175,7 @@ export class Game {
   // ~1.25x zoomed with the fighters' feet ~78% down the screen, so tall buildings run off the top.
   // It zooms out when the fighters split up or climb, and pushes in a little more when they're close.
   updateCamera(dt, snap) {
-    const [a, b] = this.fighters
+    const [a, b] = this.extremes()
     for (const f of this.fighters) {
       if (f.anchorY === undefined || f.onGround || f.climbing || f.y > f.anchorY || f.y < f.anchorY - 420) f.anchorY = f.y
     }
@@ -201,7 +216,24 @@ export class Game {
     return this.cam
   }
 
-  opponentOf(f) { return this.fighters[1 - f.side] }
+  // the opponent: the other fighter, or in a free-for-all the nearest one still standing
+  opponentOf(f) {
+    if (this.fighters.length === 2) return this.fighters[1 - f.side]
+    let best = null, bd = Infinity
+    for (const o of this.fighters) {
+      if (o === f || o.act === 'ko') continue
+      const d = Math.abs(o.x - f.x) + Math.abs(o.y - f.y) * 0.5
+      if (d < bd) { bd = d; best = o }
+    }
+    return best || this.fighters.find((o) => o !== f)
+  }
+  // the two fighters at either end (camera and arena framing)
+  extremes() {
+    if (this.fighters.length === 2) return this.fighters
+    const live = this.fighters.filter((f) => f.act !== 'ko')
+    const L = live.length ? live : this.fighters
+    return [L.reduce((a, b) => (b.x < a.x ? b : a)), L.reduce((a, b) => (b.x > a.x ? b : a))]
+  }
 
   boxHits(box, target) {
     if (target.invulnT > 0) return false
@@ -334,8 +366,7 @@ export class Game {
         H.round = m.round; H.hp = m.hp; H.score = m.score; H.time = this.tutor || this.trainer ? '∞' : m.time
         this.entities.forEach(dropWeaponSprite)
         this.entities = []
-        this.fighters[0].reset(SPAWN[0], 1)
-        this.fighters[1].reset(SPAWN[1], -1)
+        this.fighters.forEach((f, i) => f.reset(spawnAt(i, this.n), i % 2 === 0 ? 1 : -1))
         if (this.arena) this.arena.c = (SPAWN[0] + SPAWN[1]) / 2
         this.sfx('round')
         this.cam = null
@@ -355,6 +386,8 @@ export class Game {
         this.track(m)
         const tf = this.fighters[m.target]
         const att = this.fighters[m.from]
+        // free-for-all: a fighter at 0 HP is out for the rest of the round
+        if (this.n > 2 && m.hp[m.target] <= 0 && tf.act !== 'ko') { tf.setAct('ko'); tf.knockOut(att.x); this.lastKO = tf; this.popup(tf.x, tf.y - tf.H - 40, 'OUT!', 0xff5a4e) }
         if (m.proj) this.entities = this.entities.filter((e) => { if (e.id !== m.proj) return true; dropWeaponSprite(e); return false })
         if (m.move !== 'drain' && m.parried) {
           // parry: the defender takes nothing and gains meter, the attacker staggers
@@ -407,7 +440,7 @@ export class Game {
           // the final hit: slow motion, the camera pushes in on the loser, a red FAIL stamp, then the quote
           this.slowmo = 1.2
           crowd(1)
-          this.koFocus = this.fighters[1 - w]
+          this.koFocus = this.n > 2 ? this.lastKO || this.fighters[(w + 1) % this.n] : this.fighters[1 - w]
           this.banner('FAIL', 'stamp')
           this.flashScreen = 0.12
           const winner = this.fighters[w]
@@ -605,9 +638,9 @@ export class Game {
     const low = Math.min(...this.hud.hp) / 100
     setIntensity(this.fighting ? 0.25 + 0.6 * (1 - low) + (this.hud.time < 15 ? 0.3 : 0) : 0.1)
     const e = this.hud.energy
-    const ne = [Math.floor(this.fighters[0].energy), Math.floor(this.fighters[1].energy)]
+    const ne = this.fighters.map((f) => Math.floor(f.energy))
     void METER_MAX
-    if (ne[0] !== e[0] || ne[1] !== e[1]) { this.hud.energy = ne; this.hudVersion++ }
+    if (ne.some((v, i) => v !== e[i])) { this.hud.energy = ne; this.hudVersion++ }
   }
 
   step(dt) {
@@ -629,6 +662,11 @@ export class Game {
     else if (this.local) this.them.update(dt, this.input2.read(), this)
     else if (this.them.ctrl === 'bot') this.them.update(dt, this.tutor ? this.tutor.botInput(dt) : this.tugBot(this.bot.read(dt, this)), this)
     else this.them.updatePuppet(dt)
+    // free-for-all players 3 and 4
+    for (let i = 2; i < this.fighters.length; i++) {
+      const f = this.fighters[i]
+      f.update(dt, f.input ? f.input.read() : f.bot.read(dt, this), this)
+    }
     // fighters may overlap (no body push); the sliding arena keeps them in one fight
     this.updateArena(dt)
     for (const e of this.entities) {
@@ -867,7 +905,7 @@ export class Game {
   updateArena(dt) {
     const a = this.arena
     if (!a) return
-    const [p, q] = this.fighters
+    const [p, q] = this.extremes()
     const target = (p.x + q.x) / 2
     a.c += Math.max(-300 * dt, Math.min(300 * dt, target - a.c))
     for (const f of this.fighters) {
@@ -893,6 +931,7 @@ export class Game {
 
   // whoever is attacking is drawn in front, so fists and feet don't vanish into the other body
   sortFighters() {
+    if (this.fighters.length > 2) return
     const atk = (f) => ['punch', 'kick', 'airkick', 'special'].includes(f.ctrl === 'remote' ? f.act : f.act)
     const [a, b] = this.fighters
     let top = this.topSide ?? 1

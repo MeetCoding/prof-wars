@@ -9,15 +9,16 @@ export class LocalReferee {
     this.emit = emit
     this.endless = !!opts.endless // tutorial: no clock, HP refills, no K.O.
     this.tug = opts.tug || null // Tug of War: { progress() -> [p0, p1] }; a K.O. respawns instead of ending the round
-    this.hp = [100, 100]
-    this.score = [0, 0]
+    this.n = opts.players || 2 // free-for-all: 3 or 4 fighters, last one standing takes the round
+    this.hp = Array(this.n).fill(100)
+    this.score = Array(this.n).fill(0)
     this.round = 0
     this.active = false
     this.over = false
     this.timers = []
-    this.block = [false, false]
-    this.shield = [false, false]
-    this.parry = [false, false]
+    this.block = Array(this.n).fill(false)
+    this.shield = Array(this.n).fill(false)
+    this.parry = Array(this.n).fill(false)
     this.clock = 0
   }
   later(sec, fn) { this.timers.push({ at: this.clock + sec, fn }) }
@@ -25,7 +26,7 @@ export class LocalReferee {
   nextRound() {
     if (this.over) return
     this.round++
-    this.hp = [100, 100]
+    this.hp = Array(this.n).fill(100)
     this.time = ROUND_TIME
     this.emit({ t: 'round_start', round: this.round, hp: this.hp, score: this.score, time: ROUND_TIME, countdown: 3 })
     this.later(3, () => { this.active = true; this.tickAt = this.clock + 1 })
@@ -42,7 +43,9 @@ export class LocalReferee {
       this.emit({ t: 'tick', time: this.time })
       if (this.time <= 0) {
         const v = this.tug ? this.tug.progress() : this.hp
-        this.endRound(Math.abs(v[0] - v[1]) < 1e-6 ? -1 : v[0] > v[1] ? 0 : 1, 'time')
+        const best = Math.max(...v)
+        const top = v.map((x, i) => (Math.abs(x - best) < 1e-6 ? i : -1)).filter((i) => i >= 0)
+        this.endRound(top.length > 1 ? -1 : top[0], 'time')
       }
     }
   }
@@ -76,7 +79,12 @@ export class LocalReferee {
       if (this.tug) {
         this.hp[target] = 100
         this.emit({ t: 'respawn', target, hp: [...this.hp] })
-      } else this.endRound(1 - target, 'ko')
+      } else if (this.n === 2) this.endRound(1 - target, 'ko')
+      else {
+        // free-for-all: the round ends when one fighter is left standing
+        const alive = this.hp.map((h, i) => (h > 0 ? i : -1)).filter((i) => i >= 0)
+        if (alive.length <= 1) this.endRound(alive[0] ?? from, 'ko')
+      }
     }
   }
   goal(winner) { this.endRound(winner, 'goal') }
@@ -88,7 +96,7 @@ export class LocalReferee {
     if (Math.max(...this.score) >= TO_WIN) {
       this.later(2.5, () => {
         this.over = true
-        this.emit({ t: 'match_end', winner: this.score[0] > this.score[1] ? 0 : 1, score: this.score, reason: 'ko' })
+        this.emit({ t: 'match_end', winner: this.score.indexOf(Math.max(...this.score)), score: this.score, reason: 'ko' })
       })
     } else this.later(3, () => this.nextRound())
   }

@@ -1,4 +1,4 @@
-import { FLOOR, GRAVITY, JUMP_V, WALK, PLATFORMS, SPAWN, overPlatform } from './constants.js'
+import { FLOOR, GRAVITY, JUMP_V, WALK, PLATFORMS, SPAWN, overPlatform, spawnAt } from './constants.js'
 import { ANIMS } from './rig.js'
 import { fireSpecial, exDef, SPECIAL_ANIM, SPECIAL_FIRE_T } from './specials.js'
 import {
@@ -31,7 +31,7 @@ export class Fighter {
     this.ctrl = ctrl // 'local' | 'bot' | 'remote'
     this.energy = 0
     this.arena = null // the sliding arena { c, half } shared by the game, or null (Tug of War)
-    this.reset(SPAWN[side], side === 0 ? 1 : -1)
+    this.reset(SPAWN[side] ?? spawnAt(side, 4), side % 2 === 0 ? 1 : -1)
   }
 
   get H() { return this.prof.height }

@@ -17,8 +17,8 @@ export class Hazards {
     this.kind = kind
     this.items = []
     this.t = rnd(3, 5)
-    this.noise = [0, 0]
-    this.lastAct = ['', '']
+    this.noise = [0, 0, 0, 0] // per fighter (up to 4 in a free-for-all)
+    this.lastAct = ['', '', '', '']
     this.coil = null // { t, x }
     this.bolts = []
   }
@@ -69,7 +69,8 @@ export class Hazards {
   books(dt, F) {
     if (this.t <= 0) {
       this.t = rnd(3.5, 6)
-      const f = F[Math.floor(Math.random() * 2)]
+      const live = F.filter((o) => o.act !== 'ko')
+      const f = live[Math.floor(Math.random() * live.length)] || F[0]
       const x = f.x + rnd(-60, 60) + f.vx * 0.5
       this.items.push({ kind: 'book', label: 'book', x, y: this.g.cam.y - 80, vx: 0, vy: 0, ay: 2400, wait: 0.75, r: 22, dmg: 4, t: 0, col: [0xc95b4a, 0x3f7fbf, 0x7aa56a, 0xe2b04a][Math.floor(Math.random() * 4)] })
     }
@@ -87,7 +88,7 @@ export class Hazards {
       } else this.noise[i] = Math.min(100, this.noise[i] + 40)
     }
     const H = this.g.hud
-    const q = this.noise.map((n) => Math.round(n / 5) * 5)
+    const q = this.noise.slice(0, 2).map((n) => Math.round(n / 5) * 5)
     if (!H.silence || H.silence[0] !== q[0] || H.silence[1] !== q[1]) { H.silence = q; this.g.hudVersion++ }
   }
 
@@ -95,7 +96,9 @@ export class Hazards {
     if (this.t > 0) return
     this.t = rnd(2.8, 4.8)
     const H = this.g.hud.hp
-    const target = F[H[0] === H[1] ? Math.floor(Math.random() * 2) : H[0] > H[1] ? 0 : 1]
+    // whoever is winning: most HP (ties broken at random)
+    const best = Math.max(...H), lead = F.filter((o, i) => H[i] === best && o.act !== 'ko')
+    const target = lead[Math.floor(Math.random() * lead.length)] || F[0]
     const fromLeft = Math.random() < 0.5
     const x0 = this.g.cam.x + (fromLeft ? -40 : this.g.viewW / this.g.cam.zoom + 40)
     const y0 = FLOOR - 520

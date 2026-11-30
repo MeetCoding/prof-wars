@@ -59,3 +59,5 @@ export function setStage(id) {
 setStage('campus')
 
 export const SPAWN = [WORLD_W / 2 - 420, WORLD_W / 2 + 420]
+// spawn x for fighter i of n (free-for-all spreads 3-4 fighters across the middle)
+export const spawnAt = (i, n = 2) => (n <= 2 ? SPAWN[i] : WORLD_W / 2 + (i - (n - 1) / 2) * 560)

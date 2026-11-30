@@ -125,7 +125,12 @@ export default function App() {
     const you = { name: me.name, prof: PROF[prof] }
     const rnd = others[Math.floor(Math.random() * others.length)]
     if (kind !== 'local') net.current?.send({ t: 'status', status: 'practice' })
-    if (kind === 'local') setMatch({ stage: pickStage(), mode: 'local', side: 0, you: { name: 'Player 1', prof: PROF[prof] }, opp: { name: 'Player 2', prof: PROF[opt.p2] || rnd } })
+    if (kind === 'local') {
+      // free-for-all: players 3 and 4 get random profs (gamepads 3 and 4 if connected, otherwise bots)
+      const pool = PROFS.filter((p) => p.id !== prof && p.id !== opt.p2).sort(() => Math.random() - 0.5)
+      const extra = Array.from({ length: Math.max(0, (opt.players || 2) - 2) }, (_, k) => ({ name: `Player ${k + 3}`, prof: pool[k] }))
+      setMatch({ stage: pickStage(), mode: 'local', side: 0, extra, you: { name: 'Player 1', prof: PROF[prof] }, opp: { name: 'Player 2', prof: PROF[opt.p2] || rnd } })
+    }
     else if (kind === 'training') setMatch({ stage: pickStage(), mode: 'bot', side: 0, level: 0.5, training: true, you, opp: { name: 'Training dummy', prof: rnd } })
     else if (kind === 'tug') setMatch({ stage: pickStage(), mode: 'bot', side: 0, level: opt.level ?? 0.5, tug: true, you, opp: { name: 'Bot', prof: rnd } })
     else if (kind === 'semester') {

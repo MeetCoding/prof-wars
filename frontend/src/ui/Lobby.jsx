@@ -86,6 +86,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
   const [msg, setMsg] = useState('')
   const [level, setLevel] = useState(0.5)
   const [code, setCode] = useState('')
+  const [ffaCount, setFfaCount] = useState(2)
   const [stage, setStage] = useState(() => localStorage.getItem('pw.stage') || 'random')
   const [opts, setOpts] = useState(false)
   const [p2, setP2] = useState(() => PROFS.find((p) => p.id !== prof.id)?.id || 'biplab')
@@ -211,7 +212,12 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           <button className="btn" onClick={() => onMode('tug', { level })}>Tug of War<small>Run to your department</small></button>
           <button className="btn" onClick={() => onMode('training')}>Training room<small>Dummy, hitboxes, frame data</small></button>
           <div className="local-vs">
-            <button className="btn" onClick={() => onMode('local', { p2 })}>Local versus<small>2 players, one keyboard or pads</small></button>
+            <button className="btn" onClick={() => onMode('local', { p2, players: ffaCount })}>{ffaCount > 2 ? `Free-for-all (${ffaCount})` : 'Local versus'}<small>{ffaCount > 2 ? 'Last one standing; pads 3–4 or bots' : '2 players, one keyboard or pads'}</small></button>
+            <label>Players
+              <select value={ffaCount} onChange={(e) => setFfaCount(+e.target.value)}>
+                {[2, 3, 4].map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
             <label>Player 2 plays
               <select value={p2} onChange={(e) => setP2(e.target.value)}>
                 {PROFS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
