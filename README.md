@@ -39,6 +39,16 @@ A low IIT Roorkee skyline in pixel art (3 px grid, lit from the upper right), dr
 
 The camera frames fights tight and low (about 1.25x, feet ~78% down the screen) so tall buildings run off the top, zooms in a little when the fighters are close and zooms out when they split up or climb.
 
+## Modes and features
+
+- **Online:** Quick match, private rooms by 4-letter code, spectating any fight from the lobby, and a 15 s reconnect window. Ranked online fights move your **CGPA** (an Elo rating shown on a 0–10 scale) and score for your department on the weekly **department ladder**. The server validates every reported hit.
+- **Offline:** practice against a bot, **Semester Mode** (8 fights to the Director), **Tug of War**, the **Training room** (dummy settings, record and playback, hitboxes, frame data), **local versus** for 2 players on one keyboard or gamepads, and a 3–4 player **free-for-all**.
+- **Stages:** Main Building, Central Library, Bhawan Mess, ECE Lab, Cricket Ground, Convocation Hall and Thomso Night (`tools/stage/build_stageset.py`). Offline fights on four of them have hazards: falling books and a silence meter, food throws, a Tesla coil, stray cricket balls. Online fights get a random stage with hazards off.
+- **Daily:** an event of the day for offline fights (Exam Week double damage, and others), plus three daily challenges that earn merit points for the **Locker**: outfit recolours, titles and your victory quote.
+- **Options:** key remapping, colour-blind-safe player colours, and screen shake and effects sliders.
+- **Accounts:** an optional pass phrase protects your name. Records live in Supabase behind the game server: `backend/db.py` needs `SUPABASE_URL`, `SUPABASE_KEY` and `PW_SERVER_SECRET`, and without them the server keeps stats in memory.
+- **K.O. clips:** the report card offers the last few seconds of the fight as an MP4 (or WebM) to share.
+
 ## Art
 
 Fighters come from the sprite builder (`tools/sprite-builder/`, kept outside this repo): it writes 1x sheets plus a head mask to `tools/sprites/src/`. `tools/sprites/polish_sprites.py` turns those into the game atlases `frontend/public/sprites/characters/<id>.png/json` (face lighting matched to the stage, head outline, chin shadow, sel-out outline, top rim light) at 2/3 scale, so every art pixel is exactly 3 world px. Effects render into a low-res layer (one texel per stage pixel) and are scaled up with nearest-neighbour, so they share the same grid. Weapon sheets and portraits (220 px) live next to them; if an atlas fails to load, that fighter falls back to a drawn silhouette.
