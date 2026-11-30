@@ -1,4 +1,36 @@
+import { useEffect, useState } from 'react'
 import ProfSprite from './ProfSprite.jsx'
+import { clipName } from '../game/clip.js'
+
+// the K.O. clip: share it (phones) or download it
+function ClipButton({ clip }) {
+  const [blob, setBlob] = useState(null)
+  const [url, setUrl] = useState(null)
+  const [msg, setMsg] = useState('')
+  useEffect(() => {
+    let live = true, u = null
+    Promise.resolve(clip).then((b) => { if (live && b && b.size > 20000) { u = URL.createObjectURL(b); setBlob(b); setUrl(u) } })
+    return () => { live = false; if (u) URL.revokeObjectURL(u) }
+  }, [clip])
+  if (!blob) return null
+  const name = clipName(blob.type)
+  const file = new File([blob], name, { type: blob.type })
+  const share = async () => {
+    try {
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Prof Wars K.O.' }); return }
+    } catch (e) { if (e.name === 'AbortError') return }
+    const a = document.createElement('a')
+    a.href = url; a.download = name; a.click()
+    setMsg(blob.type.includes('mp4') ? 'Saved. Post it anywhere.' : 'Saved as WebM. WhatsApp needs MP4, so convert it or use Chrome on a phone.')
+  }
+  return (
+    <div className="clip">
+      <video src={url} muted autoPlay loop playsInline aria-label="Replay of the final K.O." />
+      <button className="btn" onClick={share}>Share the K.O. clip</button>
+      {msg && <small>{msg}</small>}
+    </div>
+  )
+}
 
 // one coaching tip from the fight's numbers: the first rule that matches
 function tipFor(me, them, won) {
@@ -47,6 +79,7 @@ export default function Result({ result, onLobby, onRematch }) {
           </dl>
         )}
         {tip && <p className="tip"><b>Remark:</b> {tip}</p>}
+        {result.clip && <ClipButton clip={result.clip} />}
         <div className="result-actions">
           {onRematch && <button className="btn btn-primary" onClick={onRematch}>Fight another bot</button>}
           <button className={`btn ${onRematch ? '' : 'btn-primary'}`} onClick={onLobby}>Back to the lobby</button>

@@ -12,6 +12,7 @@ import { Bot } from './bot.js'
 import { QUOTES } from '../profs.js'
 import { Tutor } from './tutorial.js'
 import { Trainer } from './training.js'
+import { ClipRecorder } from './clip.js'
 const TUG_TILE = 3840, TUG_GOAL = 2 * 3840
 import { Input, KEYMAPS } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
@@ -51,6 +52,10 @@ export class Game {
     if (this.destroyed) { app.destroy(true); return }
     this.app = app
     el.appendChild(app.canvas)
+    // rolling K.O. clip recorder (not in the tutorial or training room)
+    if (!this.opts.tutorial && !this.opts.training) {
+      try { this.clipper = new ClipRecorder(app.canvas); this.clipper.start() } catch { this.clipper = null }
+    }
 
     this.world = new Container()
     this.stage = await buildStage()
@@ -408,7 +413,10 @@ export class Game {
       case 'match_end': {
         H.score = m.score
         const won = m.winner === this.side
-        setTimeout(() => this.opts.onEnd?.({ won, score: m.score, side: this.side, reason: m.reason, names: H.names, profs: H.profs, stats: this.stats }), 900)
+        setTimeout(() => {
+          const clip = this.clipper?.ok ? this.clipper.grab().catch(() => null) : null
+          this.opts.onEnd?.({ won, score: m.score, side: this.side, reason: m.reason, names: H.names, profs: H.profs, stats: this.stats, clip })
+        }, 900)
         break
       }
       case 'respawn': {
@@ -847,6 +855,7 @@ export class Game {
 
   destroy() {
     this.destroyed = true
+    this.clipper?.stop()
     stopMusic()
     this.openGate?.()
     this.input.detach()

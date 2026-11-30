@@ -503,3 +503,8 @@ kbd {
 .chalkboard-faces { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .chalkboard-faces img { width: 48px; height: 48px; object-fit: cover; image-rendering: pixelated; }
 .chalkboard .btn-quiet { color: #eef2e6; }
+
+/* K.O. clip on the report card */
+.clip { display: grid; grid-template-columns: 160px auto; gap: 6px 12px; align-items: center; margin: 0 0 15px; }
+.clip video { grid-row: span 2; width: 160px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); box-shadow: var(--px-border); }
+.clip small { font-size: 13px; opacity: 0.8; }
