@@ -6,6 +6,7 @@ import ProfSprite from './ProfSprite.jsx'
 export default function Login({ onLogin, notice }) {
   const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
   const [name, setName] = useState(saved?.name || '')
+  const [pin, setPin] = useState('')
   const [err, setErr] = useState(notice?.text || '')
   const [busy, setBusy] = useState(false)
   const [server, setServer] = useState('checking') // checking | waking | ready | down
@@ -26,7 +27,7 @@ export default function Login({ onLogin, notice }) {
     if (busy) return
     setBusy(true)
     setErr('')
-    try { await onLogin(name) } catch (x) { setErr(x.message) }
+    try { await onLogin(name, pin) } catch (x) { setErr(x.message) }
     setBusy(false)
   }
 
@@ -49,7 +50,12 @@ export default function Login({ onLogin, notice }) {
             id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={16} autoComplete="nickname"
             placeholder="e.g. backbencher_42" autoFocus spellCheck={false}
           />
-          <p className="hint">No password. Use any name nobody is playing as right now.</p>
+          <label htmlFor="pin">Pass phrase <small>(optional)</small></label>
+          <input
+            id="pin" type="password" value={pin} onChange={(e) => setPin(e.target.value)} maxLength={64} autoComplete="current-password"
+            placeholder="keeps your name and CGPA yours"
+          />
+          <p className="hint">New name? Add a pass phrase to protect it on any device. Already protected? Enter it to sign back in.</p>
           {server === 'waking' && (
             <p className="server-status" role="status">
               <span className="dot" /> The game server was asleep and is starting up ({secs}s). This takes up to a minute; you can type your name meanwhile.

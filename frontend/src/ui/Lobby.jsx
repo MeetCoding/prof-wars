@@ -1,8 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
+import { rankTitle, fetchLeaderboard } from '../net.js'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising' }
+
+// the Dean's merit list: top CGPAs from ranked online matches
+function MeritList() {
+  const [rows, setRows] = useState(null)
+  useEffect(() => {
+    let live = true
+    const load = () => fetchLeaderboard().then((r) => live && setRows(r))
+    load()
+    const t = setInterval(load, 60000)
+    return () => { live = false; clearInterval(t) }
+  }, [])
+  if (!rows?.length || rows[0].cgpa == null) return null
+  return (
+    <div className="merit" aria-label="Merit list">
+      <h2 className="h2">Merit list</h2>
+      <ol>
+        {rows.slice(0, 8).map((r, i) => (
+          <li key={r.name}><span className="n">{i + 1}</span><b>{r.name}</b><span>{rankTitle(r.cgpa)}</span><span className="num">{Number(r.cgpa).toFixed(2)}</span></li>
+        ))}
+      </ol>
+    </div>
+  )
+}
 
 export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, onChangeProf, onChat }) {
   const self = players.find((p) => p.name === me.name)
@@ -26,7 +50,12 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
         <button className="you-card" onClick={onChangeProf} style={{ '--accent': prof.css }} aria-label={`You are playing as ${prof.name}. Change professor`}>
           <img className="you-face" src={`${import.meta.env.BASE_URL}sprites/portraits/${prof.id}.png`} alt="" />
           <span><b>{me.name}</b>{localStorage.getItem('pw.deansList') === '1' && <em className="deans" title="Cleared Semester Mode">Dean's List</em>}<br />as {prof.name}<br /><u>Change prof</u></span>
-          {self && <span className="record">{self.wins}W {self.losses}L</span>}
+          {self && (
+            <span className="record">
+              {self.cgpa != null && <><b className="cgpa">CGPA {Number(self.cgpa).toFixed(2)}</b><small>{rankTitle(self.cgpa)}</small></>}
+              {self.wins}W {self.losses}L
+            </span>
+          )}
         </button>
       </header>
 
@@ -51,7 +80,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </div>
         ) : (
           <table>
-            <thead><tr><th>Name</th><th>Prof</th><th className="num">Record</th><th><span className="sr">Action</span></th></tr></thead>
+            <thead><tr><th>Name</th><th>Prof</th><th className="num">CGPA</th><th className="num">Record</th><th><span className="sr">Action</span></th></tr></thead>
             <tbody>
               {others.map((p) => {
                 const pr = PROF[p.prof]
@@ -61,6 +90,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
                   <tr key={p.name}>
                     <td><b>{p.name}</b><span className="status">{STATUS[p.status]}</span></td>
                     <td><span className="chip" style={{ '--accent': pr?.css }}>{pr?.name.replace('Prof. ', '')}</span></td>
+                    <td className="num" title={rankTitle(p.cgpa)}>{p.cgpa != null ? Number(p.cgpa).toFixed(2) : '–'}</td>
                     <td className="num">{p.wins}–{p.losses}</td>
                     <td className="act">
                       {busy ? <span className="muted">Busy</span>
@@ -73,6 +103,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
             </tbody>
           </table>
         )}
+        <MeritList />
       </section>
 
       <section className="play-now">

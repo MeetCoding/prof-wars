@@ -20,6 +20,8 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+import db
+
 PROFS = {"akhilesh", "biplab", "brijesh", "meenakshi", "pyari", "sarvana", "sparsh", "tharun", "vinod"}
 NAME_RE = re.compile(r"^[A-Za-z0-9_.\- ]{2,16}$")
 ROUND_TIME = 60
@@ -54,6 +56,7 @@ class Player:
     side: int = 0
     invites_sent: set = field(default_factory=set)
     last_seen: float = field(default_factory=time.time)
+    profile: dict = field(default_factory=dict)  # from Supabase: cgpa, wins, losses, streaks
 
     @property
     def key(self) -> str:
@@ -77,7 +80,9 @@ chat_log: list[dict] = []
 
 def public(p: Player) -> dict:
     s = stats.setdefault(p.key, Stats())
-    return {"name": p.name, "prof": p.prof, "status": p.status, "wins": s.wins, "losses": s.losses}
+    pr = p.profile
+    return {"name": p.name, "prof": p.prof, "status": p.status, "wins": pr.get("wins", s.wins), "losses": pr.get("losses", s.losses),
+            "cgpa": pr.get("cgpa")}
 
 
 def online() -> list[Player]:
@@ -220,6 +225,22 @@ class Room:
         for pl in self.p:
             pl.room = None
             pl.status = "idle"
+        if db.ENABLED:
+            asyncio.create_task(self.record(winner, reason))
+        await broadcast_lobby()
+
+    async def record(self, winner: int, reason: str) -> None:
+        # the server refereed this match, so it is the only thing allowed to write ratings
+        a, b = self.p
+        try:
+            r = await db.record_match(a.name, b.name, a.prof, b.prof, winner, list(self.score), reason)
+        except db.DBError as e:
+            print("record_match failed:", e)
+            return
+        a.profile, b.profile = r.get("a") or a.profile, r.get("b") or b.profile
+        ch = r.get("change", 0)
+        await a.send({"t": "rating", "change": ch, "profile": a.profile})
+        await b.send({"t": "rating", "change": -ch, "profile": b.profile})
         await broadcast_lobby()
 
     async def leave(self, pl: Player) -> None:
@@ -227,6 +248,13 @@ class Room:
             return
         await self.p[1 - pl.side].send({"t": "opp_left"})
         await self.finish(1 - pl.side, "forfeit")
+
+
+async def _quiet(coro) -> None:
+    try:
+        await coro
+    except Exception as e:
+        print("db:", e)
 
 
 async def make_match(a: Player, b: Player) -> None:
@@ -243,6 +271,7 @@ async def make_match(a: Player, b: Player) -> None:
 class LoginIn(BaseModel):
     username: str
     token: Optional[str] = None
+    pin: Optional[str] = None  # optional pass phrase that protects the name across devices
 
 
 @app.get("/")
@@ -256,26 +285,45 @@ def health():
 
 
 @app.post("/api/login")
-def login(body: LoginIn):
+async def login(body: LoginIn):
     name = re.sub(r"\s+", " ", body.username.strip())
     if not NAME_RE.match(name):
         raise HTTPException(400, "Use 2–16 letters, numbers, spaces, dots, dashes or underscores.")
     existing = players_by_name.get(name.lower())
     if existing:
         if body.token and secrets.compare_digest(body.token, existing.token):
-            return {"token": existing.token, "name": existing.name, "prof": existing.prof}
+            return {"token": existing.token, "name": existing.name, "prof": existing.prof, "profile": existing.profile}
         if existing.ws is not None:
             raise HTTPException(409, f"Someone is playing as {existing.name} right now. Pick another name.")
+    pin = (body.pin or "").strip()
+    if pin and not 4 <= len(pin) <= 64:
+        raise HTTPException(400, "A pass phrase needs 4 to 64 characters.")
+    profile: dict = {}
+    if db.ENABLED:
+        try:
+            r = await db.login(name, pin)
+        except db.DBError as e:
+            print("login lookup failed:", e)
+            r = {"status": "offline"}
+        if r.get("status") == "locked":
+            raise HTTPException(403, f"{name} is protected by a pass phrase. Enter it, or pick another name.")
+        profile = r.get("profile") or {}
+    if existing:
         players_by_token.pop(existing.token, None)
     token = secrets.token_urlsafe(18)
-    pl = Player(name=name, token=token, prof=existing.prof if existing else "akhilesh")
+    pl = Player(name=name, token=token, prof=existing.prof if existing else (profile.get("prof") or "akhilesh"), profile=profile)
     players_by_token[token] = pl
     players_by_name[name.lower()] = pl
-    return {"token": token, "name": name, "prof": pl.prof}
+    return {"token": token, "name": name, "prof": pl.prof, "profile": profile}
 
 
 @app.get("/api/leaderboard")
-def leaderboard():
+async def leaderboard():
+    if db.ENABLED:
+        try:
+            return await db.leaderboard(20)
+        except db.DBError as e:
+            print("leaderboard failed:", e)
     rows = [{"name": players_by_name[k].name if k in players_by_name else k, "wins": s.wins, "losses": s.losses}
             for k, s in stats.items() if s.wins or s.losses]
     rows.sort(key=lambda r: (-r["wins"], r["losses"]))
@@ -361,6 +409,8 @@ async def handle(pl: Player, msg: dict) -> None:
     # ---- lobby
     if t == "prof" and msg.get("prof") in PROFS:
         pl.prof = msg["prof"]
+        if db.ENABLED:
+            asyncio.create_task(_quiet(db.set_prof(pl.name, pl.prof)))
         await broadcast_lobby()
     elif t == "status" and msg.get("status") in ("idle", "practice") and not room:
         if pl in queue:

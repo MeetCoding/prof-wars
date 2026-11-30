@@ -32,9 +32,9 @@ export default function App() {
 
   const flash = useCallback((text) => setNotice({ text, key: Math.random() }), [])
 
-  const onLogin = async (name) => {
-    const data = await login(name)
-    setMe({ name: data.name, token: data.token })
+  const onLogin = async (name, pin) => {
+    const data = await login(name, pin)
+    setMe({ name: data.name, token: data.token, profile: data.profile || {} })
     const n = new Net(data.token)
     net.current = n
     n.on((m) => {
@@ -42,6 +42,13 @@ export default function App() {
         case '_status': setConn(m.status); break
         case 'welcome': setConn('open'); setChat(m.chat || []); n.send({ t: 'prof', prof: localStorage.getItem('pw.prof') || 'akhilesh' }); break
         case 'lobby': setPlayers(m.players); break
+        case 'rating': {
+          // a ranked online result: CGPA moves by about 0.16 per even match
+          setMe((v) => ({ ...v, profile: m.profile }))
+          const d = (m.change / 100).toFixed(2)
+          flash(`CGPA ${Number(m.profile?.cgpa).toFixed(2)} (${m.change >= 0 ? '+' : ''}${d})`)
+          break
+        }
         case 'invite': setInvites((v) => [...v.filter((i) => i.from !== m.from), { from: m.from, prof: m.prof }]); break
         case 'invite_cancel': setInvites((v) => v.filter((i) => i.from !== m.from)); break
         case 'declined': setSent((s) => { const c = new Set(s); c.delete(m.by.toLowerCase()); return c }); flash(`${m.by} declined your challenge.`); break

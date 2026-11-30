@@ -25,14 +25,14 @@ export function wakeServer(onTick) {
   return wake
 }
 
-export async function login(username) {
+export async function login(username, pin = '') {
   if (!(await wakeServer())) throw new Error('The game server didn’t wake up. Check your connection and try again.')
   const saved = JSON.parse(localStorage.getItem('pw.session') || 'null')
   const token = saved && saved.name.toLowerCase() === username.trim().toLowerCase() ? saved.token : undefined
   let res
   try {
     res = await fetch(`${API}/api/login`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, token }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, token, pin: pin || undefined }),
     })
   } catch {
     throw new Error('Can’t reach the game server. It may be waking up, so try again in 30 seconds.')
@@ -85,4 +85,21 @@ export class Net {
     else if (m.t !== 'st' && m.t !== 'ping') this.queue.push(s)
   }
   close() { this.closed = true; clearInterval(this.ping); this.ws?.close() }
+}
+
+// CGPA ranks (TASKS.md 8.3): the title shown next to a CGPA
+export function rankTitle(cgpa) {
+  if (cgpa == null) return ''
+  if (cgpa >= 9) return 'Gold medallist'
+  if (cgpa >= 8) return 'Distinction'
+  if (cgpa >= 6.5) return 'First class'
+  if (cgpa >= 5) return 'Pass'
+  return 'On probation'
+}
+
+export async function fetchLeaderboard() {
+  try {
+    const r = await fetch(`${API}/api/leaderboard`)
+    return r.ok ? await r.json() : []
+  } catch { return [] }
 }
