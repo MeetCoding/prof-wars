@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
+import Options from './Options.jsx'
 import { rankTitle, fetchLeaderboard } from '../net.js'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising', hosting: 'Waiting in a private room', watching: 'Watching a fight' }
@@ -35,6 +36,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
   const [msg, setMsg] = useState('')
   const [level, setLevel] = useState(0.5)
   const [code, setCode] = useState('')
+  const [opts, setOpts] = useState(false)
   const [p2, setP2] = useState(() => PROFS.find((p) => p.id !== prof.id)?.id || 'biplab')
   const chatEnd = useRef(null)
   useEffect(() => { chatEnd.current?.scrollIntoView({ block: 'nearest' }) }, [chat])
@@ -141,6 +143,8 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </div>
         </div>
         <button className="btn btn-quiet lectures-btn" onClick={onLectures}>New here? Attend the lectures (tutorial)</button>
+        <button className="btn btn-quiet" onClick={() => setOpts(true)}>Options: keys, colours, effects</button>
+        {opts && <Options onClose={() => setOpts(false)} />}
         <h3 className="modes-h">More modes</h3>
         <div className="modes">
           <button className="btn" onClick={() => onMode('semester')}>Semester Mode<small>8 fights to the Director</small></button>

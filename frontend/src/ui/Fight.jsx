@@ -3,6 +3,8 @@ import { Game } from '../game/Game.js'
 import { volumes, setVolume } from '../game/audio.js'
 import { MOVES, SUPERS } from '../game/moves.js'
 import { DUMMY_MODES } from '../game/training.js'
+import Options, { useSettings } from './Options.jsx'
+import { CB_COLOURS } from '../settings.js'
 
 const isTouch = typeof window !== 'undefined' &&
   (window.matchMedia?.('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia?.('(pointer: fine)').matches))
@@ -15,6 +17,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
   const [paused, setPaused] = useState(false) // the pause menu (Esc); online fights keep running
   const [confirm, setConfirm] = useState(false)
   const [moves, setMoves] = useState(false)
+  const [opts, setOpts] = useState(false)
   // PC players get the controls card before the first round
   const [manual, setManual] = useState(() => !isTouch && match.mode !== 'spectate' && localStorage.getItem('pw.skipManual') !== '1')
   const started = useRef(false)
@@ -124,7 +127,8 @@ export default function Fight({ match, net, onEnd, onQuit }) {
       {!isTouch && !paused && !manual && <p className="esc-hint"><kbd>Esc</kbd> menu</p>}
       {manual && <Manual local={match.mode === 'local'} prof={match.you.prof} online={match.mode === 'online'} first={!started.current} onClose={closeManual} />}
       {moves && <MoveList prof={match.you.prof} onClose={() => setMoves(false)} />}
-      {paused && !confirm && !moves && (
+      {opts && <Options onClose={() => setOpts(false)} />}
+      {paused && !confirm && !moves && !opts && (
         <div className="confirm" role="dialog" aria-modal="true" aria-label="Pause menu">
           <div className="confirm-box">
             <h2>Paused</h2>
@@ -132,6 +136,7 @@ export default function Fight({ match, net, onEnd, onQuit }) {
             <button className="btn btn-primary" autoFocus onClick={() => setPaused(false)}>Resume</button>
             <button className="btn" onClick={() => { setPaused(false); setManual(true) }}>Controls</button>
             <button className="btn" onClick={() => setMoves(true)}>Move list</button>
+            <button className="btn" onClick={() => setOpts(true)}>Options</button>
             <Volumes />
             <button className="btn" onClick={() => setConfirm(true)}>Leave the fight</button>
           </div>
@@ -274,11 +279,13 @@ function Manual({ prof, online, first, onClose, local }) {
 // player card along the bottom: framed portrait, name, chunky HP bar with a damage trail,
 // energy in two segments of 50 (one special each) and round pips
 function Card({ i, hud, prof, mine }) {
+  const { cb } = useSettings()
   const hp = Math.max(0, Math.round(hud.hp[i]))
   const en = hud.energy[i]
   const seg = (k) => Math.max(0, Math.min(1, (en - k * 50) / 50)) // 3 bars of 50: EX costs 1, the super 3
   return (
-    <div className={`card card-${i} ${mine ? 'mine' : ''} ${hp <= 25 ? 'low' : ''}`} style={{ '--accent': prof.css }}>
+    <div className={`card card-${i} ${mine ? 'mine' : ''} ${hp <= 25 ? 'low' : ''}`} style={{ '--accent': cb ? CB_COLOURS[i] : prof.css }}>
+      {cb && <span className="pnum">P{i + 1}</span>}
       <div className="card-face"><img src={face(prof.id)} alt="" /></div>
       <div className="card-body">
         <div className="card-name">

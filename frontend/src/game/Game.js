@@ -13,6 +13,7 @@ import { QUOTES } from '../profs.js'
 import { Tutor } from './tutorial.js'
 import { Trainer } from './training.js'
 import { ClipRecorder } from './clip.js'
+import { settings } from '../settings.js'
 const TUG_TILE = 3840, TUG_GOAL = 2 * 3840
 import { Input, KEYMAPS } from './input.js'
 import { LocalReferee, NetReferee } from './referee.js'
@@ -528,9 +529,11 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ fx helpers
-  shake(a) { this.shakeAmt = Math.max(this.shakeAmt, a) }
+  // options scale the screen shake, particles and flashes (0 = off)
+  shake(a) { this.shakeAmt = Math.max(this.shakeAmt, a * settings().shake) }
 
   spark(x, y, color, n = 12) {
+    n = Math.round(n * settings().fx)
     this.addEntity({ id: 'f' + Math.random(), kind: '_flash', x, y, vx: 0, vy: 0, t: 0, life: 0.14, nohit: true, owner: -1, color, size: 24 + n * 3 })
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, sp = 200 + Math.random() * 500
@@ -542,7 +545,7 @@ export class Game {
   dust(f, ev) {
     if (ev === 'jump' || ev === 'land' || ev === 'bounce') this.sfx(ev === 'jump' ? 'jump' : 'land', f)
     const ground = f.y
-    const n = ev === 'land' || ev === 'bounce' ? 10 : ev === 'jump' ? 6 : 4
+    const n = Math.round((ev === 'land' || ev === 'bounce' ? 10 : ev === 'jump' ? 6 : 4) * settings().fx)
     const spread = ev === 'skid' ? [f.face * -1] : [-1, 1]
     for (let i = 0; i < n; i++) {
       const dir = spread[i % spread.length]
@@ -777,7 +780,7 @@ export class Game {
     // full-screen flash on a super's blast
     if (this.flashScreen > 0) {
       this.flashScreen -= dt
-      g.rect(this.cam.x - 200, this.cam.y - 200, this.viewW / this.cam.zoom + 400, this.viewH / this.cam.zoom + 400).fill({ color: 0xffffff, alpha: Math.min(0.8, this.flashScreen * 3) })
+      g.rect(this.cam.x - 200, this.cam.y - 200, this.viewW / this.cam.zoom + 400, this.viewH / this.cam.zoom + 400).fill({ color: 0xffffff, alpha: Math.min(0.8, this.flashScreen * 3) * Math.min(1, settings().fx) })
     }
     this.renderFx(sc)
     this.edgeArrow(sc)

@@ -10,6 +10,22 @@ const KEYS = {
   KeyJ: 'punch', KeyK: 'kick', KeyL: 'block', ShiftLeft: 'block', ShiftRight: 'block',
   KeyU: 's1', KeyI: 's2',
 }
+import { ACTIONS, settings, onSettings } from '../settings.js'
+
+// the solo layout with the player's remapped keys layered on: a remapped action loses its default key
+export function soloKeys() {
+  const map = { ...KEYS }
+  const custom = settings().keys || {}
+  for (const [action, , def] of ACTIONS) {
+    const code = custom[action]
+    if (!code || code === def) continue
+    delete map[def]
+    if (action === 'jump') delete map.Space
+    map[code] = action
+  }
+  return map
+}
+
 // local versus on one keyboard: player 1 on the left half, player 2 on the arrows plus numpad
 // (or , . / ; ' on keyboards without a numpad)
 export const KEYMAPS = {
@@ -37,7 +53,8 @@ const PAIR = { punch: 'kick', kick: 'punch', s1: 's2', s2: 's1' }
 // Shared by keyboard and the on-screen touch controls.
 export class Input {
   constructor(keys = KEYS, pad = 0) {
-    this.keys = keys
+    this.keys = keys === KEYS ? soloKeys() : keys
+    if (keys === KEYS) this.offSettings = onSettings(() => { this.keys = soloKeys() })
     this.pad = pad // gamepad index this player reads (null: none)
     this.padHeld = {}
     this.held = {}

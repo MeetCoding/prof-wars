@@ -531,3 +531,16 @@ kbd {
 .code-wait small { font-size: 13px; }
 .code-wait .btn { grid-column: 1 / -1; justify-self: start; color: var(--sand-light); }
 .watching-tag { position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: #e8312a; color: #fff; font-family: var(--display); font-weight: 700; letter-spacing: 0.08em; }
+
+/* options */
+.options { position: fixed; z-index: 50; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
+.options h3 { font-family: var(--display); font-size: 17px; margin: 15px 0 6px; color: var(--brick); }
+.keys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.key-row { display: flex; justify-content: space-between; align-items: center; gap: 9px; font-size: 14px; }
+.key-row .btn { min-width: 110px; padding: 3px 9px; font-size: 15px; }
+.key-row .btn.listening { background: var(--gold); }
+.opt-row { display: flex; gap: 9px; align-items: center; margin: 6px 0; font-size: 15px; }
+.opt-row.slider span { flex: 0 0 210px; }
+.opt-row input[type=range] { flex: 1; accent-color: var(--brick); }
+.opt-row output { width: 44px; text-align: right; font-family: var(--display); }
+.card .pnum { position: absolute; top: -12px; left: 9px; padding: 0 6px; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 700; font-size: 13px; z-index: 2; }
