@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Text, RenderTexture, Sprite } from 'pixi.js'
-import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R } from './constants.js'
+import { WORLD_W, WORLD_H, VIEW_W, VIEW_H, FLOOR, PLATFORMS, SPAWN, WALL_L, WALL_R, overPlatform } from './constants.js'
 import { Fighter, MOVES, MELEE } from './fighter.js'
 import { drawFighter } from './rig.js'
 import { buildStage } from './stage.js'
@@ -50,7 +50,8 @@ export class Game {
     this.fxTex = RenderTexture.create({ width: 8, height: 8, resolution: 1, scaleMode: 'nearest', antialias: false })
     this.fxSprite = new Sprite(this.fxTex)
     this.over = new Container() // popups, above the effects, same transform as the world
-    app.stage.addChild(this.stage.back, this.world, this.fxSprite, this.over, this.stage.fore)
+    this.edgeG = new Graphics() // arrow pointing at an opponent who ran off screen
+    app.stage.addChild(this.stage.back, this.world, this.fxSprite, this.over, this.stage.fore, this.edgeG)
     this.shadows = new Graphics()
     this.fg = [new Graphics(), new Graphics()]
     this.fxG = new Graphics()
@@ -111,7 +112,8 @@ export class Game {
     this.s0 = Math.max(w / VIEW_W, h / VIEW_H)
     this.viewW = w / this.s0
     this.viewH = h / this.s0
-    this.zoomMin = Math.max(this.viewW / WORLD_W, this.viewH / WORLD_H)
+    // the campus is endless sideways, so only the height limits how far the camera zooms out
+    this.zoomMin = Math.max(0.5, this.viewH / WORLD_H)
   }
 
   // camera: a tight, low framing like a classic 2D action game. At fighting distance the view is
@@ -128,11 +130,13 @@ export class Game {
     const close = 1.25 + 0.1 * Math.max(0, Math.min(1, (900 - dist) / 500))
     const zoom = Math.max(this.zoomMin, Math.min(close, this.viewW / needW, this.viewH / needH))
     const VW = this.viewW / zoom, VH = this.viewH / zoom
-    const cx = (a.x + b.x) / 2
+    // centre between the fighters, but never lose your own fighter when they run far apart
+    const me = this.me
+    const cx = Math.max(me.x - VW * 0.36, Math.min(me.x + VW * 0.36, (a.x + b.x) / 2))
     const feet = Math.max(a.anchorY, b.anchorY)
     const top = Math.min(a.anchorY - a.H, b.anchorY - b.H)
     const t = {
-      x: Math.max(0, Math.min(WORLD_W - VW, cx - VW / 2)),
+      x: cx - VW / 2,
       y: Math.max(0, Math.min(WORLD_H - VH, Math.min(feet - VH * 0.78, top - VH * 0.12))),
       zoom,
     }
@@ -143,7 +147,6 @@ export class Game {
       const VW2 = this.viewW / this.cam.zoom, VH2 = this.viewH / this.cam.zoom
       this.cam.x += (t.x - this.cam.x) * k
       this.cam.y += (t.y - this.cam.y) * k
-      this.cam.x = Math.max(0, Math.min(WORLD_W - VW2, this.cam.x))
       this.cam.y = Math.max(0, Math.min(WORLD_H - VH2, this.cam.y))
     }
     return this.cam
@@ -367,7 +370,7 @@ export class Game {
     this.me.update(dt, myIn, this)
     if (this.them.ctrl === 'bot') this.them.update(dt, this.bot.read(dt, this), this)
     else this.them.updatePuppet(dt)
-    this.resolveBodies()
+    // fighters may overlap (no body push); spacing comes from hit pushback and the bot's footwork
     for (const e of this.entities) {
       if (e.kind === '_flash') { e.t += dt; if (e.t > e.life) e.dead = true; continue }
       if (e.kind === '_dust') { e.t += dt; e.vx *= Math.exp(-dt * 5); e.vy += e.ay * dt; e.x += e.vx * dt; e.y += e.vy * dt; if (e.t > e.life) e.dead = true; continue }
@@ -493,12 +496,31 @@ export class Game {
     }
     this.smears(g)
     this.renderFx(sc)
+    this.edgeArrow(sc)
     // popups
     for (const t of [...this.popLayer.children]) {
       t.life -= dt
       t.y -= dt * 70
       t.alpha = Math.min(1, t.life * 2.5)
       if (t.life <= 0) t.destroy()
+    }
+  }
+
+  edgeArrow(sc) {
+    const g = this.edgeG
+    g.clear()
+    const o = this.them, W = this.app.screen.width, H = this.app.screen.height
+    const x = (o.x - this.cam.x) * sc + this.world.x + this.cam.x * sc, y = (o.y - o.H * 0.5 - this.cam.y) * sc
+    if (x > -20 && x < W + 20) return
+    const left = x < 0, m = 18, s = 6
+    const ax = left ? m : W - m, ay = Math.max(80, Math.min(H - 140, y))
+    const d = left ? 1 : -1
+    // stepped pixel triangle in the opponent's colour, with an ink outline
+    // tip at the screen edge, widening inwards
+    for (let i = 0; i < 7; i++) {
+      const cx = ax + d * i * s - (d < 0 ? s : 0)
+      g.rect(cx, ay - (i + 1) * s, s, (i + 1) * 2 * s).fill(0x2e2620)
+      if (i > 0 && i < 6) g.rect(cx, ay - i * s, s, i * 2 * s).fill(o.prof.accent)
     }
   }
 
@@ -569,7 +591,7 @@ export class Game {
 
 function groundBelow(f) {
   let g = FLOOR
-  for (const p of PLATFORMS) if (f.x >= p.x0 && f.x <= p.x1 && f.y <= p.y + 1) g = Math.min(g, p.y)
+  for (const p of PLATFORMS) if (overPlatform(p, f.x) && f.y <= p.y + 1) g = Math.min(g, p.y)
   return g
 }
 

@@ -7,8 +7,11 @@ export const WORLD_H = STAGE.world.h
 export const VIEW_W = STAGE.view.w
 export const VIEW_H = STAGE.view.h
 export const FLOOR = STAGE.floor_y
-export const WALL_L = 60
-export const WALL_R = WORLD_W - 60
+// the campus repeats forever to the left and right: one stage tile is WORLD_W wide
+export const wrapX = (x) => ((x % WORLD_W) + WORLD_W) % WORLD_W
+// kept for older code paths; there are no walls in the endless campus
+export const WALL_L = -Infinity
+export const WALL_R = Infinity
 export const GRAVITY = 3600
 export const JUMP_V = 1800 // full jump ~470 px: every roof is one jump above the ground or the step below it
 export const WALK = 470
@@ -19,6 +22,8 @@ export const K = 1.25
 
 // one-way platforms: land from above, drop through with down
 export const PLATFORMS = STAGE.platforms.map((p) => ({ x0: p.x, x1: p.x + p.w, y: p.y, name: p.name }))
+// is world x (any tile) over platform p, give or take pad px?
+export const overPlatform = (p, x, pad = 0) => { const lx = wrapX(x); return lx >= p.x0 - pad && lx <= p.x1 + pad }
 // columns, drainpipes, the tower ladder and the dome ribs: hold up to climb
 // neighbouring columns of a portico merge into one wide climbable face
 export const CLIMBS = STAGE.climb_zones

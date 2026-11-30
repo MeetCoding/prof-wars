@@ -15,9 +15,11 @@ cd frontend && npm install && npm run dev   # uses VITE_API_URL, default http://
 ## Controls
 
 PC players get a "How to fight" card before each match (press H to see it again). Esc opens the pause menu (resume, controls, leave); practice fights really pause, online fights keep going.
-A / D move, W, ↑ or Space jump (hold for a full jump onto a roof, tap for a short hop), S crouch (dodges punches; on a roof, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
+A / D move (also mid punch or kick), W, ↑ or Space jump (also mid punch or kick) (hold for a full jump onto a roof, tap for a short hop), S crouch (dodges punches; on a roof, S drops down), J punch, K kick (hits crouchers), L or Shift block, U and I specials (cost half the energy bar). Phones get on-screen buttons in landscape.
 
 ## Stage
+
+The campus is endless: the stage tile (3840 px) repeats to the left and right and every layer is drawn to tile seamlessly, so the buildings cycle as you run. Fighters can overlap and pass through each other; an arrow at the screen edge points to an opponent who ran out of view.
 
 A low IIT Roorkee skyline in pixel art (3 px grid, lit from the upper right), drawn by `tools/stage/build_stage.py`: Mahatma Gandhi Central Library, the James Thomason Building (wings, portico, dome drum and clock lantern), the ECE tower and a Kanvinde-style Civil Engineering block, with a thick ground band (paving, kerb, lawn, soil), campus props (cycles, notice board, chai stall, bench, bins, scooter) and leaf-cluster trees. Every roof is one full jump above the ground or the step below it; only the ECE tower has steps, on alternating sides. The script writes the layers (sky, clouds, hills, far campus, trees, play, front and the parallax-1.25 foreground sprites) to `frontend/public/sprites/background/` and the platform list to `frontend/src/game/stage.json`; rerun it after editing the layout. The flag, fest banner, birds, falling leaves, drifting clouds and sun shafts are animated live in `src/game/stage.js`.
 

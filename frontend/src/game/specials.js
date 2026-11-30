@@ -1,4 +1,4 @@
-import { FLOOR, WALL_L, WALL_R, K } from './constants.js'
+import { FLOOR, K } from './constants.js'
 
 export const SPECIAL_ANIM = {
   beam: 'beam', shield: 'shield', lob: 'throw', lunge: 'lunge', dash: 'lunge', proj: 'throw', wave: 'throw',
@@ -141,7 +141,6 @@ export function updateEntity(e, dt, game) {
   e.x += e.vx * dt
   e.y += e.vy * dt
   if (e.kind === 'wave') e.y = e.y0 + Math.sin(e.t * 11) * 38
-  if (!e.boomer && (e.x < WALL_L - 120 || e.x > WALL_R + 120)) { e.dead = true; return }
   if (e.kind === 'bowl' && e.vy > 0 && e.y >= Math.min(FLOOR, e.landY ?? FLOOR) - 10) {
     e.dead = true
     game.addEntity({ id: e.id + 's', kind: 'splash', prof: e.prof, x: e.x, y: e.y + 10, vx: 0, vy: 0, r: 0, life: 0.5, t: 0, nohit: true, color: e.color, owner: e.owner })

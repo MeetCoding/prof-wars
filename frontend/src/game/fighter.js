@@ -1,4 +1,4 @@
-import { FLOOR, WALL_L, WALL_R, GRAVITY, JUMP_V, WALK, CLIMB, PLATFORMS, CLIMBS, SPECIAL_COST, SPAWN } from './constants.js'
+import { FLOOR, GRAVITY, JUMP_V, WALK, CLIMB, PLATFORMS, CLIMBS, SPECIAL_COST, SPAWN, overPlatform } from './constants.js'
 
 const COYOTE = 0.1 // can still jump this long after walking off a ledge
 const BUFFER = 0.14 // presses this early are remembered
@@ -15,10 +15,13 @@ export const MOVES = {
   airkick: { dur: 0.4, on: 0.08, off: 0.3, dmg: 8, reach: 0.4, band: [0.15, 0.62], push: 800 },
 }
 export const MELEE = new Set(Object.keys(MOVES))
+const MELEE_ACTS = MELEE
 // specials that need room to travel: up close the caster hops back during the wind-up
 export const RANGED = new Set(['proj', 'double', 'spread', 'wave', 'ripple', 'lob', 'boomerang', 'ground', 'beam'])
 
 const LOCKED = new Set(['punch', 'kick', 'airkick', 'special', 'hit', 'ko', 'victory'])
+// punches and kicks don't root you: you can walk and jump while they play out
+const ROOTED = new Set(['special', 'hit', 'ko', 'victory'])
 
 export class Fighter {
   constructor(side, prof, ctrl) {
@@ -40,7 +43,7 @@ export class Fighter {
     const b = this.prof.build
     return (this.H / 339) * (b === 'bulky' ? 1.3 : b === 'round' ? 1.15 : b === 'tall' ? 1.05 : b === 'slim' ? 0.9 : b === 'skinny' ? 0.85 : 1)
   }
-  atWall(dir) { return dir < 0 ? this.x <= WALL_L + 2 : this.x >= WALL_R - 2 }
+  atWall() { return false } // the campus is endless: no walls
 
   reset(x, face) {
     Object.assign(this, {
@@ -105,13 +108,16 @@ export class Fighter {
     if (this.act === 'special') this.updateSpecial(dt, opp, game)
 
     let move = 0
-    const free = !LOCKED.has(this.act) && this.stunT <= 0 && !this.frozen && game.fighting
+    const attacking = MELEE_ACTS.has(this.act)
+    // free: can start actions. mobile: can move and jump (also mid punch / kick)
+    const mobile = !ROOTED.has(this.act) && this.stunT <= 0 && !this.frozen && game.fighting
+    const free = mobile && !attacking
 
-    if (free) {
+    if (mobile) {
       const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0)
-      this.block = !!inp.block && this.onGround && !this.climbing
-      this.crouch = !!inp.down && this.onGround && !this.block
-      move = dir * WALK * this.prof.speed * (this.slowT > 0 ? 0.5 : 1)
+      this.block = !attacking && !!inp.block && this.onGround && !this.climbing
+      this.crouch = !attacking && !!inp.down && this.onGround && !this.block
+      move = dir * WALK * this.prof.speed * (this.slowT > 0 ? 0.5 : 1) * (attacking ? 0.85 : 1)
       if (this.block || this.crouch) move = 0
 
       // ---- climbing (W / up): only on columns, pipes, the dome ribs and the tower ladder
@@ -139,9 +145,9 @@ export class Fighter {
           this.onGround = false; this.coyote = 0; this.jumpBuf = 0; this.crouch = false
         }
       }
-      if (pr.down && this.onGround && this.y < FLOOR - 1 && !inp.block) { this.dropT = 0.25; this.onGround = false; this.vy = 120 }
+      if (pr.down && this.onGround && this.y < FLOOR - 1 && !inp.block && !attacking) { this.dropT = 0.25; this.onGround = false; this.vy = 120 }
 
-      const b = this.atkBuf
+      const b = free ? this.atkBuf : null
       if (b && (b.k === 's1' || b.k === 's2')) {
         this.atkBuf = null
         const i = b.k === 's1' ? 0 : 1
@@ -153,7 +159,7 @@ export class Fighter {
         const a = this.climbing || !this.onGround ? 'jump' : this.block ? 'block' : this.crouch ? 'crouch' : move ? 'walk' : 'idle'
         if (a !== this.act) this.setAct(a)
       }
-      if ((this.onGround || this.climbing) && opp && Math.abs(opp.x - this.x) > 8) this.face = opp.x > this.x ? 1 : -1
+      if (!attacking && (this.onGround || this.climbing) && opp && Math.abs(opp.x - this.x) > 8) this.face = opp.x > this.x ? 1 : -1
     } else {
       if (this.act !== 'block') this.block = false
       if (this.stunT > 0 || this.act === 'hit') { this.crouch = false; this.climbing = false }
@@ -195,10 +201,9 @@ export class Fighter {
       this.land(prevY)
     } else if (this.y < FLOOR - 1) {
       // walked off a platform edge?
-      const p = PLATFORMS.find((p) => Math.abs(p.y - this.y) < 2 && this.x >= p.x0 - 6 && this.x <= p.x1 + 6)
+      const p = PLATFORMS.find((p) => Math.abs(p.y - this.y) < 2 && overPlatform(p, this.x, 6))
       if (!p) { this.onGround = false; this.vy = 0 }
     }
-    this.x = Math.max(WALL_L, Math.min(WALL_R, this.x))
     this.y = Math.max(this.H + 20, this.y)
   }
 
@@ -210,11 +215,10 @@ export class Fighter {
   // reached the top of a climb: pull up onto the ledge above if there is one
   topOut() {
     this.climbing = false
-    const p = PLATFORMS.filter((p) => this.x >= p.x0 - 40 && this.x <= p.x1 + 40 && p.y <= this.y + 4 && p.y >= this.y - 170)
+    const p = PLATFORMS.filter((p) => overPlatform(p, this.x, 40) && p.y <= this.y + 4 && p.y >= this.y - 170)
       .sort((a, b) => b.y - a.y)[0]
     if (p) {
       this.y = p.y; this.vy = 0; this.onGround = true
-      this.x = Math.max(p.x0 + 8, Math.min(p.x1 - 8, this.x))
     } else this.vy = -560
   }
 
@@ -227,7 +231,7 @@ export class Fighter {
       this.vy = 0; this.onGround = true; this.launched = false; return
     }
     for (const p of PLATFORMS) {
-      const over = this.x >= p.x0 - 6 && this.x <= p.x1 + 6
+      const over = overPlatform(p, this.x, 6)
       if (!over) continue
       if (this.vy >= 0 && prevY <= p.y + 1 && this.y >= p.y) { this.y = p.y; this.vy = 0; this.onGround = true; this.launched = false; return }
       // ledge assist: near the top of a jump, feet just under a ledge? pop up onto it
@@ -274,7 +278,7 @@ export class Fighter {
     const gap = Math.abs(opp.x - this.x)
     if (gap >= need || Math.abs(opp.y - this.y) > this.H * 0.6) return
     const away = opp.x > this.x ? -1 : 1
-    if (!this.atWall(away) && this.x + away * 120 > WALL_L && this.x + away * 120 < WALL_R) {
+    if (!this.atWall(away)) {
       this.vx = away * 600
       this.kbv = 0
       if (this.onGround) { this.vy = -520; this.onGround = false; this.jumping = false }

@@ -55,8 +55,15 @@ def bayer(w, h, ox=0, oy=0):
     return t[oy % 4:oy % 4 + h, ox % 4:ox % 4 + w]
 
 
-def vnoise(w, h, cell, seed=0):
+def vnoise(w, h, cell, seed=0, wrap=False):
     r = np.random.RandomState(seed)
+    if wrap:
+        # periodic in x with period w, so layers tile seamlessly in the endless campus
+        gc = max(2, round(w / cell))
+        g = r.rand(h // cell + 3, gc)
+        g3 = np.concatenate([g, g, g], axis=1)
+        im = Image.fromarray((g3 * 255).astype(np.uint8)).resize((3 * w, (h // cell + 3) * cell), Image.BILINEAR)
+        return np.asarray(im, dtype=np.float32)[:h, w:2 * w] / 255.0
     g = r.rand(h // cell + 3, w // cell + 3)
     im = Image.fromarray((g * 255).astype(np.uint8)).resize(((w // cell + 3) * cell, (h // cell + 3) * cell), Image.BILINEAR)
     return np.asarray(im, dtype=np.float32)[:h, :w] / 255.0
@@ -75,6 +82,8 @@ class P:
 
     def dither(s, x0, y0, x1, y1, c, dens, only_on=None, keep_alpha=True):
         """ordered-dither colour c into a rect; dens is a float or an array (h, w) in 0..1"""
+        if not np.isscalar(dens):
+            dens = dens[max(0, -y0):, max(0, -x0):]  # clip the density map with the rect
         x0, y0 = max(0, x0), max(0, y0)
         x1, y1 = min(s.im.width, x1), min(s.im.height, y1)
         if x1 <= x0 or y1 <= y0: return
@@ -108,8 +117,15 @@ class P:
         """blotchy material texture: noise above `lo` gets dithered in"""
         w, h = x1 - x0, y1 - y0
         if w <= 0 or h <= 0: return
-        n = vnoise(w, h, cell, seed)
+        n = vnoise(w, h, cell, seed, wrap=(x0 <= 0 and x1 >= s.im.width))  # full-width textures tile
         s.dither(x0, y0, x1, y1, c, np.clip((n - lo) / (1 - lo), 0, 1) * amount)
+
+
+def wrapped(width, x, extent, draw):
+    """draw at x, plus a copy one tile over when it crosses the left or right edge (seamless tiling)"""
+    draw(x)
+    if x - extent < 0: draw(x + width)
+    if x + extent > width: draw(x - width)
 
 
 # ---------------------------------------------------------------- palettes (sun upper right: cool shadows, warm light)
@@ -152,8 +168,8 @@ BANNER = dict(x0=1000, x1=1140, y=FLOOR - 330, text='THOMSO')  # live fest banne
 
 # ---------------------------------------------------------------- sky (parallax 0.04)
 def sky():
-    w, h = 1998, 1122
-    im = base(w + 3, h + 3); d = P(im)
+    w, h = 2004, 1122
+    im = base(w, h); d = P(im)
     bands = ['#3f8fdb', '#4a99e1', '#56a3e6', '#63adea', '#72b6ed', '#83c0ef', '#96caf1', '#aad3f1', '#bfdcef', '#d3e4ea', '#e6ebe2', '#f6eed8']
     bh = im.height / len(bands)
     for i, c in enumerate(bands):
@@ -204,26 +220,31 @@ def cloud(d, cx, cy, s, seed):
                 yy = bot - 1 - k
                 if a[yy, x]: col[yy, x] = C('#b3cbe0' if k == 0 else '#c9dcec')
     img = Image.fromarray(col)
-    d.im.alpha_composite(img, (int(cx - ox), int(cy - oy)))
+    x, y = int(cx - ox), int(cy - oy)
+    sx, sy = max(0, -x), max(0, -y)
+    if sx >= img.width: return
+    d.im.alpha_composite(img.crop((sx, sy, img.width, img.height)), (x + sx, y + sy))
 
 
 def clouds():
-    w, h = 2200, 1122
+    w, h = 2208, 1122
     im = base(w, h); d = P(im)
     for i, (cx, cy, s) in enumerate([(70, 60, 1.0), (260, 115, 0.7), (420, 45, 0.85), (560, 150, 1.15), (690, 80, 0.6)]):
-        cloud(d, cx, cy, s, i + 3)
+        wrapped(im.width, cx, 110 * s, lambda x, cy=cy, s=s, i=i: cloud(d, x, cy, s, i + 3))
     return up(im).crop((0, 0, w, h))
 
 
 # ---------------------------------------------------------------- hills (0.12): Shivalik ridges, hazy
 def hills():
-    w, h = 2151, 1209
-    im = base(w + 3, h + 3); d = P(im)
+    w, h = 2160, 1209
+    im = base(w, h); d = P(im)
     g = b(ground_line(0.12, HORIZON - 70))
-    for col, top, amp, f, ph, tex in [('#b4bfdc', g - 80, 22, 0.018, 0.3, '#a5b1d4'), ('#99a6cf', g - 52, 17, 0.027, 1.7, '#8b98c4')]:
+    T = 2 * math.pi / im.width  # whole periods across the layer, so the ridges tile seamlessly
+    for col, top, amp, k, ph, tex in [('#b4bfdc', g - 80, 22, 2, 0.3, '#a5b1d4'), ('#99a6cf', g - 52, 17, 3, 1.7, '#8b98c4')]:
+        f = k * T
         pts = [(0, im.height)]
-        for x in range(0, im.width + 4, 2):
-            y = top + amp * math.sin(x * f + ph) + 8 * math.sin(x * f * 3.1 + ph * 2) + 3 * math.sin(x * 0.21 + ph)
+        for x in range(0, im.width + 2, 2):
+            y = top + amp * math.sin(x * f + ph) + 8 * math.sin(x * f * 3 + ph * 2) + 3 * math.sin(x * 24 * T + ph)
             pts.append((x, int(y)))
         pts.append((im.width, im.height)); d.poly(pts, col)
         d.texture(0, top - amp - 12, im.width, im.height, tex, cell=5, lo=0.55, amount=0.55, seed=int(ph * 10))
@@ -233,12 +254,13 @@ def hills():
 
 # ---------------------------------------------------------------- far campus (0.32): hostels, water tank, trees; low contrast
 def campus_far():
-    w, h = 2535, 1425
-    im = base(w + 3, h + 3); d = P(im)
+    w, h = 2544, 1425
+    im = base(w, h); d = P(im)
     ground = b(ground_line(0.32, HORIZON - 40))
     x = 0
-    while x < im.width:
+    while x < im.width - 30:
         bwid, bh = rng.randint(40, 90), rng.randint(28, 56)
+        bwid = min(bwid, im.width - x)
         roof = rng.choice(['flat', 'flat', 'slope', 'tank'])
         d.rect(x, ground - bh, x + bwid, ground + 40, '#a4b0c8')
         d.rect(x + bwid - 4, ground - bh, x + bwid, ground + 40, '#b4bfd3')  # sunlit edge
@@ -249,10 +271,12 @@ def campus_far():
             for wx in range(x + 4, x + bwid - 6, 7):
                 if rng.random() < 0.9: d.rect(wx, wy, wx + 3, wy + 4, '#8f9cb9')
         x += bwid + rng.randint(10, 40)
-    for x in range(-10, im.width + 10, 14):
+    for x in range(0, im.width, 14):
         r = rng.randint(8, 14)
-        d.ell(x - r, ground - r - 4, x + r, ground + r - 4, '#86a597')
-        d.ell(x - r + 3, ground - r - 3, x + r // 2, ground - 4, '#93b0a2')
+        def blob(x, r=r):
+            d.ell(x - r, ground - r - 4, x + r, ground + r - 4, '#86a597')
+            d.ell(x - r + 3, ground - r - 3, x + r // 2, ground - 4, '#93b0a2')
+        wrapped(im.width, x, r, blob)
     d.rect(0, ground, im.width, im.height, '#86a597')
     return up(im).crop((0, 0, w, h))
 
@@ -292,16 +316,17 @@ def tree(d, x, ground, th, r, pal=LEAF, bark=BARK, seed=0):
 # ---------------------------------------------------------------- mid trees (0.6)
 def trees_mid():
     w, h = 3072, 1728
-    im = base(w + 3, h + 3); d = P(im)
+    im = base(w, h); d = P(im)
     ground = b(ground_line(0.6, HORIZON - 10))
     pal = dict(hi='#a6cf79', base='#73aa62', mid='#5a925a', sh='#477a55', deep='#3a6550')  # hazier than the play plane
     bark = dict(hi='#8a7563', base='#6d5b4f', sh='#57483f', deep='#44383a')
     xs = []
-    x = -20
-    while x < im.width + 30:
+    x = 10
+    while x < im.width - 20:
         xs.append(x); x += rng.randint(30, 62)
     for i, x in enumerate(xs):
-        tree(d, x, ground, rng.randint(36, 66), rng.randint(20, 32), pal, bark, seed=100 + i)
+        th, r = rng.randint(36, 66), rng.randint(20, 32)
+        wrapped(im.width, x, r * 1.6, lambda x, th=th, r=r, i=i: tree(d, x, ground, th, r, pal, bark, seed=100 + i))
     d.rect(0, ground, im.width, im.height, '#5c9a56')
     d.texture(0, ground, im.width, ground + 30, '#4f8a4f', cell=3, lo=0.5, amount=0.6, seed=3)
     return up(im).crop((0, 0, w, h))
@@ -393,7 +418,7 @@ def play():
 
     # ---- big rain trees behind the buildings at both ends (frame the stage)
     for x, th, r, s in [(b(80), 150, 95, 501), (b(1060), 120, 70, 502), (b(2620), 110, 64, 503), (b(3800), 160, 100, 504)]:
-        tree(d, x, G, th, r, seed=s)
+        wrapped(im.width, x, r * 1.6, lambda x, th=th, r=r, s=s: tree(d, x, G, th, r, seed=s))
 
     library(d, G)
     thomason(d, G)
@@ -407,14 +432,14 @@ def ground_band(d, G, im):
     # sandstone paving where everyone stands
     d.rect(0, G, im.width, G + 18, SAND['base'])
     d.texture(0, G, im.width, G + 18, SAND['mid'], cell=4, lo=0.55, amount=0.5, seed=11)
-    for row, y in enumerate(range(G + 6, G + 18, 6)):
+    for row, y in enumerate(range(G + 6, G + 18, 6)):  # 16 px slabs: 1280 / 16 tiles evenly
         d.rect(0, y, im.width, y + 1, SAND['sh'])
-        for x in range((row % 2) * 9, im.width, 18): d.rect(x, y - 5 if row else G + 1, x + 1, y, SAND['sh'])
-    for x in range(9, im.width, 18): d.rect(x, G + 13, x + 1, G + 18, SAND['sh'])
+        for x in range((row % 2) * 8, im.width, 16): d.rect(x, y - 5 if row else G + 1, x + 1, y, SAND['sh'])
+    for x in range(8, im.width, 16): d.rect(x, G + 13, x + 1, G + 18, SAND['sh'])
     d.rect(0, G, im.width, G + 1, SAND['hi'])
     # kerb
     d.rect(0, G + 18, im.width, G + 21, CONC['hi']); d.rect(0, G + 21, im.width, G + 23, CONC['sh'])
-    for x in range(0, im.width, 26): d.rect(x, G + 18, x + 1, G + 23, CONC['deep'])
+    for x in range(0, im.width, 32): d.rect(x, G + 18, x + 1, G + 23, CONC['deep'])
     # lawn: textured grass with blade tufts
     d.rect(0, G + 23, im.width, G + 56, GRASS['base'])
     d.texture(0, G + 23, im.width, G + 56, GRASS['mid'], cell=4, lo=0.5, amount=0.7, seed=12)
@@ -433,10 +458,10 @@ def ground_band(d, G, im):
     d.vgrad(0, G + 70, im.width, im.height, SOIL['sh'], 0.0, 0.85)
     d.vgrad(0, G + 95, im.width, im.height, SOIL['deep'], 0.0, 0.75)
     for k in range(260):  # stones
-        x = rng.randint(0, im.width); y = rng.randint(G + 62, im.height - 3); s = rng.randint(2, 5)
+        x = rng.randint(2, im.width - 9); y = rng.randint(G + 62, im.height - 3); s = rng.randint(2, 5)
         d.ell(x, y, x + s + 2, y + s, SOIL['sh']); d.ell(x, y, x + s + 1, y + s - 1, SOIL['hi'] if y < G + 90 else SOIL['mid'])
     for k in range(70):  # roots
-        x = rng.randint(0, im.width); y = G + 60
+        x = rng.randint(25, im.width - 25); y = G + 60
         for t in range(rng.randint(8, 22)):
             d.px(x, y, SOIL['deep']); x += rng.choice([-1, 0, 1]); y += 1
 
@@ -654,15 +679,17 @@ def props(d, G):
 def front():
     im = base(W, H); d = P(im)
     G = b(FLOOR)
-    for x in range(0, im.width, rng.randint(40, 80)):
+    for x in range(0, im.width, 64):
         r = rng.randint(10, 16)
         y = G + 34 + rng.randint(0, 6)
-        d.ell(x - r, y - r, x + r, y + r // 2, GRASS['sh'])
-        d.ell(x - r + 3, y - r + 1, x + r - 4, y - 2, GRASS['mid'])
-        d.ell(x, y - r + 2, x + r - 6, y - r // 2, GRASS['hi'])
-        for k in range(rng.randint(2, 6)):
-            fx, fy = x + rng.randint(-r + 3, r - 3), y - rng.randint(2, r)
-            d.rect(fx, fy, fx + 2, fy + 2, rng.choice(MARIGOLD)); d.px(fx + 1, fy, '#fff2a8')
+        flowers = [(rng.randint(-r + 3, r - 3), rng.randint(2, r), rng.choice(MARIGOLD)) for _ in range(rng.randint(2, 6))]
+        def hedge(x, r=r, y=y, flowers=flowers):
+            d.ell(x - r, y - r, x + r, y + r // 2, GRASS['sh'])
+            d.ell(x - r + 3, y - r + 1, x + r - 4, y - 2, GRASS['mid'])
+            d.ell(x, y - r + 2, x + r - 6, y - r // 2, GRASS['hi'])
+            for dx, dy, c in flowers:
+                d.rect(x + dx, y - dy, x + dx + 2, y - dy + 2, c); d.px(x + dx + 1, y - dy, '#fff2a8')
+        wrapped(im.width, x, r, hedge)
     for x in range(0, im.width, 2):  # blade tips over the kerb edge
         if (x * 31) % 7 < 3: d.rect(x, G + 22 - (x * 17) % 3, x + 1, G + 26, GRASS['hi'])
     return up(im)
@@ -722,8 +749,8 @@ if __name__ == '__main__':
     for kind, fn in [('trunk', fore_trunk), ('lamp', fore_lamp), ('bush', fore_bush)]:
         im = fn(); im.save(f'{OUT}/fore_{kind}.png', optimize=True)
         fore.append(dict(kind=kind, image=f'fore_{kind}.png', width=im.width, height=im.height))
-    stage = dict(view=dict(w=1920, h=1080), world=dict(w=W, h=H), floor_y=FLOOR, pixel=PX, layers=meta,
-                 fore=dict(parallax=1.25, sprites=fore, place=FORE),
+    stage = dict(view=dict(w=1920, h=1080), world=dict(w=W, h=H), floor_y=FLOOR, pixel=PX, layers=meta, wrap=True,
+                 fore=dict(parallax=1.25, period=4800, sprites=fore, place=FORE),
                  flag=FLAG, banner=BANNER,
                  camera='cameraX in 0..1920, cameraY in 0..1080. Draw each layer at (-cameraX*parallax, -cameraY*parallax).',
                  platforms=PLAT + [dict(name='ground', x=0, w=W, y=FLOOR)], climb_zones=[],
