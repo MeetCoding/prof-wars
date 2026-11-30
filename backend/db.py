@@ -63,3 +63,11 @@ async def leaderboard(limit: int = 20) -> list:
 
 async def set_prof(name: str, prof: str) -> None:
     await rpc("pw_set_prof", p_name=name, p_prof=prof)
+
+
+async def set_dept(name: str, dept: str, batch: int | None) -> None:
+    await rpc("pw_set_dept", p_name=name, p_dept=dept, p_batch=batch)
+
+
+async def dept_ladder() -> list:
+    return await rpc("pw_dept_ladder") or []

@@ -48,6 +48,8 @@ export default function App() {
           const p = localStorage.getItem('pw.prof') || 'akhilesh'
           n.send({ t: 'prof', prof: p })
           n.send({ t: 'look', ...loadout(p) })
+          const d = JSON.parse(localStorage.getItem('pw.dept') || '{}')
+          if (d.dept) n.send({ t: 'dept', dept: d.dept, batch: d.batch ? +d.batch : null })
           break
         }
         case 'lobby': setPlayers(m.players); break
@@ -203,6 +205,7 @@ export default function App() {
           onRoom={(kind, code) => net.current.send(kind === 'create' ? { t: 'room_create' } : kind === 'cancel' ? { t: 'room_cancel' } : { t: 'room_join', code })}
           onWatch={(room) => net.current.send({ t: 'spectate', room })}
           onLook={sendLook}
+          onDept={(dept, batch) => net.current?.send({ t: 'dept', dept, batch })}
           onPractice={practice} onLectures={lectures} onMode={startMode} onChangeProf={() => setScreen('select')}
           onChat={(text) => net.current.send({ t: 'chat', text })}
         />

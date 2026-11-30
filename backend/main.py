@@ -90,7 +90,7 @@ def public(p: Player) -> dict:
     pr = p.profile
     room = p.room.id if p.room and not p.room.over else None
     return {"name": p.name, "prof": p.prof, "status": p.status, "wins": pr.get("wins", s.wins), "losses": pr.get("losses", s.losses),
-            "cgpa": pr.get("cgpa"), "room": room, "look": p.look}
+            "cgpa": pr.get("cgpa"), "room": room, "look": p.look, "dept": pr.get("dept")}
 
 
 def online() -> list[Player]:
@@ -380,6 +380,17 @@ async def login(body: LoginIn):
     return {"token": token, "name": name, "prof": pl.prof, "profile": profile}
 
 
+@app.get("/api/departments")
+async def departments():
+    if not db.ENABLED:
+        return []
+    try:
+        return await db.dept_ladder()
+    except db.DBError as e:
+        print("dept ladder failed:", e)
+        return []
+
+
 @app.get("/api/leaderboard")
 async def leaderboard():
     if db.ENABLED:
@@ -530,6 +541,14 @@ async def handle(pl: Player, msg: dict) -> None:
         return
 
     # ---- lobby
+    if t == "dept":
+        dept = re.sub(r"[^A-Za-z]", "", str(msg.get("dept") or ""))[:8].upper()
+        batch = msg.get("batch") if isinstance(msg.get("batch"), int) else None
+        pl.profile = {**pl.profile, "dept": dept or None, "batch": batch}
+        if db.ENABLED:
+            asyncio.create_task(_quiet(db.set_dept(pl.name, dept, batch)))
+        await broadcast_lobby()
+        return
     if t == "look":
         q = msg.get("quote")
         pl.look = {"palette": str(msg.get("palette") or "default")[:16], "title": str(msg.get("title") or "")[:16],

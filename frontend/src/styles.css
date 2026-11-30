@@ -570,3 +570,8 @@ kbd {
 .tip.fresh b { color: #2f8a3a; }
 .event-tag { position: absolute; top: 46px; left: 12px; max-width: 360px; margin: 0; padding: 3px 9px; font-size: 13px; background: rgba(46, 38, 32, 0.85); color: var(--sand-light); pointer-events: none; }
 .event-tag b { color: var(--gold); margin-right: 4px; }
+.depts h2 small { font-size: 13px; opacity: 0.7; }
+.dept-pick { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 9px; font-size: 14px; }
+.dept-pick label { display: flex; gap: 6px; align-items: center; }
+.dept-pick select { font: inherit; padding: 4px 6px; border: 0; background: var(--sand-light); box-shadow: inset 0 0 0 3px var(--ink); }
+.depts li.mine { box-shadow: inset 0 0 0 3px var(--brick); }

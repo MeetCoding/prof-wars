@@ -103,3 +103,10 @@ export async function fetchLeaderboard() {
     return r.ok ? await r.json() : []
   } catch { return [] }
 }
+
+export async function fetchDepartments() {
+  try {
+    const r = await fetch(`${API}/api/departments`)
+    return r.ok ? await r.json() : []
+  } catch { return [] }
+}

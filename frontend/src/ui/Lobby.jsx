@@ -3,9 +3,57 @@ import { PROF, PROFS } from '../profs.js'
 import ProfSprite from './ProfSprite.jsx'
 import Options from './Options.jsx'
 import Today from './Today.jsx'
-import { rankTitle, fetchLeaderboard } from '../net.js'
+import { rankTitle, fetchLeaderboard, fetchDepartments } from '../net.js'
 
 const STATUS = { idle: 'In the lobby', queue: 'Looking for a fight', fighting: 'Fighting', practice: 'Practising', hosting: 'Waiting in a private room', watching: 'Watching a fight' }
+
+// IIT Roorkee departments: your team for the weekly ladder (inter-department wins count double)
+const DEPTS = ['CSE', 'ECE', 'EE', 'ME', 'CE', 'CHE', 'MME', 'PH', 'BT', 'ARCH', 'MATH', 'PIE', 'HSS', 'MGMT', 'OTHER']
+const YEAR = new Date().getFullYear()
+function Departments({ onDept }) {
+  const saved = JSON.parse(localStorage.getItem('pw.dept') || '{}')
+  const [dept, setDept] = useState(saved.dept || '')
+  const [batch, setBatch] = useState(saved.batch || '')
+  const [rows, setRows] = useState([])
+  useEffect(() => {
+    let live = true
+    const load = () => fetchDepartments().then((r) => live && setRows(r))
+    load()
+    const t = setInterval(load, 60000)
+    return () => { live = false; clearInterval(t) }
+  }, [])
+  const save = (d, b) => {
+    setDept(d); setBatch(b)
+    localStorage.setItem('pw.dept', JSON.stringify({ dept: d, batch: b }))
+    onDept?.(d, b ? +b : null)
+  }
+  return (
+    <div className="merit depts" aria-label="Department ladder">
+      <h2 className="h2">Department ladder <small>this week</small></h2>
+      <div className="dept-pick">
+        <label>Your department
+          <select value={dept} onChange={(e) => save(e.target.value, batch)}>
+            <option value="">Pick one</option>
+            {DEPTS.map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+        </label>
+        <label>Batch
+          <select value={batch} onChange={(e) => save(dept, e.target.value)}>
+            <option value="">—</option>
+            {Array.from({ length: 8 }, (_, i) => YEAR + 3 - i).map((y) => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </label>
+      </div>
+      {rows.length ? (
+        <ol>
+          {rows.slice(0, 8).map((r, i) => (
+            <li key={r.dept} className={r.dept === dept ? 'mine' : ''}><span className="n">{i + 1}</span><b>{r.dept}</b><span>{r.players} players · {r.wins} wins</span><span className="num">{r.points}</span></li>
+          ))}
+        </ol>
+      ) : <p className="hint">No ranked fights this week yet. Win online for your department: beating another department counts double.</p>}
+    </div>
+  )
+}
 
 // the Dean's merit list: top CGPAs from ranked online matches
 function MeritList() {
@@ -30,7 +78,7 @@ function MeritList() {
   )
 }
 
-export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, onLook, hosting, onRoom, onWatch, onChangeProf, onChat }) {
+export default function Lobby({ me, prof, players, invites, sent, chat, conn, onChallenge, onCancel, onAnswer, onQueue, onPractice, onLectures, onMode, onLook, onDept, hosting, onRoom, onWatch, onChangeProf, onChat }) {
   const self = players.find((p) => p.name === me.name)
   const queued = self?.status === 'queue'
   const others = players.filter((p) => p.name !== me.name)
@@ -109,6 +157,7 @@ export default function Lobby({ me, prof, players, invites, sent, chat, conn, on
           </table>
         )}
         <MeritList />
+        <Departments onDept={onDept} />
       </section>
 
       <section className="play-now">
